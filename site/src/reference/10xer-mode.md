@@ -15,7 +15,7 @@ nodes:
   - preview/preview-panel/find
   - preview/preview-panel/media/audio
   - preview/preview-panel/media/video
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # 10xer mode reference
@@ -79,7 +79,15 @@ In the open reference's search field, **~** closes the reference, while
 Russian **ё** types itself. In Icons, the reference's navigation section lists
 **Increase / decrease thumbnail size** (**+**, **−**, **Ctrl+Alt++**,
 **Ctrl+Alt+−**) and **Reset thumbnail size** (**Ctrl+Alt+0**). Outside the
-file chooser it lists **Ctrl+Shift+T**, **Reopen the last closed tab**.
+file chooser it lists **Ctrl+Shift+T**, **Reopen the last closed tab**,
+**; . 1–9 / ; . 0** for focused-folder custom actions, and **m a–z** /
+**' a–z** for letter bookmarks. **Files and selection** also lists
+**Tab / Shift+Tab in an inline rename** (**Rename the next / previous item**),
+including in the file chooser; **Search and tools** lists **/ in a filter**
+(**Enter the highlighted or first matching folder**) and all eleven **,** sort
+steps. Every row reflects the active map's current bindings from
+**Settings → Keyboard** (and removes commands with no key), updating live when
+a shortcut changes.
 
 Turning the mode on in an open window shows a centered 10xer splash for about
 1.5 seconds. It takes no focus or clicks, and with reduced motion it appears
@@ -160,8 +168,9 @@ the listing has focus, along the same 17 steps from 32 px to 256 px as
 **Ctrl+Alt++** / **Ctrl+Alt+−**. The size slider follows, the size is saved as
 dragging the slider saves it, and the bottom-right corner briefly shows
 `Thumbnail size: 72px`, for example. **Ctrl+Alt+0** resets the size. **<** / **>**
-skip a file whose contents hold no video, such as TypeScript source named
-`.ts`, when stepping through videos.
+skip local files named as video whose first 8 KiB read as text (such as
+TypeScript source named `.ts`), and local audio files join those steps only
+after a metadata probe finds a duration or their first 8 KiB do not read as text.
 
 In **List** and **Columns**, **l** / **Right** on a previewable file opens the
 preview if it is closed and moves keys into that pane. A further **l** / **Right**
@@ -202,7 +211,13 @@ drawer still open, and run there on the previewed item:
 Window commands (**Q**, **F1**, **~**, **F5**, **Ctrl+K**, **Ctrl+L**, **Ctrl+,**,
 **Ctrl+1** / **Ctrl+2** / **Ctrl+3**, **Ctrl+H**, **Ctrl+N**, **Ctrl+Shift+B**,
 **Ctrl+Shift+M**, undo / redo, text size, and the Ctrl tab shortcuts) work
-without moving the keys. The exception is a text or source preview shown in
+without moving the keys, as does any 10xer key bound to jump to folder or arrow
+scope. From a focused preview, a non-typing hidden-files key toggles hidden
+files only when both keymap tables hold it (like **Ctrl+H**); one held only
+under `[keymap.tenxer]` stays in the preview and toggles nothing. A plain letter
+added to a 10xer listing command (such as `rename = ["r", "e"]`) returns the
+keys from a focused text preview and runs there. The exception is a text or
+source preview shown in
 SourceView rather than in recycled rows (see
 [limits and fallback](document-previews.md#limits-and-fallback)): while it has the
 keys, **Ctrl+1** / **Ctrl+2** / **Ctrl+3** and undo / redo do nothing. Return the
@@ -224,7 +239,8 @@ edits the text.
 | **/** | Find in the document; see [document previews](document-previews.md#text-selection-and-find) | Listing find prompt, as **/** from the listing | Typed | Listing find prompt, as **/** from the listing |
 | **0** | Swallowed | Swallowed | Typed | Seek to the start |
 | **+** / **=** / **−** | Swallowed | Swallowed | Typed | Volume up / down |
-| **m** | Swallowed | Swallowed | Typed | Mute / unmute |
+| **m** | Swallowed (arms no bookmark chord) | Swallowed (arms no bookmark chord) | Typed | Mute / unmute (arms no bookmark chord) |
+| **'** | Swallowed (arms no bookmark chord) | Swallowed (arms no bookmark chord) | Typed | Swallowed (arms no bookmark chord) |
 | **<** / **>** | Swallowed | Swallowed | Typed | Previous / next file of the same type in the listing; playback continues if it was playing |
 | **J** / **K** | Scroll | Scroll | Typed | Swallowed |
 | **Shift+Tab** | Return to the listing | Return to the listing | Return to the listing | Return to the listing |
@@ -240,7 +256,9 @@ arrow handling; **Shift+Tab** and **Escape** still return or close. The volume
 slider steps 0.1 with the arrows and 0.2 with **Page Up** / **Page Down**; **Home**
 mutes and **End** sets full volume. Browsing archive members never extracts them, opens a listing
 file, or changes the listing's cursor or fill. Unlocking a password-protected
-archive hands the keys to its member tree. **Ctrl+A** / **Ctrl+C** select all
+archive hands the keys to its member tree. Rebinding `first_item` or `last_item`
+under `[keymap.tenxer]` also moves to the top or end of a focused document and
+the first or last member of an archive tree. **Ctrl+A** / **Ctrl+C** select all
 and copy the document's text, never listing items; with **l** the keys go to the
 document itself (text, source, or PDF) once it has rendered. In a document,
 **Shift+Left** / **Shift+Right** / **Shift+Up** / **Shift+Down**, **Shift+Home**,
@@ -248,8 +266,8 @@ and **Shift+End** select text instead of scrolling, and **Ctrl+Home** /
 **Ctrl+End** move the text caret to the start / end of the document. Keypad **/**
 opens find like **/**. The find button's tooltip reads
 **Find in preview (/)** while the mode is on and **Find in preview (Ctrl+F)**
-while it is off; toggling the mode updates the tooltip of a preview that is
-already open. In media, keypad **+** / **−** also step the volume.
+while it is off; toggling the mode or rebinding `find_in_preview` updates the
+tooltip of a preview that is already open. In media, keypad **+** / **−** also step the volume.
 
 A password prompt shown by **i** or cursor movement leaves focus in the
 listing, with no owner bar, so the cursor keeps moving; in List and Columns,
@@ -327,7 +345,8 @@ start a range and use **Page Up** / **Page Down** or **Ctrl+D** / **Ctrl+U** /
 
 ### Escape precedence
 
-During a drag of files, a tab, or a sidebar row, **Escape** cancels the drag
+During a drag of files, a tab, or a sidebar row (including one held over
+another tab until that tab activated), **Escape** cancels the drag
 and does nothing else: the selection, an open preview, and any filter stay, and
 releasing the button afterwards moves, copies, or opens nothing. The next
 **Escape** takes the steps below. Dialogs, the shortcut reference, text editors,
@@ -387,8 +406,10 @@ tab, **Ctrl+W** closes it, **Ctrl+Shift+T** reopens the last closed tab,
 at either end. **Ctrl+Shift+Page Up** / **Ctrl+Shift+Page Down** move the
 active tab left / right, stopping at either end of the strip.
 **Ctrl+Shift+1** to **Ctrl+Shift+9** and **Ctrl+Shift+0** select a tab directly. Hold **Ctrl+Shift** to
-show square number badges; **0** identifies the tenth tab. See
-[browser tabs](keyboard-navigation.md#browser-tabs).
+show square number badges; **0** identifies the tenth tab. Switching to a tab
+restores focus inside its browser view, sidebar, or preview; focus left on the
+tab strip, header, or footer is not restored, so returning focuses the listing's
+cursor. See [browser tabs](keyboard-navigation.md#browser-tabs).
 
 A tab closed with **t x** or **Ctrl+W** can be reopened with **Ctrl+Shift+T**:
 it returns at its location and former position and is selected. Repeated
@@ -432,13 +453,16 @@ cursor or **v** then motion → **y** / **x** → **h** / **l** / **g h** / **g 
 | **o** / **O** | Open / Open With |
 | **M** / **C** | Move / copy the selection (or the focused item) to a folder typed in the footer |
 | **R** | Restore the selection (or the focused item) from Trash, with confirmation |
-| **c c** / **c n** | Copy path / name |
-| **; 1**–**; 9** / **; 0** | Run the first 10 matching custom actions |
+| **c c** / **c n** | Copy path / name. **c c** copies plain, unescaped local paths (with a trailing `/` on folders). |
+| **; 1**–**; 9** / **; 0** | Run the first 10 matching custom actions on the selection or focused item |
+| **; . 1**–**; . 9** / **; . 0** | Run the first 10 custom actions for the keyboard-focused folder |
 | **; t** | Open a terminal in the keyboard-focused folder |
 | **; c** | Compress the selection (or the focused item) |
 | **; e** / **; E** | Extract the archive here / to a folder typed in the footer |
 | **.** / **Ctrl+H** / **Ctrl+.** | Show or hide hidden files |
-| **, a** / **, m** / **, s** / **, e** | Sort by name / modified / size / type. Shift reverses. |
+| **, a** / **, m** / **, s** / **, e** / **, x** / **, b** / **, u** | Sort by name / modified / size / type / extension / created / unsorted. Shift reverses (Unsorted has no direction). |
+| **, n** / **, l** / **, c** | Name order: Natural / Alphabetical / toggle case-sensitive names |
+| **, f** | Toggle **Folders first** (application-wide) |
 | **Ctrl+Z** | Undo the last file operation |
 
 Press **;**, then **1**–**9** or **0** (tenth slot) to run one of the first ten
@@ -453,9 +477,25 @@ and targets again: if the targets changed since **;**, it flashes
 neither runs anything. A confirming action asks first, and a run shows in Jobs
 like one started from the context menu. See [custom actions](custom-actions.md).
 
+**; .** switches the panel to the first ten custom actions offered by the
+keyboard-focused folder's background menu (in Columns, the column holding the
+cursor), whatever the cursor or selection is on. The pill reads **; .-**, and
+**1**–**9** / **0** (Shift with the digit works too) run that action with the
+folder as `{paths}` and `{parent}` and `STRATA_ACTION_SOURCE=background`, even
+in an empty folder. **;** then a digit still targets the fill or cursor item
+with `STRATA_ACTION_SOURCE=selection`. A vacant slot flashes `No action N`, a
+focused folder change since **; .** flashes `Folder changed`, and a changed
+action flashes `Actions changed`; none runs anything. At `/`, in Trash, or in
+another non-local place, **; .** lists only `No matching actions`, and a digit
+flashes `No action N`. Any key after **; .** other than a digit (such as **t**)
+cancels with `Unknown chord`. Rebinding `actions.folder` under `[keymap.tenxer]`
+updates the **;** panel, the pill (for example **; f-**), and its digit steps;
+binding a lettered **;** step to `.` runs that step instead of folder actions.
+
 **; t** opens a terminal in the keyboard-focused folder, the pane holding the
-cursor, whatever the cursor or selection is on. The panel lists it, then
-**; c**, **; e**, and **; E**, after the actions. In Trash and other non-local places it flashes
+cursor, whatever the cursor or selection is on. After the actions, the panel
+lists **; .** (**Actions for this folder…**), **; t**, **; c**, **; e**, and
+**; E**. In Trash and other non-local places it flashes
 `Can’t open a terminal here`. **Ctrl+Alt+T** keeps its own rule and prefers a
 single selected folder; see [Not bound](#not-bound) for where it still works in this mode.
 
@@ -496,20 +536,34 @@ confirmation as the context menu's **Restore**. Outside Trash it flashes
 `Only items in Trash can be restored`; an empty Trash flashes
 `Nothing to restore`.
 
-**, a** / **, m** / **, s** / **, e** sort the focused pane by name, modified
-time, size, or type, ascending; with Shift (**, A** / **, M** / **, S** / **, E**)
-descending. The pane keeps its cursor and fill, other open Miller columns keep
-their order, and the choice is saved like a sort chosen from the pane menu or a
-List heading: for this folder when **Remember sort and icon size per folder** is
-on (the default), otherwise as the default sort. In Trash, Recent, remote
-shares, and other folders that are not remembered, it lasts while the column is
-open. List headings show the new sort, so clicking
+**, a** / **, m** / **, s** / **, e** / **, x** / **, b** / **, u** sort the
+focused pane by name, modified time, size, type, extension, creation time, or
+Unsorted, ascending; with Shift (**, A** / **, M** / **, S** / **, E** /
+**, X** / **, B**) descending (Unsorted has no direction). **, n** and **, l**
+set the focused pane's name order to Natural or Alphabetical, and **, c**
+toggles case-sensitive names. **, f** toggles the application-wide **Folders
+first** setting while keeping the pane's sort field and direction; in Recent,
+**, f** closes the chord with no message. **, N**, **, L**, **, C**, and **, F**
+cancel with `Unknown chord` and leave the order unchanged. With a sort step
+rebound under `[keymap.tenxer]`, Shift with the new key sorts descending; a
+hand-edited key bound directly to one step wins over another step's
+Shift-reversed key. The pane keeps its cursor and fill, other open Miller
+columns keep their order, and the choice (including name order and case
+sensitivity) is saved like a sort chosen from the pane menu or a List heading:
+for this folder when **Remember sort and icon size per folder** is on (the
+default, including local FUSE overlays such as mergerfs, gocryptfs, and bindfs),
+otherwise as the default sort. In Trash, Recent, remote shares, and other
+unremembered folders, the sort stays with the open column, including across
+column-strip rebuilds. List headings show the new sort, so clicking
 one afterwards reverses what is actually applied. **.** / **Ctrl+H** /
 **Ctrl+.** change the saved hidden-files preference in every window, including
 over **f** results; clearing a filter never reveals hidden files on its own.
 
 **y** / **x** / **d** / **c c** / **c n** take the focused pane's fill, or its
-cursor item when nothing is filled, including on **f** and **s** results. A
+cursor item when nothing is filled, including on **f** and **s** results. **c c**
+copies plain, unescaped local paths, one per line, with a trailing `/` on
+folders; non-UTF-8 local paths fall back to a `file://` URI, and remote
+locations copy their display path. A
 hovered row, a parent folder, and a Miller column's open-path marker are never
 targets. **y** and **Ctrl+C** show the copy icon on those items, and **x** and
 **Ctrl+X** show scissors; cut wins when both could apply. The marks follow
@@ -528,7 +582,8 @@ as copies.
 **Move 3 items to Trash?**) with its confirm button focused; pressing **d** again confirms it, so **d d** trashes. **D** / **Shift+Delete**, and **d** inside Trash, show the permanent
 deletion confirmation with its confirm button focused, so **Enter** confirms, and **d**
 there does nothing. In a folder whose listing reports no Trash support (such as
-a tmpfs, or a FUSE mount that already refused Trash), **d** / **Delete** open a permanent confirmation instead, stating
+a tmpfs, a FUSE mount that already refused Trash, or a folder opened as
+administrator), **d** / **Delete** open a permanent confirmation instead, stating
 that the location doesn't support Trash, with Cancel focused, so **d d** does
 not delete there. Errors appear in
 the usual operation dialogs, and **Ctrl+Z** undoes what the default map can undo.
@@ -558,7 +613,18 @@ open-path marker. The current name is filled in with a file's stem (or a
 folder's whole name) selected, as inline rename selects it. The item is fixed
 when the prompt opens; **Up** / **Down** do not move the cursor while it is open.
 **Enter** renames the item to exactly the typed name and keeps its contents; an
-unchanged name does nothing. An invalid name, or one the location would store
+unchanged name does nothing. In a local folder, the name may be a relative path
+such as `nested/b.txt` or `../b.txt`: missing folders along the path are created
+and the item moves into them. Moving into a subfolder such as `nested/b.txt`
+lands the cursor on the outermost item in the original folder (`nested`), while
+moving up with `../b.txt` selects the moved item in the parent column in Columns
+(and simply leaves the original folder in List and Icons). A path component that is already a file or
+link keeps the prompt open with `“<name>” is not a folder` (for example
+`“b.txt” is not a folder`), and a trailing `/` on an existing file keeps it open
+with `An existing file can’t become a folder`, changing nothing on disk. Renaming
+a focused filter result keeps it focused and selected under its new name, while
+moving it to another folder with a relative path drops it from the filter
+results. An invalid name, or one the location would store
 as another, keeps the prompt open with the reason, as in `create ›`. A name
 already taken, including by another hard link to the same file, shows
 `“…” already exists`, such as `“Link.txt” already exists`; nothing is replaced.
@@ -582,7 +648,10 @@ List and Columns, empty-folder and unpreviewable-file **l** / **Right** flash
 
 **O** looks up file types and application choices asynchronously for the fill,
 or the focused item, and opens the Open With chooser without launching anything
-itself. Unless Strata itself runs as a Flatpak, for a mixed selection,
+itself. When any target is in a folder opened as administrator, **O** opens no
+chooser and flashes `Other applications can't open files in a folder opened as
+administrator. Preview the file here, or copy it to another folder first.`
+Unless Strata itself runs as a Flatpak, for a mixed selection,
 Recommended Applications contains handlers shared by every selected type; Other
 Applications remains available for an explicit choice. When Strata runs as a
 Flatpak, **O** shows the desktop's own application chooser instead, one file
@@ -602,16 +671,18 @@ folder flashes `Nothing to open`.
 
 Press **g**, then a second key. The chord stays armed while the footer **g-**
 pill is showing beside the **10X** pill, and a panel over the pill lists the valid second keys; it
-never takes focus, so the next key still completes the chord. While the sidebar
+never takes focus, so the next key still completes the chord. Pressing **AltGr**
+alone or a layout-switch key leaves an armed chord armed. While the sidebar
 shows full rows, not the narrow icon rail (whether you chose it or the window
 ran short of room), keycaps appear on Home (**h**), Downloads (**d**), Trash (**t**), Network (**n**),
 Recent (**r**), Documents (**k**), Music (**m**), Pictures (**p**), Videos (**v**), and
-visible PINNED rows (**1**–**9** in display order). **,**, **c**, and **;** show
-the same kind of list (sort options / copy path or name / matching custom
-actions) while armed. The second key completes only that chord: **, a** /
+visible PINNED rows (**1**–**9** in display order). All seven chords — **g**,
+**c**, **,**, **;** (and **; .**), **t**, **m**, and **'** — share this footer
+pill and panel; the panel shows only while the armed chord has rows, filling in
+when rows arrive after arming and staying hidden when none exist. The second key completes only that chord: **, a** /
 **, m** / **, s** / **, e** sort instead of create / search, and search-result
-**j** / **h** cannot steal a pending **g**, **c**, **;**, or **t**. Sort-chord **, n** /
-**, t** cancel with `Unknown chord`.
+**j** / **h** cannot steal a pending **g**, **c**, **;**, **t**, **m**, or **'**.
+Sort-chord **, q** / **, t** cancel with `Unknown chord`.
 
 | Second key | Destination |
 | --- | --- |
@@ -644,10 +715,11 @@ after 2 seconds. If you navigate elsewhere while the check runs, your
 navigation wins. When the requested Downloads, Documents, Music, Pictures, or
 Videos folder is not configured, its message flashes at once.
 
-**g +** (also keypad **+**) adds the folder to PINNED and reports its **g**
-digit when it is among the first nine visible pins, for example
-`Pinned “Projects” as g 3`; a pin beyond the first nine flashes
-`Pinned “Projects”` with no digit. **g −** (also keypad **−**) removes it and
+**g +** (also keypad **+**) adds the folder to PINNED, waits for the bookmark
+save, and reports its saved **g** digit when it is among the first nine visible
+pins, for example `Pinned “Projects” as g 3`; a pin beyond the first nine
+flashes `Pinned “Projects”` with no digit, and if the save leaves the folder
+unpinned it flashes `Can’t pin “Projects”`. **g −** (also keypad **−**) removes it and
 flashes `Unpinned “Projects”`. A folder already pinned flashes
 `“Projects” is already pinned`; unpinning one that is not pinned flashes
 `“Projects” isn’t pinned`. **g** then Shift+keypad **+** or Shift+keypad **−**
@@ -661,9 +733,9 @@ Typing never navigates; it lists matching folders through the
 [folder picker](#folder-picker). **Enter**, or a click, opens the chosen folder.
 When nothing is listed, such as for a URI or a path no folder matches, or when
 the typed path names an existing file or folder, **Enter** submits the text through the same navigation as the location bar
-(**Ctrl+L**). `.` and `..` in a local path resolve as text, without checking the
+(**Ctrl+L**), including quoted or shell-escaped paths and `file://` URIs. `.` and `..` in a local path resolve as text, without checking the
 filesystem. A path naming a file opens its folder with the file selected, and
-URI input is submitted unchanged, except that a password typed in the URI moves
+URI input is submitted unchanged (apart from one pair of surrounding quotes), except that a password typed in the URI moves
 into the mount operation instead of the location. A missing or unreachable
 destination shows the location bar's error and leaves the current folder open.
 Empty **Enter** just closes the prompt. **Escape** cancels without navigating;
@@ -674,6 +746,57 @@ cannot recover typed credentials. Anything that looks like a URI (`scheme://`,
 a scheme the location bar opens such as `sftp:`, `//host`, `\\host`, or
 `user@host:`) lists nothing and is never searched,
 mounted, or probed before **Enter**.
+
+### Letter bookmarks
+
+With the file listing focused, press **m** then a lowercase letter **a**–**z**
+to save the keyboard-focused pane's current local folder under that letter (a
+selected child folder is not saved), and press **'** then the letter to jump
+back. **m** shows the **m-** pill and a one-row panel (**a–z** **Save
+bookmark**); saving flashes `Saved bookmark <letter>` and replaces any earlier
+folder under that letter without changing other letters. A non-local folder such
+as Trash or Network flashes `Only local folders can be bookmarked` and saves
+nothing. A save is never canceled, so it always reports `Saved bookmark
+<letter>` or `Could not access bookmarks: …`, even after later keys or
+navigation.
+
+Letter bookmarks are separate from sidebar pins, shared by all windows, and
+saved across restarts in `$XDG_DATA_HOME/strata/letter-bookmarks.json` (by
+default `~/.local/share/strata/letter-bookmarks.json`) as
+`{"entries":{"<letter>":"file://…"}}`. Unknown fields are ignored on read,
+non-UTF-8 paths survive unchanged, and a broken JSON file is replaced on the
+next save. Each save drops unusable keys or non-local URIs and fails without
+touching the target if the file is a symlink.
+
+**'** arms the jump chord with the **'-** pill; once the file is read, the panel
+lists each saved letter beside its full folder path, leaving out unused letters
+and unusable entries. With no saved bookmarks, **'** shows only the **'-** pill
+and no panel. If the file cannot be read or parsed, it flashes `Could not access
+bookmarks: …` and cancels the chord. Pressing **Escape** before the panel loads
+keeps it from appearing, and pressing **m** right after keeps **m**'s panel.
+
+**'** then a saved letter navigates the focused pane after a folder check
+succeeds within 2 seconds; a missing, unreadable, non-local, or timed-out folder
+flashes `Bookmark <letter> is unavailable` and leaves the listing unchanged. An
+unsaved letter flashes `No bookmark <letter>` without canceling an
+already-running **g** folder check. While a jump's folder check runs, any
+non-modifier key cancels it and is consumed without running another command;
+focus leaving the listing, leaving 10xer mode, a user selection or focus change,
+navigation, or a folder load or rescan also cancels the pending jump silently
+(an external deletion of the focused item does not).
+
+After **m** or **'**, a digit, Shift+letter (such as **A**), or Ctrl/Alt/Super
+with a letter flashes `Unknown chord`. On non-Latin layouts, letter slots read
+the Latin fallback, so on Russian, **m** then the key in **z**'s place saves
+bookmark `z`. On layouts where **'** is a dead key, such as US International
+(`us(intl)`), **'** composes an accent instead of arming the chord and the next
+letter runs its own command; rebind `bookmark_go` in **Settings → Keyboard** to
+a key that is not dead there. **m** and **'** can be rebound as `bookmark_set`
+and `bookmark_go` under `[keymap.tenxer]`, while the **a**–**z** letters stay
+fixed. In the default map, **m** and **'** arm nothing; in text fields they type
+as text; document and archive previews swallow both; media previews keep **m**
+for mute; and the file chooser refuses both with `Not available in the file
+chooser`.
 
 ## Prompts
 
@@ -740,6 +863,29 @@ collapsed. While a filter is active, the footer count is the displayed result
 count, including zero, with a file/folder breakdown in its accessible description; motion,
 **Enter**, and **Ctrl+R** act on the results, never on the hidden directory's
 cursor or fill.
+
+While typing in the **f** prompt, typing **/** enters the first displayed match
+if it is a folder (including partial or fuzzy matches), clears the query, and
+keeps the **f** prompt focused in the new folder with the listing unfiltered, so
+`doc` `/` `proj` `/` walks down levels. Once **Up** or **Down** has moved the
+result cursor since the query last changed, **/** enters the highlighted result
+instead; editing the query or reopening **f** returns to the first result. This
+works in Columns, Icons, List, the file chooser (without accepting the request;
+**Escape** closes the filter and a second **Escape** cancels the request), and
+remote shares filtered in place. An empty or whitespace-only query, no matches,
+or a file as that result leaves the folder, query, and focus unchanged without
+typing `/`. Typing **/** over a selected query (such as after **Ctrl+A**) enters
+the folder without deleting the query first, overwrite mode restores the
+overwritten character, and layouts where `/` needs Shift (such as German
+**Shift+7**) work too. Input methods whose code starts with `/` (Zhuyin,
+Array30, Boshiamy) still compose: only a lone committed `/` (or pasting a lone
+`/`, not `/Projects`) enters a folder. While indexed results are pending, **/**
+waits for the first match or for indexing to end (a file arriving first ends the
+wait without navigating); while a folder is still listing, **/** waits until a
+folder is the first match or listing ends. Editing the
+query, **Escape**, focus leaving the prompt (even if it returns before closing),
+or navigating elsewhere cancels the wait. In **s**, **/**, and **?** prompts,
+`/` is plain text.
 
 **s** always searches the current folder tree, not every indexed root, and
 matches paths below it the way fzf does: each space-separated term must match
@@ -819,7 +965,8 @@ Other text with a colon, such as `10:30`, is an ordinary query.
 Text that starts as a path (`/`, `~`, `~/`, `./`, `../`, or just `..`) moves the
 search: everything through its last `/` names the folder to search below, and
 the rest is the query, so `/etc/ss` searches below `/etc` for `ss` and
-`~/dev/ str` searches `~/dev`. `.` and `..` resolve as text. With
+`~/dev/ str` searches `~/dev`. Extra slashes after `~/` collapse, so `~//x`
+searches below home rather than `/`. `.` and `..` resolve as text. With
 nothing after the last `/`, as in `/etc/`, the list starts with that folder
 itself (unless a move or copy would refuse it), then the listed folders below
 it, the most visited first and then the shallowest. Without an open local folder, such
@@ -900,8 +1047,10 @@ focus is on that listing. **Menu** or **Shift+F10** on a focused sidebar place,
 Trash, or drive row opens that row's context menu. In a window, a place's menu
 starts with **Open in New Tab**, which opens it in a new tab and leaves the
 current tab where it was; a middle-click on the row does the same. Context
-menus, including ones opened with **Menu** or **Shift+F10**, may extend past the
-window edge and stay on screen.
+menus, including ones opened with **Menu** or **Shift+F10**, stay at least
+8 px inside each window edge — opening below or above, or sliding up to show
+whole — and scroll only when taller than the window less 8 px at the top and
+bottom.
 
 On a header control, **Enter** and **Space** activate it. **h** and **j** return
 to the files and do not change directory or run a file operation.
@@ -945,20 +1094,27 @@ allow is refused when it is pressed, not only hidden:
 | **Space**, **v** / **V**, **Ctrl+A**, **Ctrl+R** | Only in requests that let you choose several files or folders. Otherwise, Save requests included, `Only one item can be chosen`. |
 | **a**, **r** / **F2**, **d** / **D** / **Delete**, **,** sorts, **.**, **c c** / **c n**, Icons **+** / **−** and **Ctrl+Alt++** / **Ctrl+Alt+−** / **Ctrl+Alt+0** | As in a window, except **r** / **F2** in a single-file Save request. |
 | **g** places, **g Space**, **z** / **Z** | Local folders and Recent only. Trash, Network, and remote pins flash `Only local folders can be opened here`; a typed remote location shows the unsupported-location error. |
-| **y**, **x**, **p** / **P**, **Y** / **X**, **M** / **C**, **R**, **g +** / **g −**, **Ctrl+C** / **Ctrl+X** / **Ctrl+V**, **O**, **;**, **i**, **Q** | `Not available in the file chooser`. The chooser does not copy, move, or restore files, change pins, open them with an application, run custom actions, peek folders, or open an extra Miller column, and **Q** does not close the chooser: cancel with **Escape**, Cancel, or the close control. |
-| **Ctrl+K**, **Ctrl+Shift+K**, **Ctrl+,**, **Ctrl+Z** | Unbound. |
+| **y**, **x**, **p** / **P**, **Y** / **X**, **M** / **C**, **R**, **g +** / **g −**, **m**, **'**, **Ctrl+C** / **Ctrl+X** / **Ctrl+V**, **O**, **;**, **i**, **Q** | `Not available in the file chooser`. The chooser does not copy, move, or restore files, change pins, save or open letter bookmarks, open files with an application, run custom actions, peek folders, or open an extra Miller column, and **Q** does not close the chooser: cancel with **Escape**, Cancel, or the close control. |
+| **Ctrl+K** | Open the global search palette over the chooser (even from the **Name** or location field, unless a popover is open; follows a rebound 10xer search key). **Enter** opens a folder result or reveals a file in its folder without launching it or submitting the request (even with **Open search results directly** on); **Alt+Enter** or **Open containing folder** reveals a file or folder in its parent; in a Save request, entering a folder keeps the typed **Name**. **Escape** or **Ctrl+K** closes only the palette. Unavailable in device-confined destination choosers. |
+| **Ctrl+Shift+K**, **Ctrl+,**, **Ctrl+Z** | Unbound. |
 
 The request takes the fill, or the cursor item when nothing is filled; the
 automatic first-row selection never counts. A Save request saves in the current
 folder; in Recent, which has no folder of its own, it saves in the folder of the
 filled or cursor file. Outside Recent, moving the cursor changes neither the
-name nor the destination. While the name or location field has focus, every key but **F1**,
-**Ctrl+Shift+M**, and **Escape** is left to the field; **Ctrl+A** selects the text.
-Every request starts with focus in the files. **Tab** goes from the files to the
-header, and from the header to the **Name** field when the request has one (a
-single-file Save request or a file Open request). From the **Name** field,
-**Tab** follows the dialog's ordinary focus order to the next control, and
-**Escape** returns to the files with the edit kept.
+name nor the destination. While the name or location field has focus, every key
+but **F1**, **Ctrl+K**, **Ctrl+Shift+M**, and **Escape** is left to the field,
+except that **Tab** and **Shift+Tab** leave the **Name** field; **Ctrl+A**
+selects the text. Every request starts with focus in the files. **Tab** goes
+from the files to the header, from the header to the **Name** field when the
+request has one (a single-file Save request or a file Open request), then
+through the request's options (file type, choices the application offers, and
+**Open files read-only**) and back to the files (or straight back to the files
+when there are no options). A request without a **Name** field goes from the
+header to its options, then back to the files. **Shift+Tab** steps back through
+the options to the **Name** field, and from the **Name** field returns to the
+files; **Escape** from the **Name** field also returns to the files with the
+edit kept.
 Saving over an existing file asks first with Cancel focused. Beside Cancel and
 Save, a Save request shows hints for **Enter**, plus **r** and **o** when it
 saves one named file.
@@ -967,9 +1123,11 @@ saves one named file.
 As in a window, **Enter** in the **f** or **s** prompt only applies it, and no
 top result is outlined; the next **Enter** acts on the focused hit as the table
 above describes.
-**F1** shows a reference listing only the keys the request allows; **Escape**
-closes it without canceling the request. The **g** panel leaves out **g t**,
-**g n**, **g +**, and **g −**.
+**F1** shows a reference listing only the keys the request allows (including
+**Open global search** and **Open containing folder (global search)** outside
+device-confined choosers, and **Tab / Shift+Tab in an inline rename**, while
+leaving out letter-bookmark rows); **Escape** closes it without canceling the
+request. The **g** panel leaves out **g t**, **g n**, **g +**, and **g −**.
 
 ## Still bound
 
@@ -998,12 +1156,16 @@ These GUI conventions stay available alongside the Yazi verbs:
 
 Context-menu shortcut hints follow this map (**x** cut, **y** yank, **p** paste,
 **d** / **D** trash / delete, with **D** also beside **Delete without Trash**, **r** rename, **M** / **C** move / copy to, **R**
-restore, **i** quick preview, next column, or folder peek). The file chooser has no **i** preview, so its Quick preview item
+restore, **i** quick preview, next column, or folder peek, and **Ctrl+Shift+N**
+beside **New Folder**). The file chooser has no **i** preview, so its Quick preview item
 shows no hint. **Duplicate**, **Copy path**, **Pin to sidebar**, and **Open in
 Terminal** show no hint, because their default keys (**Ctrl+D**, **y**, **p**,
 **Ctrl+Alt+T**) are remapped or not part of this map; **Space** for preview and **Ctrl+R**
 for rename are hidden too. Use **c c** to copy a path and **g +** to pin.
-Properties keeps **Alt+Enter**.
+Properties keeps **Alt+Enter**. Rebinding or unbinding a hinted command in
+**Settings → Keyboard** updates its context-menu hint and accelerator live
+(**Duplicate**, **Copy path**, **Pin to sidebar**, and **Open in Terminal**
+continue to show no hint in 10xer mode even when bound).
 
 ## Not bound
 
@@ -1022,3 +1184,18 @@ These default-map shortcuts are unbound or remapped while the mode is on:
 | **Ctrl+R** | Invert selection. Rename is **r** / **F2**. |
 | **y** / **p** (default map) | Yank / paste. Path copy is **c c**; pin with **g +** and jump to a pin with **g** then a digit. |
 | **Space** | Toggle selection. Preview is **i** on a file; in List and Columns, **l** / **Right** also open it and move the keys into it. |
+
+Both maps can be customized separately in **Settings → Keyboard** (or under
+`[keymap.default]` and `[keymap.tenxer]` in `settings.toml`). In the **10xer
+mode** table, commands with no shipped key show **Not bound**; binding a key
+there to duplicate, pin, jump to folder, arrow scope, or copy path (on a key
+that types nothing, such as one with Ctrl or an F key) runs it in 10xer mode.
+In the **Default** table, direct file verbs bound there — such as Open With,
+Move to, Copy to, Copy as name, Compress, and Extract to — act only on the
+selection, never on an unselected cursor item (in Columns, with nothing selected
+in the deepest non-root column, they target the folder that column descends from, as Copy
+does). In List view with the focused row unselected, they open no prompt or
+dialog and leave the clipboard unchanged, flashing `Nothing to open` for Open
+With, `Nothing to move` for Move to, `Nothing to copy` for Copy to and Copy as
+name, `Nothing to compress` for Compress, and `Nothing to extract` for Extract
+to.

@@ -1,6 +1,6 @@
 ---
 nodes: [browser/search, browser/search/filter, browser/search/exclusions]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Find files
@@ -17,17 +17,15 @@ Home and every mounted local drive, from any folder.
 
 1. Open a folder and press Ctrl+F, or click the funnel button in the pane.
 2. Type part of a name, such as `invoice`.
-3. Press Enter to open the top result, which shows an accent outline. Or press
-   Down to reach the results, then Enter to open one.
-4. Press Escape to get the full listing back.
+3. Press Enter to open the outlined top result, or Down to pick one and Enter.
+4. Type `/` when the top result is a folder to enter it and keep filtering.
+   Press Escape to restore the full listing.
 
-You can skip Ctrl+F. With **Type to search** on, the default, start typing in
-a file view and the filter opens with what you typed. Press `/` to open an
-empty filter.
+You can skip Ctrl+F: with **Type to search** on (the default), start typing in
+a file view to filter, or press `/` for an empty filter.
 
-The filter searches the current folder and its subfolders, showing each
-subfolder result's path below its name. Queries match names only, ignoring
-case.
+The filter searches the current folder and its subfolders (showing relative
+paths below names), matching names case-insensitively:
 
 | Query | Finds |
 | --- | --- |
@@ -39,9 +37,8 @@ case.
 
 `*` is the only wildcard; `?` and `[]` match themselves.
 
-Results act like normal items: drag them, copy them, or right-click for the
-item menu. Space previews the selected file, and one click on a folder result
-opens it.
+Results act like normal items: drag, copy, or right-click them. Space previews
+the selected file, and one click opens a folder result.
 
 ## Search everywhere
 
@@ -50,12 +47,14 @@ opens it.
 <!-- node: browser/search, Keyboard and activation -->
 
 1. Press Ctrl+K, or click the search button in the header.
-2. Type a name or a piece of a path, such as `cat-01`.
-3. Press Up and Down to pick a result, then Enter, or click it, to open it.
+2. Type a name, path fragment, or multiple words, such as `duck txt`.
+3. Press Up and Down to pick a result, then Enter or click to open it.
 
-Matching is fuzzy: the characters you type must appear in order, in the name or
-the path. `cat-01` lists `cat-01-photo.jpg` first, and
-`bucket-cat/file-01-noise.jpg` below it.
+Space-separated words match in any order across names and paths, forgiving one
+typo per word of four or more letters or digits (`duck txt` ranks
+`duck txt notes.md` above `ducks_in_the_pool.txt`). Single words and fallback
+hits match fuzzily in character order (`cat-01` ranks `cat-01-photo.jpg` above
+`bucket-cat/file-01-noise.jpg`).
 
 - Opening a folder goes into that folder.
 - Opening a file shows it selected in its folder, with quick preview open.

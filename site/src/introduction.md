@@ -1,13 +1,13 @@
 ---
 nodes: [app/packaging/installer]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Start here
 
-Strata is a fast, keyboard-first GTK file manager for Linux. It is built for
-Arch Linux and Omarchy, and may also run on other x86_64 or aarch64 Linux
-systems with GTK 4.12 or newer and glibc 2.39 or newer.
+Strata is a fast, keyboard-first GTK file manager for Linux, built for Arch
+Linux and Omarchy. It may also run on other x86_64 or aarch64 Linux systems with
+GTK 4.12+ and glibc 2.39+.
 
 ## Install
 
@@ -18,36 +18,33 @@ systems with GTK 4.12 or newer and glibc 2.39 or newer.
 <!-- node: app/packaging/installer, Install -->
 <!-- node: app/packaging/installer, Desktop integrations -->
 
-Run this in a terminal as your normal user, not root:
+Run this as your normal user, not root:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/lgse/strata/main/install.sh | bash
 ```
 
-The installer walks you through five steps:
+The installer runs five steps:
 
-1. It checks your machine: x86_64 or aarch64 and glibc 2.39 or newer. It prints
-   your distribution and architecture, such as `Arch Linux · x86_64`.
-2. Under **Choose your setup**, pick **Install Strata (recommended)** to get
-   every integration your system supports: the application launcher, Strata as
-   the default file manager and for "Open file location", and the Open and Save
-   dialogs. On Arch-based systems it adds SMB share and camera RAW support when
-   they are missing, on Omarchy the file-manager shortcuts, and with udiskie
-   encrypted-drive unlock. Pick **Customize installation** to uncheck any of
-   them. On other distributions, it lists the libraries to install and stops
-   unless you confirm they are installed.
+1. It checks your machine (x86_64 or aarch64, glibc 2.39+) and prints your
+   distribution and architecture, such as `Arch Linux · x86_64`.
+2. Under **Choose your setup**, pick **Install Strata (recommended)** for every
+   integration your system supports: application launcher, default file manager,
+   "Open file location", and Open and Save dialogs. On Arch-based systems it
+   adds missing SMB share and camera RAW support, on Omarchy the file-manager
+   shortcuts, and with udiskie encrypted-drive unlock. Pick **Customize
+   installation** to uncheck any option. On other distributions, it lists
+   required libraries and stops unless you confirm they are installed.
 3. It downloads the latest stable release's signed manifest, verifies its
-   signature, and checks the archive's size and SHA-256 against it before
-   extracting anything. It needs no GitHub account or `gh`.
-4. On Arch-based systems, including Omarchy, it installs the missing packages in
-   one `sudo pacman` transaction, with pacman's own confirmation.
-5. It installs the binary to `~/.local/bin/strata`, then sets up the
-   integrations you chose.
+   signature, and checks the archive's size and SHA-256 before extracting. It
+   needs no GitHub account or `gh`.
+4. On Arch-based systems, including Omarchy, it installs missing packages in one
+   `sudo pacman` transaction with pacman's confirmation.
+5. It installs `~/.local/bin/strata`, then sets up your chosen integrations.
 
 Press `q` in a menu to cancel without changing anything (Escape also works in
-the arrow-key menu). If the summary
-warns that `~/.local/bin` is not on `PATH`, add it in your shell configuration, or
-start Strata from your launcher.
+the arrow-key menu). If the summary warns that `~/.local/bin` is not on `PATH`,
+add it in your shell configuration, or start Strata from your launcher.
 
 ## First launch
 
@@ -60,7 +57,11 @@ strata
 ```
 
 <!-- Screenshot: introduction-first-launch.png. Strata just after first launch:
-Home open in Columns view, sidebar on the left, footer showing "F1  Shortcuts". -->
+Home open in Columns view, sidebar on the left with inline PINNED/DEVICES
+dividers, footer showing "F1 Shortcuts" at the left and the selected item's name
+and modified date (or item count) at the right. Window buttons depend on desktop
+(hidden on Hyprland, Sway, i3, and niri; Minimize, Maximize, and Close shown on
+GNOME, KDE, and other desktops). -->
 
 Strata opens your home folder in Columns view. Each folder you open adds a
 column to the right, so the path you took stays visible. The sidebar lists Home,

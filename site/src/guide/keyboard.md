@@ -1,6 +1,6 @@
 ---
 nodes: [app/shortcut-reference, app/keyboard-shortcuts, browser/selection/keyboard-navigation]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Keyboard
@@ -24,9 +24,10 @@ the top navigation bar.
 | Space | Preview a file, or open a folder |
 | Alt+Left / Alt+Right | Back / forward in history |
 | Alt+Up | Go to the parent folder |
+| Alt+Down | Make the focused pane the first pane (Columns) |
 | Ctrl+C / Ctrl+X / Ctrl+V | Copy, cut, paste |
 | Ctrl+Z / Ctrl+Shift+Z | Undo / redo the last file operation |
-| F2 | Rename |
+| F2 | Rename (Tab / Shift+Tab moves to the next / previous item) |
 | Delete / Shift+Delete | Move to Trash / delete permanently |
 | Ctrl+1 / Ctrl+2 / Ctrl+3 | Switch to Columns, Icons, or List |
 | Ctrl+T / Ctrl+W | New tab / close the active tab |
@@ -44,7 +45,8 @@ the top navigation bar.
    finds global search.
 3. Press F1 or Escape to close it. Focus returns where it was.
 
-The list shows only the keys that work in the current view.
+The list shows only the keys that work in the current view and updates live if
+you remap shortcuts in **Settings → Keyboard**.
 
 ## Move through views
 
@@ -55,16 +57,18 @@ The list shows only the keys that work in the current view.
 Plain arrows move focus. In Icons and List they never change directory.
 
 - **Columns:** Up and Down move through a column. Right enters the folder,
-  Left goes back to the parent column. Right never opens a file; press Enter
-  to open it. If the file's preview is showing, Right moves focus into it.
-- **Icons:** arrows move one tile in that direction.
+  Left goes back to the parent column, and Alt+Down makes the focused column
+  the first column. Right never opens a file; press Enter to open it. If the
+  file's preview is showing, Right moves focus into it.
+- **Icons:** arrows move one tile in that direction. Left from the start of a
+  later row wraps to the previous row's last tile.
 - **List:** Up and Down move through rows.
 
 Keep going past the edge to reach the rest of the window:
 
 - Up from the first item focuses the pane header. Left and Right move between
   its buttons, Enter or Space presses one, and Down returns to your file.
-- Left focuses the sidebar: from the left edge in Icons, any row in List, or
+- Left focuses the sidebar: from the first tile in Icons, any row in List, or
   the first column in Columns. Up and Down move between places, and Right
   returns to the files.
 - Up from the top of the sidebar reaches the top navigation bar.
@@ -90,6 +94,9 @@ opens the pane filter with what you typed and shows only matching items (see
   Ctrl+C is the key that types с. Digits count by position, so Ctrl+1 works
   on AZERTY without Shift. In a text field, input method keys such as
   Ctrl+Space for fcitx5 go to the input method.
+- Remap shortcuts for either the default or 10xer map in **Settings → Keyboard**.
+  Changes apply immediately in every open window and update menus, tooltips,
+  and the F1 reference.
 - Turn on **Keep arrows in file list** in **Settings → General** to stop
   arrows leaving the files. Ctrl+\ toggles it, and Ctrl+Shift+B jumps to the
   sidebar.

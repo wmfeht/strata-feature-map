@@ -1,40 +1,40 @@
 ---
 nodes: [settings/preferences, settings/preferences/storage, settings/preferences/date-format, settings/preferences/language]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Settings
 
-Change how Strata looks and behaves from one panel, and keep most settings in one
-TOML file you can track with your dotfiles.
+Change how Strata looks and behaves from one panel, and keep most settings in
+one TOML file you can track in your dotfiles.
 
 ## Open Settings
 
 <!-- node: settings/preferences, Opening and closing -->
 <!-- node: settings/preferences, Settings search -->
 
-Press Ctrl+, or click the gear (**Settings**) in the window header. The panel
-first opens on **General**; the other pages are **Appearance**, **Actions**,
-**Integrations**, **Updates**, **Diagnostics**, and **About**.
+Press Ctrl+, or click **Settings** in the header. The panel opens immediately at
+the browser's text size (capped at 1250×800 px), starting on **General**; the
+other pages are **Appearance**, **Actions**, **Keyboard**, **Integrations**,
+**Updates** (hidden on builds without the in-app updater), **Diagnostics**, and
+**About**.
 
-Type in **Search settings** to jump to a row: "font size" finds **Text size**.
-Escape clears the search; press it again, or click outside the panel, to close
-Settings.
-
-To check what previews and devices rely on, open **Diagnostics** and click
-**Run**; **Copy report** copies the results.
+Type in **Search settings** to jump to a row ("font size" finds **Text size**).
+Press Escape to clear the search; press it again or click outside to close. To
+check preview and device dependencies, open **Diagnostics** and click **Run**
+(**Copy report** copies the output).
 
 ## Find settings.toml
 
 <!-- node: settings/preferences/storage, Saving -->
 <!-- node: settings/preferences/storage, Loading and recovery -->
 
-Every preference change is saved at once to `~/.config/strata/settings.toml`, or
-`$XDG_CONFIG_HOME/strata/settings.toml` when you set that variable. A fresh
-install has no file until your first change.
+Changes save immediately to `~/.config/strata/settings.toml` (or
+`$XDG_CONFIG_HOME/strata/settings.toml`). Fresh installs create the file on the
+first change.
 
-To edit it by hand, close every Strata window, change values in place (a key
-written twice makes the file invalid), and reopen Strata:
+To edit by hand, close every Strata window, edit in place (duplicate keys make
+the file invalid), and reopen Strata:
 
 ```toml
 language = "fr"
@@ -48,8 +48,8 @@ show_hidden = true
 <!-- node: settings/preferences/storage, Loading and recovery -->
 <!-- node: settings/preferences/storage, Saves from several processes -->
 
-Change any setting once so the file exists. Then close Strata, move the file
-into your repository, and link it back:
+Change any setting once so the file exists, close Strata, move it into your
+dotfiles, and symlink it back:
 
 ```sh
 mkdir -p ~/dotfiles/strata
@@ -57,19 +57,15 @@ mv ~/.config/strata/settings.toml ~/dotfiles/strata/settings.toml
 ln -s ~/dotfiles/strata/settings.toml ~/.config/strata/settings.toml
 ```
 
-On another machine, close Strata, remove any `~/.config/strata/settings.toml`,
-run `mkdir -p ~/.config/strata`, and run the same `ln -s` line.
-Strata writes through the link and keeps the file's permissions. The link and
-the file must both be yours, and the file must exist.
+On another machine, close Strata, remove any existing `settings.toml`, run
+`mkdir -p ~/.config/strata`, and run the same `ln -s` command. Strata writes
+through your symlink and preserves permissions, provided you own both link and
+existing target.
 
-Strata reads the file only at startup, so restart it after you pull. A save
-writes only the settings you changed in Strata, so pulled changes to other
-settings survive.
-
-Link the file, not `~/.config/strata`: `tabs.toml` there changes as you work.
-Link its `themes/` folder too, or a missing custom theme falls back to Azure
-Glow and your next change saves that. Copy custom actions into `actions/`
-rather than linking it: Strata cannot manage actions in a linked `actions/`.
+Restart Strata after pulling updates; each save updates only changed keys so
+pulled edits to other keys survive. Link `settings.toml` and `themes/` (not
+`~/.config/strata`, where `tabs.toml` churns); copy custom actions into
+`actions/` instead of linking it.
 
 ## Settings worth changing
 
@@ -77,28 +73,29 @@ rather than linking it: Strata cannot manage actions in a linked `actions/`.
 <!-- node: settings/preferences, Units -->
 <!-- node: settings/preferences/date-format, Choosing a format -->
 <!-- node: settings/preferences/date-format, Relative labels -->
+<!-- node: settings/preferences, Video preview start -->
 <!-- node: settings/preferences, Default directory -->
 <!-- node: settings/preferences, Hidden files -->
 
 ### Language
 
-**General → Language** offers **Auto-detect**, which follows your system
-language, and 12 languages listed by their own names, such as **Français** or
-**正體中文**. Click **Restart now** to apply the change. Japanese, Korean, and
-Chinese need a CJK font such as Noto Sans CJK.
+Under **General → LANGUAGE & UNITS**, **Language** offers **Auto-detect** and 13
+languages by their own names, such as **Français**, **Magyar**, or **正體中文**.
+Click **Restart now** to apply. Japanese, Korean, and Chinese need a CJK font
+like Noto Sans CJK.
 
-In the file, write `language = "auto"` or a code: `en`, `fr`, `de`, `es`, `it`,
-`pt-BR`, `ru`, `vi`, `ja`, `ko`, `zh-CN`, or `zh-TW`.
+In `settings.toml`, use `"auto"` or `en`, `fr`, `hu`, `de`, `es`, `it`, `pt-BR`,
+`ru`, `vi`, `ja`, `ko`, `zh-CN`, or `zh-TW`.
 
 ### Units
 
-**General → Units** picks **Metric**, the default, or **Imperial** for
-distances and heights, such as in route previews.
+In the same **LANGUAGE & UNITS** group, **Units** picks **Metric** (default) or
+**Imperial** for distances, heights, and volumes, such as in route previews.
 
 ### Modified date format
 
-**General → Modified date format** sets how file times read in lists and
-previews.
+**General → Modified date format** sets file times in lists (including the
+optional **Created** column), tooltips, and previews.
 
 | Choice | Looks like | `date_format =` |
 | --- | --- | --- |
@@ -106,16 +103,28 @@ previews.
 | **ISO 8601** | `2026-09-17 14:30` | `"iso"` |
 | **Long** | "September 17, 2026, 14:30" | `"long"` |
 
+### Video preview start
+
+Under **General → BROWSING → Video preview start**, pick 0–99% (steps of 5) to
+open videos partway in. Videos already previewed this session resume where you
+left off.
+
+### Window buttons
+
+Under **General → WINDOW BUTTONS**, use **Show minimize button**, **Show
+maximize button**, and **Show close button** to toggle top-bar buttons. Without
+a saved choice, Strata hides all three on Hyprland, Sway, i3, and niri, and
+shows them elsewhere.
+
 ### Where new windows open
 
-Under **General → Default directory**, click **Home directory** and pick a
-folder. New windows open there unless they have a folder or tabs to restore;
-turn off **Restore open tabs** to always start there. **Reset** returns home.
+Under **General → Default directory**, click **Home directory** to pick a
+folder; turn off **Restore open tabs** to always open there. **Reset** restores
+home.
 
 ### Hidden files
 
-Press Ctrl+H or Ctrl+. to show or hide hidden files in every window. Strata
-remembers the choice.
+Press Ctrl+H or Ctrl+. to toggle hidden files across all windows.
 
 ## Good to know
 
@@ -124,15 +133,14 @@ remembers the choice.
 <!-- node: settings/preferences/storage, Save notices -->
 <!-- node: settings/preferences/storage, Saving -->
 
-- A change in one window applies to every open window at once, except
-  **Language** and **Appearance → Interface renderer**, which wait for a restart.
-- Opening Settings never writes to `settings.toml`; only a change does.
-- A bad value, such as `show_hidden = "yes"`, falls back to its default alone.
-  A list with one bad entry keeps its other entries.
-- If the file is not valid TOML, Strata starts with defaults and never saves
-  over it; your first change shows **Settings file can't be read**.
-- If a save fails, **Settings can't be saved** appears; each new change
-  retries.
+- Changes apply to every open window at once, except **Language** and
+  **Appearance → Interface renderer**, which apply on restart.
+- Opening Settings never writes to `settings.toml`.
+- One bad value falls back to its default alone; a list with one bad entry keeps
+  the rest.
+- Invalid TOML loads defaults and disables saving; your first change shows
+  **Settings file can't be read**.
+- Failed saves show **Settings can't be saved** and retry on each change.
 
 **Full detail:** the [Themes reference](../reference/themes.md) covers
 **Appearance**; [Browser tabs](../reference/keyboard-navigation.md#browser-tabs)

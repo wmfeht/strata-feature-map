@@ -26,7 +26,7 @@ nodes:
   - integration/10xer-mode
   - integration/10xer-mode/preview-keys
   - remote/file-providers/network-locations
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Installation and desktop integration
@@ -39,6 +39,8 @@ reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
 <!-- node: devices/volumes, Discovery -->
 <!-- node: integration/file-manager-interface, Activation and installation -->
 <!-- node: app/packaging, Desktop entry and icon -->
+<!-- node: app/packaging, Nix -->
+<!-- node: app/updates, Builds without the updater -->
 <!-- node: app/updates/install -->
 <!-- node: app/updates/package-managed -->
 <!-- node: app/packaging/aur -->
@@ -322,7 +324,7 @@ The installer then runs the selected integrations in this order:
 - **Open and Save dialogs** runs `strata --install-portal`, which restarts the
   portal service; close open file dialogs first. If it fails, the installer
   exits with "File chooser setup failed. Strata is installed; retry in Settings →
-  General → System file chooser." (the row is **System file manager**).
+  General → Desktop integration → System file manager."
 - **Omarchy file-manager shortcuts** edits the bindings file; see [Make Strata
   the Omarchy file manager](#make-strata-the-omarchy-file-manager).
 - **Encrypted-drive unlock** runs `strata --install-udiskie-unlock`. If it fails,
@@ -344,18 +346,20 @@ the log path. A failure after the binary is installed reads "Strata is
 installed, but setup did not finish." instead.
 
 The installer translates its menus, step labels, installation plan, and
-summary. Most other error and warning lines, such as "Unknown option: …" and the
-signature and digest errors, stay English in every language. The
-`--with-udiskie-unlock` requirement, the "Open file location" reload warning,
-"Failed: \<step>", "Could not read your selection.", "Choose one of the listed
-options.", "Installation cancelled. No changes made.", and the closing "did not
-finish" lines are translated. The language
-follows the first supported `LANGUAGE` entry, then `LC_ALL`, `LC_MESSAGES`, or
-`LANG`, and is English when the first of those three that is set is `C` or
-`POSIX`, or when none is set. `zh_TW`, `zh_HK`,
-`zh_MO`, and `zh-Hant` locales show Traditional Chinese; other `zh` locales show
-Simplified Chinese. The installer ignores the language saved in Strata's
-Settings.
+summary into 13 locales: English, French, German, Hungarian, Spanish, Japanese,
+Brazilian Portuguese, Korean, Vietnamese, Italian, Russian, Simplified Chinese,
+and Traditional Chinese. Most other error and warning lines, such as "Unknown
+option: …" and the signature and digest errors, stay English in every language.
+The `--with-udiskie-unlock` requirement, the "Open file location" reload
+warning, "Failed: \<step>", "Could not read your selection.", "Choose one of the
+listed options.", "Installation cancelled. No changes made.", and the closing
+"did not finish" lines are translated. The language follows the first supported
+`LANGUAGE` entry, then `LC_ALL`, `LC_MESSAGES`, or `LANG`, and is English when
+the first of those three that is set is `C` or `POSIX`, or when none is set.
+`zh_TW`, `zh_HK`, `zh_MO`, and `zh-Hant` locales show Traditional Chinese; other
+`zh` locales show Simplified Chinese. Paths in messages show literally, even
+when they contain `&` or `%{version}`. The installer ignores the language saved
+in Strata's Settings.
 
 ### AI-assisted installation
 
@@ -432,7 +436,17 @@ sudo pacman -S --needed bubblewrap desktop-file-utils ffmpeg ffmpegthumbnailer f
 sudo pacman -S --needed gvfs-smb imagemagick libraw dcraw squashfs-tools
 ```
 
-GTK **4.12 or newer** and glibc **2.39 or newer** are required. Other glibc-based distributions may work when they provide equivalent runtime libraries, but their package names and binary compatibility vary. Systems with an older glibc must [build Strata from source](https://github.com/lgse/strata/blob/v1.1.1/README.md#development-and-documentation).
+On Fedora:
+
+```bash
+sudo dnf install bubblewrap ffmpeg-free ffmpegthumbnailer fontconfig \
+  gstreamer1 gstreamer1-plugin-libav gstreamer1-plugins-base gstreamer1-plugins-good \
+  gtk4 gtksourceview5 gvfs poppler-glib
+# Optional SMB and broader camera RAW support, plus squashfs-tools:
+sudo dnf install gvfs-smb ImageMagick LibRaw-samples dcraw squashfs-tools
+```
+
+GTK **4.12 or newer** and glibc **2.39 or newer** are required. Other glibc-based distributions may work when they provide equivalent runtime libraries, but their package names and binary compatibility vary. Systems with an older glibc must [build Strata from source](https://github.com/lgse/strata/blob/v1.2.2/README.md#development-and-documentation).
 
 Device discovery requires the GVfs UDisks2 volume monitor (`gvfs` on Arch and
 Fedora; `gvfs-daemons` on Debian/Ubuntu). Without that backend, removable drives
@@ -447,12 +461,12 @@ copies the results for a bug report.
 
 #### 2. Download and verify
 
-From the [latest release](https://github.com/lgse/strata/releases/latest), download the `.tar.gz` matching `$target` together with `strata-update-manifest.json` and `strata-update-manifest.signatures.json` over HTTPS. The manifest is signed with the Ed25519 release key from [`data/update-keys.json`](https://github.com/lgse/strata/blob/v1.1.1/data/update-keys.json), the same key the in-app updater trusts. Verify the signature, then compare the archive with its signed entry:
+From the [latest release](https://github.com/lgse/strata/releases/latest), download the `.tar.gz` matching `$target` together with `strata-update-manifest.json` and `strata-update-manifest.signatures.json` over HTTPS. The manifest is signed with the Ed25519 release key from [`data/update-keys.json`](https://github.com/lgse/strata/blob/v1.2.2/data/update-keys.json), the same key the in-app updater trusts. Verify the signature, then compare the archive with its signed entry:
 
 ```bash
 cd ~/Downloads
 archive="strata-<version>-${target}.tar.gz"
-key=$(curl -fsSL https://raw.githubusercontent.com/lgse/strata/v1.1.1/data/update-keys.json | grep -o '[0-9a-f]\{64\}' | head -1)
+key=$(curl -fsSL https://raw.githubusercontent.com/lgse/strata/v1.2.2/data/update-keys.json | grep -o '[0-9a-f]\{64\}' | head -1)
 printf '302a300506032b6570032100%s' "$key" | tr a-f A-F | basenc --base16 -d > release-key.der
 { printf 'strata-update-manifest-v1\0'; cat strata-update-manifest.json; } > signed-message
 grep -o '"signature":"[0-9a-f]*"' strata-update-manifest.signatures.json | head -1 | cut -d'"' -f4 | tr a-f A-F | basenc --base16 -d > signature
@@ -502,6 +516,104 @@ gtk-update-icon-cache -qtf "$data"/icons/hicolor 2>/dev/null || true
 ```
 
 User preferences and custom themes remain under the XDG configuration directories so an uninstall does not destroy personal settings.
+
+### Nix and NixOS
+
+Build and run Strata from source with Nix on `x86_64-linux` or `aarch64-linux`:
+
+```bash
+nix run github:lgse/strata
+nix profile add github:lgse/strata
+```
+
+The flake exposes `packages.<system>.strata` and `packages.<system>.default`
+for `x86_64-linux` and `aarch64-linux`. For NixOS or Home Manager, add a flake
+input and pass `inputs` through `specialArgs` (NixOS) or `extraSpecialArgs`
+(Home Manager):
+
+```nix
+inputs.strata.url = "github:lgse/strata";
+```
+
+```nix
+{ inputs, pkgs, ... }:
+{
+  # Home Manager; use environment.systemPackages instead for NixOS.
+  home.packages = [ inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+}
+```
+
+Update the flake input and rebuild to upgrade. On NixOS, enable
+`services.gvfs.enable` for network shares and `services.udisks2.enable` for
+disk management.
+
+- The Nix package builds with `STRATA_UPDATER=disabled`, so it has no **Updates**
+  page and never checks for updates in the app.
+- Non-free UnRAR support is omitted by default. To enable it from a package set
+  that allows unfree software (such as `nixpkgs.config.allowUnfree = true;`),
+  which adds the `unfreeRedistributable` license:
+
+  ```nix
+  pkgs.callPackage "${inputs.strata}/package.nix" { rarSupport = true; }
+  ```
+
+- The package installs `share/applications/io.github.lgse.Strata.desktop` with
+  `Exec=` pointing at its own `bin/strata`, the icon under
+  `share/icons/hicolor/scalable/apps`, `LICENSE` and `THIRD_PARTY_LICENSES.md`
+  under `share/licenses/strata/`, and an inactive
+  `share/strata/io.github.lgse.Strata.FileManager1.service` template pointing at
+  `bin/strata`.
+- It installs `share/strata/install-source.toml` with `manager = "Nix"` and
+  `package = "strata"`, so **Settings → Diagnostics** reports "Installed by Nix
+  as strata." A flake build from a git reference reports the flake's short
+  revision as the Diagnostics build commit (with `-dirty` for a dirty tree); a
+  `path:` build reports `unknown`.
+- Bubblewrap and the preview helpers come from the package closure, so image and
+  video previews work without system copies. Terminals and Open With programs
+  launched from the Nix build keep your `PATH`; the wrapper adds no helper
+  directories to it.
+- The package builds with `STRATA_INTEGRATIONS=package`, so the file chooser
+  portal, FileManager1 service, and udiskie unlock hook are configured through
+  Nix instead of Settings or the command line. It exposes
+  `strata.fileChooserPortal` (holding `strata.portal` and the portal D-Bus
+  service) and `strata.fileManagerService` (holding the FileManager1 D-Bus
+  service), each with `Exec` set to the package's `bin/strata` wrapper rather
+  than `bin/.strata-wrapped`. `nix flake check` builds the package and both
+  service-file derivations (the Rust test suite does not run in the Nix build).
+
+On NixOS:
+
+```nix
+{ inputs, pkgs, ... }:
+let
+  strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
+{
+  environment.systemPackages = [ strata ];
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [ strata.fileChooserPortal ];
+  xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+  services.dbus.packages = [ strata.fileManagerService ];
+}
+```
+
+Replace `gtk` with the chooser backend your desktop already uses, and keep
+`strata.fileManagerService` out of `services.dbus.packages` if another file
+manager should keep handling "Open file location". Home Manager provides the
+same `xdg.portal` options; set
+`xdg.mimeApps.defaultApplications."inode/directory" = "io.github.lgse.Strata.desktop";`
+for the default folder handler, and configure encrypted-volume unlock through
+`services.udiskie.settings`:
+
+```nix
+services.udiskie.settings = {
+  program_options = {
+    event_hook = [ (lib.getExe strata) "--udiskie-hook" "{event}" "{id_usage}" "{device_file}" "{id_uuid}" ];
+    password_prompt = false;
+  };
+  device_config = [ { is_luks = true; automount = false; } ];
+};
+```
 
 ### Arch packages
 
@@ -578,8 +690,9 @@ See [Signed updates](signed-updates.md) for manifest and archive checks.
 ### Package-managed installations
 
 Strata treats itself as package-managed when its install prefix has
-`share/strata/install-source.toml`, which the Arch packages write, or when pacman
-owns the binary. The marker counts even when it cannot be read or parsed. A
+`share/strata/install-source.toml`—which the Arch packages write for AUR update
+checks (the Nix package installs a minimal marker for Diagnostics and compiles
+the updater out)—or when pacman owns the binary. The marker counts even when it cannot be read or parsed. A
 pacman-owned binary on a system whose `/etc/os-release` has `ID=omarchy` is
 Omarchy-managed. If pacman is installed but the ownership query cannot run,
 Strata also disables in-place updates. The Omarchy and pacman classification
@@ -616,6 +729,14 @@ AUR package, even on Omarchy or when pacman owns the binary. A binary no package
 - A pacman install tells you to install it through a full system update.
 - Package-managed installs show no **Install a specific release** row.
 
+Distributions whose own packages deliver updates can compile Strata with
+`STRATA_UPDATER=disabled` (as the Nix package does). Such a build has no
+**Updates** entry in Settings navigation, no **Updates** page, and never runs
+automatic update checks or shows the sidebar update notice. Leaving
+`STRATA_UPDATER` unset, empty, or set to `enabled` (whitespace trimmed) keeps
+the updater; any other value fails the build with
+`STRATA_UPDATER must be "enabled" or "disabled"`.
+
 ## Usage and desktop integration
 
 <!-- node: browser/navigation/startup-arguments -->
@@ -637,6 +758,7 @@ AUR package, even on Omarchy or when pacman owns the binary. A binary no package
 <!-- node: app/packaging/installer, Omarchy keybinds -->
 <!-- node: devices/volumes/udiskie-unlock -->
 <!-- node: devices/volumes, Discovery -->
+<!-- node: devices/volumes, Row buttons -->
 <!-- node: devices/volumes, Mounting -->
 <!-- node: devices/volumes/camera -->
 <!-- node: preview/preview-panel, Images and PDFs -->
@@ -685,13 +807,14 @@ name the tab strip shows, so taskbars, window switchers, and scripts such as
 `hyprctl clients` can tell windows apart. The title follows navigation and tab
 switches, and reads "Strata" until the first folder opens.
 
-`strata --version` prints one line, such as `strata 1.1.1`, and exits without
+`strata --version` prints one line, such as `strata 1.2.2`, and exits without
 opening a window. Prerelease builds include their suffix, such as `-rc.1`,
 matching **Settings → Updates**. A debug build, such as one from `mise run dev`,
-prints `strata <version>+debug`. The flag must come first: `strata ~/Documents
---version` launches Strata instead.
+prints `strata <version>+debug`. The flag must come first: `strata --version
+~/Documents` prints the version, whereas `strata ~/Documents --version` launches
+Strata instead.
 
-In the default map, useful shortcuts include Ctrl+K to search Home and mounted local drives from any folder, Ctrl+L for a path or URI, Ctrl+F to filter the current pane, Ctrl+Z to undo or Ctrl+Shift+Z to redo the latest reversible file operation, Space for preview, F2 to rename, Alt+Left and Alt+Right for Back and Forward, and Alt+Up for the parent folder.
+In the default map, useful shortcuts include Ctrl+K to search Home and the mounted local drives listed under **DEVICES** (excluding system mounts Devices hides, such as `/var/cache/pacman/pkg`, and non-native GVfs FUSE mirrors; listed kernel network mounts are still searched), Ctrl+L for a path or URI, Ctrl+F to filter the current pane, Ctrl+Z to undo or Ctrl+Shift+Z to redo the latest reversible file operation, Space for preview, F2 to rename, Alt+Left and Alt+Right for Back and Forward, and Alt+Up for the parent folder. **Copy path** copies a plain path without shell quoting, and Ctrl+L accepts plain paths as well as quoted or backslash-escaped terminal paths and `file://` URIs.
 
 Toggle [10xer mode](10xer-mode.md) with Ctrl+Shift+M for Yazi-style navigation and footer prompts; press Ctrl+Shift+M again to return to the default map. In 10xer mode, **q** in the file list does nothing, and **Q** closes the current window. In List and Columns, **l** / **Right** on a previewable file moves the keys into its preview, **h** returns them to the listing without closing the preview, and **i** toggles the preview.
 
@@ -716,10 +839,14 @@ xdg-mime query default inode/directory
 
 The final command should print `io.github.lgse.Strata.desktop`. The desktop entry's filename matches the `io.github.lgse.Strata` application ID that Strata's windows report, so desktop shells match a running window to this entry and draw its `Icon` value. The entry sets `Icon=io.github.lgse.Strata` and `StartupWMClass=io.github.lgse.Strata`. Log out and back in if a shell caches launcher icons.
 
-The entry declares `MimeType=inode/directory;` and
+The entry declares `MimeType=inode/directory;x-scheme-handler/trash;` and
 `Categories=Utility;FileTools;FileManager;`, so launchers list it as a file
-manager and it can be the default folder handler. Its generic name, comment, and
-keywords are translated into French, German, Spanish, Japanese, Brazilian
+manager and it can be the default folder handler and a `trash:///` handler.
+After `mise run install-local`, `gio mime x-scheme-handler/trash` lists Strata
+under Registered and Recommended applications; if `mimeapps.list` already sets
+another `x-scheme-handler/trash` default, that handler stays the default and
+Strata stays a candidate. Its generic name, comment, and keywords are
+translated into French, Hungarian, German, Spanish, Japanese, Brazilian
 Portuguese, Korean, Vietnamese, Italian, Russian, Simplified Chinese, and
 Traditional Chinese. It ships with `Exec=strata %U`; the commands above, the
 installer, and `mise run install-local` rewrite that to the installed binary's
@@ -729,7 +856,10 @@ window icon.
 The icon draws the Strata logo in blue and violet gradients on a rounded tile
 that fades from `#414868` at the top to `#1b1c27` at the bottom, with a faint
 light edge, so it stands out on light and dark docks alike. The icon rounds its
-own corners, because Linux desktops draw hicolor icons unmasked.
+own corners, because Linux desktops draw hicolor icons unmasked. Its SVG
+`viewBox` is the tile itself so the tile reaches every canvas edge and fills its
+panel or dock slot like neighboring icons, with the "S" mark filling most of the
+tile while keeping a margin to its edge (about 29×35 px in a 40 px slot).
 
 When building from source, `mise run install-local` installs the binary, icon, and desktop entry in the same locations, and `mise run uninstall-local` removes them.
 
@@ -816,6 +946,20 @@ open file dialogs before changing setup.
   --new-window` bindings. Without Nautilus, it reports "Nautilus was not
   detected; the Strata keyboard shortcuts were left unchanged." It refuses to
   change a Strata shortcut block you edited by hand.
+- In a build compiled with `STRATA_INTEGRATIONS=package` (unset, empty, or
+  `runtime`, trimmed, keeps the runtime installers; any other value fails the
+  build), **System file manager** shows only its title and "The package that
+  installed this build provides the file chooser portal and the file manager
+  service. Enable them in your system configuration as the package documentation
+  describes." — with no status lines, **Complete setup**, or **Restore default**
+  (searching Settings for "desktop integration" still finds the row). In such a
+  build, `--install-portal`, `--uninstall-portal`, `--dismiss-portal-prompt`,
+  `--install-udiskie-unlock`, and `--uninstall-udiskie-unlock` exit with status
+  1, write nothing under `~/.config` or `~/.local/share`, and print "The package
+  that installed this build provides its desktop integrations. Configure them in
+  your system configuration instead." Launch never restarts a stale portal
+  backend and in-app updates never refresh portal services, while `--portal`,
+  `--gapplication-service`, and `--udiskie-hook` run normally.
 
 ### Make Strata the Omarchy file manager
 
@@ -893,24 +1037,43 @@ strata --uninstall-udiskie-unlock
 
 This edits `~/.config/udiskie/config.yml` and records restore state in `~/.local/share/strata/udiskie-install/state.toml`. It is not a saved Strata preference. The Settings row appears only when Omarchy is detected and `udiskie` is on your `PATH`; the CLI flags are unattended and are not Omarchy-gated. An unattended install sets it up when `udiskie` is on `PATH`, and `--with-udiskie-unlock` requires it.
 
-Setup rewrites `config.yml` with a managed header, sets udiskie's `event_hook` to
-a list of the installed binary's absolute path followed by `--udiskie-hook
-{event} {id_usage} {device_file} {id_uuid}`, sets
-`password_prompt: false`, and turns off LUKS automount. When only `config.json`
-exists, setup converts it to `config.yml`, and restore writes it back as JSON.
-Setup then restarts udiskie, or starts `udiskie --automount --no-notify
---no-tray` if none is running; restore restarts udiskie only if it is running.
-If udiskie cannot be restarted, the command reports "Saved the udiskie
-configuration. Restart udiskie or log out for it to take effect." A `config.yml`
-that is a symlink or other non-regular file is refused with "Refusing to replace
-non-regular udiskie configuration \<path>". Setup also refuses a configuration
-that is not a YAML mapping, whose `program_options` is not a mapping, whose
-`device_config` is not a list, or whose existing `event_hook` or
-`password_prompt` is not a boolean, string, or list of strings. It reports
-"Refusing to change udiskie configuration: …" and leaves the file unchanged.
-Neither command installs or removes the
-`udiskie` package. **Use Strata** shows only while the integration is not
-configured, and **Restore default** only while there is something to restore.
+Setup rewrites `config.yml` with a managed header, keeps a backup of the
+original file as `config.yml.bak` or `config.json.bak` under
+`~/.local/share/strata/udiskie-install/`, sets udiskie's `event_hook` to a list
+of the installed binary's absolute path followed by `--udiskie-hook {event}
+{id_usage} {device_file} {id_uuid}`, sets `password_prompt: false`, and turns
+off LUKS automount. When only `config.json` exists, setup converts it to
+`config.yml`, and restore writes it back as JSON. On uninstall, when the
+restored settings equal the original file's, Strata writes the original back
+byte for byte, keeping comments and formatting; otherwise (or for setups made by
+an earlier Strata version without a `.bak` backup) it rewrites the settings,
+keeping your later edits and removing only Strata's (a rewritten `config.json`
+ends with a newline). Uninstall also removes `~/.config/udiskie/` if install
+created it and it is empty. Setup then restarts udiskie, or starts `udiskie
+--automount --no-notify --no-tray` if none is running; restore restarts udiskie
+only if it is running. If udiskie cannot be restarted, the command reports
+"Saved the udiskie configuration. Restart udiskie or log out for it to take
+effect." In Settings, **Use Strata** or **Restore default** shows that warning
+as a non-error message until the next change on the row. The CLI install and
+uninstall commands print their result and any restart warning in the system
+locale (such as Hungarian under `LANG=hu_HU.UTF-8`), not the saved app language.
+A `config.yml` that is a symlink or other non-regular file is refused with
+"Refusing to replace non-regular udiskie configuration \<path>". Setup also
+refuses a configuration that is not a YAML mapping, whose `program_options` is
+not a mapping, whose `device_config` is not a list, or whose existing
+`event_hook` or `password_prompt` is not a boolean, string, or list of strings.
+It reports "Refusing to change udiskie configuration: …" and leaves the file
+unchanged. Neither command installs or removes the `udiskie` package. **Use
+Strata** shows only while the integration is not configured, and **Restore
+default** only while there is something to restore. The Settings row's 2-second
+availability poll runs only while Settings is open, so availability can lag up
+to 2 seconds after opening Settings. In a `STRATA_INTEGRATIONS=package` build,
+the row appears without Omarchy and without `udiskie` on `PATH`, showing only
+its title and "The package that installed this build provides the udiskie unlock
+hook. Configure udiskie in your system configuration as the package
+documentation describes.", with no status line or buttons; `--install-udiskie-unlock`
+and `--uninstall-udiskie-unlock` exit with status 1 and leave udiskie's
+configuration unchanged, while `--udiskie-hook` still runs normally.
 
 Without `udiskie` on `PATH`, or on a system that is not Arch-based, the
 installer does not offer this step. On an Arch-based system without `udiskie` on
@@ -926,9 +1089,12 @@ other event. `--unlock-volume` takes a device path or LUKS UUID and
 opens Strata's password prompt for that volume. If the volume has not appeared
 after 1 second, the window shows "Waiting for encrypted volume…" with **Cancel**.
 After 8 seconds without a match it shows "The encrypted volume was not found",
-and an unencrypted volume shows "This is not an encrypted volume". Any other
-operand fails with "invalid --unlock-volume operand", and combining it with file
-arguments fails with "cannot combine --unlock-volume with file arguments".
+and an unencrypted volume (including one already listed when the window opens)
+shows "This is not an encrypted volume". Any other operand fails with "invalid
+--unlock-volume operand", and combining it with file arguments fails with
+"cannot combine --unlock-volume with file arguments"; with Strata already
+running, either usage error prints to the invoking terminal's stderr and exits
+with status 1.
 
 ### Connecting phones
 
@@ -961,20 +1127,48 @@ package names vary.
   charging-only mode. Accept any file-access prompt. Only storage exposed by the
   phone is available, not protected system files or private app data.
 
+  On KDE Plasma, KDE's own MTP service (from `kio-extras`) competes with
+  `gvfs-mtp` for the phone: whichever claims it first leaves the other seeing an
+  empty volume. To give the phone to Strata, unplug it, run `pkill -x kiod6`
+  (`kiod5` on Plasma 5), and plug it back in unlocked. **Settings → Diagnostics**
+  warns when both are installed.
+
 **DEVICES** in the sidebar lists the volumes GVfs reports, drives that need a
 password before they show a volume, and mounts that have no listed volume. A
 mount whose volume is already listed gets no second row. Mounts the system
 hides do not appear, such as a Pacman cache subvolume mounted somewhere other
-than your home folder, `/media`, or `/run/media/$USER`. Plugging in, mounting, unmounting, or removing a device updates it without a
-restart, and with nothing to list the DEVICES heading is hidden. Clicking a
-mounted volume opens it. Clicking an unmounted volume mounts it, then opens it.
-Right-clicking an unmounted volume on a removable drive offers **Mount** when the
-system reports that the volume can be mounted.
-Cancelling its password prompt shows no error. Any other failure, apart from a
-rejected passphrase or a mount already in progress, shows "Unable to mount
-volume" with the system's reason. When another program is already
-mounting the volume, Strata shows "Connecting…" and waits up to 8 seconds, then
-opens the mount or starts its own mount once.
+than your home folder, `/media`, or `/run/media/$USER`. **DEVICES** also leaves
+out unmounted volumes held by the system: unmounted `loop` volumes that GVfs
+does not mark for automount (such as a live system's root image) and unmounted
+volumes whose device node refuses an exclusive open with `EBUSY` (such as a live
+system's boot medium). Loops attached by the current user (such as with
+`udisksctl loop-setup -f disk.iso`) and device nodes that fail exclusive open
+with `EACCES` stay listed. Held volumes disappear once the off-UI-thread check
+answers; device changes recheck every known device and rebuild only when an
+answer changes. Plugging in, mounting, unmounting, or removing a device updates
+it without a restart, and with nothing to list the DEVICES heading is hidden.
+Clicking a mounted volume opens it. Clicking an unmounted volume mounts it, then
+opens it. Right-clicking an unmounted volume on a removable drive offers
+**Mount** when the system reports that the volume can be mounted. Cancelling its
+password prompt shows no error. Any other failure, apart from a rejected
+passphrase or a mount already in progress, shows "Unable to mount volume" with
+Strata's reason for common typed GIO errors (such as permission denied or busy),
+"The item is in use" for untyped failures containing "resource busy", "mount
+point busy", or "target is busy" (ignoring case), and the backend text for other
+untyped failures. When another program is already mounting the volume, Strata
+shows "Connecting…" and waits up to 8 seconds, then opens the mount or starts
+its own mount once.
+
+Each volume row in **DEVICES** exposes its mount path as its accessible
+description when mounted, or its device path (such as `/dev/sdb1`) when
+unmounted. In the full-width sidebar, a drive's eject triangle tip aligns
+directly under the expanded **DEVICES** chevron's tip at every text size; a
+row's Lock or Unlock icon takes that eject column when shown alone, or sits one
+action slot to the left beside an eject button. Hovering an eject, Lock, or
+Unlock icon brightens it without drawing a pill while the row highlight extends
+behind it to the row's right edge. Clicking an eject, Lock, or Unlock button
+with the mouse leaves no focus ring, while tabbing to it with the keyboard draws
+a single focus ring around the icon rather than the 24 px button.
 
 After installing a backend, fully quit Strata (all windows) and reopen it.
 Reconnect the unlocked phone if necessary, then click its entry under **DEVICES**.
@@ -1081,13 +1275,30 @@ shares GVfs discovers; its column heading and breadcrumbs read "Network". With
 **Watch network folders** on, the default, open folders on network shares are
 checked every few seconds while a window shows them, and re-read when another
 computer changed them. At `smb://host/`, opening a share mounts it if needed. A
-mounted SMB share appears under DEVICES with a network icon; its menu offers
-**Properties** and **Disconnect**, and a failed disconnect shows "Unable to
-disconnect". An `smb://` address without its backend fails with a message naming
-`gvfs-smb` or `gvfs-backends`. An unknown host, refused connection, timeout, or
-unreachable host each shows its own message. Remote entries keep their URI, never
-a `/run/user/…/gvfs` path, and remote names are shown percent-decoded, such as
-"My Share" for `My%20Share`.
+mounted SMB, SFTP, FTP, FTPS, WebDAV (`dav://` or `davs://`), AFP, or NFS share
+(matching the scheme case-insensitively) appears under **DEVICES** with a
+network icon and no eject button; its menu offers **Properties** and
+**Disconnect**, and a failed disconnect shows "Unable to disconnect". After
+restarting `gvfs-daemon.service` and remounting, a share still appears once
+under **DEVICES** and **Disconnect** unmounts the live mount (mounts of the same
+share under different user names keep separate rows). An `smb://` address
+without its backend fails with a message naming `gvfs-smb` or `gvfs-backends`.
+An unknown host, refused connection, timeout, or unreachable host each shows its
+own message, including generic mount failures ending in "Connection refused",
+"Connection timed out", "No route to host", or "Network is unreachable" (in
+English or the process locale, after `:` or `：`), such as GVfs-SMB errors. An
+SFTP mount failing with GVfs's "Connection failed" (such as when the server
+stops during sign-in) shows "The connection to the host failed. Check that the
+server is running, then try again." without reopening sign-in. Untyped opening
+or listing errors naming refused credentials show "Permission denied", and
+unclassified GIO errors on URI locations show "An unexpected system error
+occurred" (sanitized backend details go only to the DEBUG log). Remote entries
+keep their URI, never a `/run/user/…/gvfs` path. Column headings, peek headings,
+and breadcrumbs show percent-decoded remote names—such as "My Share" for
+`My%20Share`, or the decoded host such as "höst" (not punycode) at a server
+root—and never show a URI's query or fragment. When a remote backend omits
+`standard::content-type` (as GVfs SMB does for files like `.md`, `.py`, and
+`.json`), Strata falls back to `standard::fast-content-type`.
 
 SFTP accepts password and SSH-key authentication. Encrypted keys can be unlocked in your SSH agent; if GVfs asks Strata for a key passphrase or host-key decision, Strata presents the request without deciding for you. Trust questions from SMB, other remote schemes, and devices appear in GTK's standard question dialog, not Strata's own. See [SFTP locations](remote-sftp.md).
 
@@ -1097,7 +1308,7 @@ SFTP accepts password and SSH-key authentication. Encrypted keys can be unlocked
 <!-- node: app/updates -->
 <!-- node: app/updates/package-managed, Checking -->
 
-Strata defaults to the **Stable** channel. For release binaries and source builds, only final tagged releases are offered, and a Stable install never receives, sees, or is notified about a prerelease. Package-managed installs follow their package source instead (see [Package-managed installations](#package-managed-installations)). Stable offers a release only when its tag has no prerelease suffix and GitHub does not mark it as a prerelease. A saved channel value Strata does not recognize is read as Stable.
+Strata defaults to the **Stable** channel. Builds compiled with `STRATA_UPDATER=disabled` omit **Settings → Updates** and automatic checks altogether. For release binaries and source builds, only final tagged releases are offered, and a Stable install never receives, sees, or is notified about a prerelease. Package-managed installs follow their package source instead (see [Package-managed installations](#package-managed-installations)). Stable offers a release only when its tag has no prerelease suffix and GitHub does not mark it as a prerelease. A saved channel value Strata does not recognize is read as Stable.
 
 Strata checks for updates automatically by default: each time it starts, once its first window opens, and again when a window or **Settings → Updates** opens if no check has completed in the last 24 hours. Turning **Check for updates automatically** back on, or changing the channel, also runs a check. The check asks the update source for your installation: GitHub for release binaries and source builds, the AUR for AUR packages, the Omarchy package repository for Omarchy packages, or the local pacman sync database for other pacman packages. When a newer version is found, Strata also fetches that release's details from GitHub. Turning the switch off stops the automatic checks, discards the result of an automatic check still running, hides any update notice already shown, and locks the channel. **Check now** still checks on demand, and the Updates page's release-notes card asks GitHub for the current version's notes when they are not already cached. The installed version's notes are fetched once per tag and kept in `~/.cache/strata/release-notes.toml`. Strata never downloads or installs an update without your confirmation.
 
@@ -1105,7 +1316,9 @@ For release binaries and source builds, the first automatic check of a session
 always asks GitHub. Later automatic checks, and the check run by turning
 automatic checks on, reuse a result under 6 hours old for the same channel,
 stored in `~/.cache/strata/update-check.toml`, and
-**Check now** always asks GitHub. Package-managed installs skip this cache and
+**Check now** always asks GitHub. Checks send the cached ETag in
+`If-None-Match` and reuse the cached release list on `304 Not Modified`.
+Package-managed installs skip this cache and
 query their package source on every check. A GitHub 403 or 429 reports "GitHub
 API rate limit reached", and any other HTTP error reports "GitHub API returned
 HTTP N". A request that gets no response, for example when you are offline,
@@ -1116,16 +1329,30 @@ reports "Network request failed:" followed by the cause.
 - Before a check, the **Settings → Updates** status row reads "Version X",
   adding the build kind, such as "Release candidate", for a prerelease build.
 - After a check it reads "Strata is up to date", "An update is available", or
-  "Couldn’t check for updates". A failure shows its reason and a "View releases
-  on GitHub" link.
+  "Couldn't check for updates". A failure shows its reason and a "View releases
+  on GitHub" link; a check whose worker ends without a result fails with "An
+  unexpected system error occurred".
+- **Settings → Updates** opened after the startup check completed shows that
+  result directly, without needing **Check now** or another request. When a
+  startup or manual check completes, every open **Settings → Updates** row
+  updates with its result; clicking **Check now** in one window leaves other
+  windows' rows unchanged until the new result arrives. Turning automatic checks
+  on or off, or changing the channel, resets open rows (except any mid-check or
+  installing) to "Check for updates" and **Check now**. On a pacman or Omarchy
+  install whose saved preference is Preview or Nightly, a startup offer still
+  shows on the Updates row with its package-managed action (such as **Check
+  again** on pacman).
 - An available update shows its notes inline, titled "Available release · vX"
   with its change count and publication date.
 - **Release notes** holds a collapsed "What's new in vX" expander for the
   installed version, showing "Loading release notes…" until they arrive.
   Without a GitHub release for that tag, its summary reads "Release notes
   unavailable for this build", the expander reads "Release notes are unavailable
-  because this version’s tag was not found.", and a **View on GitHub** link
-  appears. A failed request reads "Couldn’t load release notes: \<reason>".
+  because this version's tag was not found.", and a **View on GitHub** link
+  appears; that "not found" answer is cached for 6 hours (rechecked immediately
+  if the cached timestamp is in the future), while other failed requests are not
+  cached and retry on the next visit. A failed request reads "Couldn't load
+  release notes: \<reason>".
   Empty notes, or notes holding only HTML comments, read "No release notes were
   provided for this release."
 - Notes show headings, paragraphs, lists, code, and rules. Images, tables, and
@@ -1138,14 +1365,14 @@ reports "Network request failed:" followed by the cause.
   itself. A comment that is never closed hides the rest of the notes.
 - An available update shows a notice in the sidebar of every window, including
   windows opened later. Clicking it opens the update dialog, titled "Strata vX is
-  available", with "Installed vA → Available vB", the notes under "What’s new",
+  available", with "Installed vA → Available vB", the notes under "What's new",
   a "View release on GitHub" link, and an action button: **Download update**
   for in-place installs, **Open Omarchy Update** on Omarchy, **Open AUR Update**
   or **View on AUR** for an AUR package, and **Close** for a pacman install. If
   the release has no notes, or only HTML comments, the dialog reads "No release
   notes were provided. Review this release on GitHub before continuing."
 
-To try upcoming changes early, choose a channel in **Settings → Updates** (the channel is locked while automatic checks are off). **Preview** receives stable releases plus alpha, beta, and release-candidate builds, but not nightlies. **Nightly** receives every recognised build, including nightly development builds. For release binaries and source builds, a Stable check reads only GitHub's latest release; Preview and Nightly checks consider the 30 newest releases. The update dialog and release notes always identify the exact build kind.
+To try upcoming changes early, choose a channel in **Settings → Updates**. While automatic checks are off, the **Release channel** row, its choice, and its menu-button toggle are all insensitive, including to assistive technology; on an in-place install, all three become sensitive again without reopening Settings when automatic checks are turned back on. On a marker-based package install, turning automatic checks back on restores only the row itself—its choice and menu-button toggle stay insensitive even with automatic checks on. **Preview** receives stable releases plus alpha, beta, and release-candidate builds, but not nightlies. **Nightly** receives every recognised build, including nightly development builds. For release binaries and source builds, a Stable check reads only GitHub's latest release; Preview and Nightly checks consider the 30 newest releases. The update dialog and release notes always identify the exact build kind.
 
 When a prerelease installation selects **Stable**, the Updates card immediately offers the newest stable release as the channel target—even when that requires a semantic downgrade—and labels the action **Return to stable**. Preview and Nightly selections use the same card for ordinary forward updates, so channel changes never create a separate competing rollback card.
 
@@ -1189,8 +1416,8 @@ lists releases to roll back or switch to:
   older than the 500 newest are not listed. A failed page fails the whole list;
   no partial list is shown.
 - Choosing a release opens the update dialog for it, titled "Install Strata vX",
-  with "Installed vA → Selected vB", its notes under "What’s new", and "Review
+  with "Installed vA → Selected vB", its notes under "What's new", and "Review
   the release notes before installing this release." **Install release** installs
   it through the same verified flow as an update, even when it is older.
 
-See [Releasing](https://github.com/lgse/strata/blob/v1.1.1/docs/releasing.md) for the tag grammar these channels rely on and, for maintainers, how a release candidate is cut and promoted.
+See [Releasing](https://github.com/lgse/strata/blob/v1.2.2/docs/releasing.md) for the tag grammar these channels rely on and, for maintainers, how a release candidate is cut and promoted.

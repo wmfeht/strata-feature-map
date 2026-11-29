@@ -1,17 +1,17 @@
 ---
 nodes: [settings/themes, settings/themes/omarchy, settings/themes/icons, settings/preferences, preview/preview-panel]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Themes reference
 
 Strata styles the interface with nine semantic color tokens. Bundled themes are the fallback on any Linux desktop. A fresh install without Omarchy starts with Tokyo Night, and the saved selection survives restart. If the saved theme matches no bundled or custom theme, Strata falls back to Azure Glow at startup.
 
-Open Settings with the header **Settings** button or Ctrl+,, then choose **Appearance**. Under **THEME LIBRARY**, Strata lists the 95 bundled themes in alphabetical order in one scrolling library. Typing in **Search themes** hides cards whose names do not contain the query, ignoring case. In **Search themes**, Ctrl+A selects the query on any keyboard layout; Ctrl+Shift+A, Ctrl+Alt+A, and Ctrl+Super+A do not. The **All**, **Light**, and **Dark** filter combines with the query. A theme counts as Light when its background's relative luminance exceeds 0.4, whatever color form the background is written in.
+Open Settings with the header **Settings** button or Ctrl+,, then choose **Appearance**. Under **THEME LIBRARY**, Strata lists the 95 bundled themes in alphabetical order in one scrolling library. Typing in **Search themes** hides cards whose names do not contain the query, ignoring case. While Settings row controls sit beside their descriptions, **Search themes** is at least 180 px wide; while they stack, it has no minimum. In **Search themes**, Ctrl+A selects the query on any keyboard layout; Ctrl+Shift+A, Ctrl+Alt+A, and Ctrl+Super+A do not. The **All**, **Light**, and **Dark** filter combines with the query. A theme counts as Light when its background's relative luminance exceeds 0.4, whatever color form the background is written in.
 
-Clicking a card applies the theme immediately across the interface, marks the card with a check, and keeps that theme active across restarts. While **Follow Omarchy** is on, the library is disabled; turn off Follow Omarchy to pick a theme.
+Clicking a card applies the theme immediately across the interface, marks the card with a check, and keeps that theme active across restarts. While **Follow system light/dark mode** is on, clicking either theme of a paired family changes the family anchor and keeps following enabled, while **Current theme** and the checked card show the active light or dark member. While **Follow Omarchy** is on, the library is disabled; turn off Follow Omarchy to pick a theme.
 
-Tinted Base16 entries map colors to Strata tokens as follows: `base00` to background, `base01` to surface, `base05` to text, `base0D` to accent, `base08` to danger, `base02` to muted and highlight, `base03` to border, and `base04` to dim text. Every bundled theme's text and dim text have at least 4.5:1 contrast on its background and 3:1 on its surface. A few bundled entries override the mapped text to meet that: Material Lighter draws text in `#455A64` (6.94:1 on its background), and Material Vivid draws text in `#9e9e9e` (6.01:1). The catalog comments each override next to the value. When a bundled theme's dim text misses those floors, Strata blends it toward the text color at load, in 1/255 steps, and stops at the first step that passes, so it stays dimmer than text. Tokyo Night's `#737aa2` loads as `#767da6`, and Material Lighter's `#607D8B` as `#5c7785`. A custom theme file keeps its dim text as written, even below those floors. Source revision and licensing details are recorded in [`THIRD_PARTY_LICENSES.md`](https://github.com/lgse/strata/blob/v1.1.1/THIRD_PARTY_LICENSES.md).
+Tinted Base16 entries map colors to Strata tokens as follows: `base00` to background, `base01` to surface, `base05` to text, `base0D` to accent, `base08` to danger, `base02` to muted and highlight, `base03` to border, and `base04` to dim text. Every bundled theme's text and dim text have at least 4.5:1 contrast on its background and 3:1 on its surface. A few bundled entries override the mapped text to meet that: Material Lighter draws text in `#455A64` (6.94:1 on its background), and Material Vivid draws text in `#9e9e9e` (6.01:1). The catalog comments each override next to the value. When a bundled theme's dim text misses those floors, Strata blends it toward the text color at load, in 1/255 steps, and stops at the first step that passes, so it stays dimmer than text. Tokyo Night's `#737aa2` loads as `#767da6`, and Material Lighter's `#607D8B` as `#5c7785`. A custom theme file keeps its dim text as written, even below those floors. Source revision and licensing details are recorded in [`THIRD_PARTY_LICENSES.md`](https://github.com/lgse/strata/blob/v1.2.2/THIRD_PARTY_LICENSES.md).
 
 ## GTK CSS precedence
 
@@ -39,16 +39,99 @@ Strata isolates its appearance from desktop GTK styling:
   does not style Strata either.
 - Launching with `GTK_THEME` set, such as `GTK_THEME=Adwaita:dark`, restarts
   Strata without that variable, as a browser or as the portal file chooser.
-- GTK's built-in dark variant applies when the Strata theme's background
+- GTK's built-in dark variant applies when the active Strata theme's background
   (299R + 587G + 114B) ÷ 1000 is below 128 or cannot be parsed, and the light
-  variant otherwise. The desktop color scheme is ignored, and GTK's
-  high-contrast variant is never used, whatever the desktop's contrast setting.
+  variant otherwise. The desktop color scheme changes the variant only through
+  [Follow system light/dark mode](#follow-system-lightdark-mode), which selects
+  the active Strata theme; GTK's high-contrast variant is never used, whatever
+  the desktop's contrast setting.
 - Every dropdown and menu-button arrow, such as on **Settings → General →
   Language**, draws one bundled chevron under any icon theme. The Text size,
-  Corner roundness, and Thumbnail workers steppers, and the spin buttons in the
-  **Customize…** custom color editor, draw bundled − and + steps. Those steps
-  follow the control's color, including hover and disabled states. Open With
-  application icons still come from the desktop icon theme.
+  Corner roundness, Thumbnail workers, and Video preview start steppers, and the
+  spin buttons in the **Customize…** custom color editor, draw bundled − and +
+  steps. Those steps follow the control's color, including hover and disabled
+  states. Open With application icons still come from the desktop icon theme.
+- On an uncomposited display, popovers, context menus, and tooltips drop their
+  shadows and corner radii (see [Uncomposited displays](#uncomposited-displays)).
+
+### Follow system light/dark mode
+
+<!-- node: settings/themes, Theme library -->
+<!-- node: settings/preferences, Settings search -->
+
+**Settings → Appearance → THEME → Follow system light/dark mode** sits before
+**Follow Omarchy** and reads "Use the light or dark version of the chosen theme
+to match your desktop's light/dark mode." Searching "day night" or "color
+scheme" in **Search settings** finds the row while it is available. It follows
+only the desktop's light/dark preference; Strata never writes `color-scheme` and
+never loads the desktop's GTK theme, icon theme, or accent color. Turning it on
+turns **Follow Omarchy** off, and vice versa; turning it off saves
+`mode = "theme"` and keeps the saved `theme`. An unrecognized saved `mode`
+loads as `"theme"`.
+
+Strata reads the desktop preference from two sources:
+
+- Primary source: `org.freedesktop.portal.Settings`, namespace
+  `org.freedesktop.appearance`, key `color-scheme` (`1` selects dark, `2`
+  selects light, `0` means no preference). A `1` or `2` portal value overrides
+  GNOME's key, supporting KDE and sandboxed Flatpak installations.
+- Fallback source: GNOME's `org.gnome.desktop.interface` `color-scheme` key
+  when the portal reports `0` or is unavailable. `prefer-dark` selects dark;
+  `default`, `prefer-light`, and any other value select light.
+
+A portal `SettingChanged` signal or a `gsettings` change re-applies the theme
+live without a restart across the GTK light/dark base variant, Strata tokens,
+icons, documents, source highlighting, previews (including PDF text selection),
+and open Settings pages. Launching with `mode = "system"` saved waits up to
+500 ms for the initial portal value before applying the first palette; on `0`,
+timeout, or failure it opens in GNOME's mode (or light without GNOME) and
+switches if a late portal reply arrives. Launching with another `mode`, or as
+the D-Bus-activated service or portal file chooser, never waits for the portal.
+
+The switch stays visible while the portal read is pending or succeeds, or while
+GNOME's `color-scheme` key exists. It hides only after the portal read fails and
+GNOME's schema or key is absent, repairing a saved `mode = "system"` to
+`mode = "theme"` after startup; a later portal change signal shows the switch
+again without switching an already-repaired `"theme"` mode back on.
+
+The saved `theme` stays the family anchor (for example `theme = "onedark-dark"`
+with `mode = "system"` applies One Light on a light desktop without rewriting
+`theme`). **Current theme** reads "Following the system light/dark mode. Choose
+a theme family from the library below." and shows the active light or dark
+member, matching the checked card. Clicking either theme of a pair changes the
+family and keeps following on.
+
+28 bundled families have a curated dark/light pair: Atelier Cave, Dune, Forest,
+Heath, Lakeside, and Seaside; Ayu; Catppuccin Mocha/Latte; Classic; Everforest
+Dark Hard/Everforest Light (Hard) and Everforest Dark Soft/Everforest Light
+(Soft); Flexoki; GitHub and GitHub High Contrast; Google; Grayscale; Gruvbox
+Dark/Gruvbox Light and Gruvbox Material Dark, Medium/Light, Medium; Horizon;
+Material Darker/Lighter; Neovim; Nord; OneDark Dark/One Light; Oxocarbon;
+PaperColor; Rosé Pine/Dawn; Solarized; and Tomorrow Night/Tomorrow. Unpaired bundled themes (such
+as Tokyo Night) and unpaired custom themes keep one palette in both modes. A
+custom `.toml` file whose stem overrides a paired bundled ID (such as
+`one-light.toml`) joins that pair; deleting it while following restores the
+bundled theme for that ID.
+
+### Uncomposited displays
+
+<!-- node: settings/themes, Uncomposited displays -->
+
+On an uncomposited display, such as X11 without a compositing manager or bare
+Xvfb, context menus, popovers, and tooltips draw square corners and no shadow so
+transparent popup pixels do not render as black frames or black corner tips. On
+a composited display, popovers, menus, and tooltips keep their shadows and
+corner radii.
+
+- Starting or stopping a compositing manager while Strata runs squares or
+  restores popup corners and shadows without a restart.
+- Without a compositor, [Corner roundness](#corner-roundness) leaves popover,
+  menu, and tooltip corners square at every value, 200 included.
+- Without a compositor, rules in the [user stylesheet](#user-stylesheet) (such
+  as `popover contents { border-radius: 12px; box-shadow: 0 0 8px black; }`)
+  still apply above the fallback.
+- Without a compositor, the folder peek card keeps its shadow and rounded
+  corners.
 
 ### User stylesheet
 
@@ -144,12 +227,28 @@ restart. Searching "font", "typeface", or "family" in **Search settings** finds
 the row.
 
 Clicking a family saves `interface_font = "<family>"` in `settings.toml` and
-closes the picker; clicking **Default** removes the key. A saved family applies
+closes the picker; clicking **Default** removes the key. A hand-edited blank or
+whitespace-only `interface_font` loads as **Default**, and surrounding
+whitespace is trimmed. A saved family applies
 before Settings opens, and a change applies at once in every open window,
 popover, menu, and dialog. Text, source, and command previews keep JetBrains
 Mono. A saved family that is not installed falls back to JetBrains Mono, and the
 button still shows the saved name. A family name containing `"` or `\` applies
 without a stylesheet error. The font is independent of text size.
+
+When Strata restarts itself with GTK portals disabled (for D-Bus activation such
+as `FileManager1` `ShowFolders`, or `strata --portal` for the system file
+chooser), it reads `org.gnome.desktop.interface` `text-scaling-factor`
+asynchronously from `org.freedesktop.portal.Settings` via `ReadAll` and listens
+for `SettingChanged`. A floating-point factor sets `gtk-xft-dpi` to
+`factor × 96 × 1024` (rounded, so 1.1818 gives 116176), so text and interface
+icons match a window launched directly with `strata` and rescale live without a
+restart when the desktop factor changes. Only `text-scaling-factor` in
+`org.gnome.desktop.interface` with a finite value above 0 is applied; other
+namespaces, keys, and non-positive, NaN, or infinite values leave `gtk-xft-dpi`
+unchanged. A process started with `GDK_DEBUG=no-portals` already set by the user
+does not read the factor from the portal, and an unavailable session bus or
+failed `ReadAll` call leaves GTK's default value in place.
 
 ### Frame density
 
@@ -180,14 +279,22 @@ and animated feedback. The video preview's
 around the frame, follow the same switch, live in an open preview.
 Turning it off removes that glow in every window at once, keeps focus
 outlines, depth shadows, and animation movement, and persists across restarts;
-use Reduce motion to stop animations. With Element glow off, the path
-completion and folder peek popovers draw no shadow, so no white halo shows on
-light themes; with it on, each shows only the accent glow.
+use Reduce motion to stop animations. With Element glow off, the path completion, folder peek, and 10xer footer
+candidates popovers draw no shadow, so no white halo shows on light themes; with
+it on, each shows only the accent glow.
 
 **Settings → Appearance → MOTION → Reduce motion** stops sidebar, column, and
-preview animations. GTK's `gtk-enable-animations` set to false stops the same
-animations even when Reduce motion is off. Strata's stylesheet ignores the
-desktop's `prefers-reduced-motion` media preference.
+preview animations and holds GTK's `gtk-enable-animations` off in every window
+(from the first window when `reduce_motion = true` is saved). Hover and press
+fades, column entry, toast slides, trash effects, and Settings page crossfades
+change state immediately; stack and revealer transitions and animated scrolling
+do not play; and spinners (such as during a long folder load) draw as a static
+icon. Turning **Reduce motion** off restores the desktop's
+`gtk-enable-animations` value in every window without a restart; saving it off
+when it is already off leaves any value set in the GTK Inspector unchanged.
+GTK's `gtk-enable-animations` set to false stops the same animations even when
+Reduce motion is off. Strata's stylesheet ignores the desktop's
+`prefers-reduced-motion` media preference.
 
 **Settings → Appearance → RENDERING → Interface renderer** offers
 **GTK default**, the initial choice, and **Cairo**, saved as
@@ -214,7 +321,7 @@ style. On GTK older than 4.16, Strata leaves font rendering as it is.
 ### Icon colors
 
 <!-- node: settings/themes/icons, Color -->
-<!-- node: settings/themes, File icon colors -->
+<!-- node: settings/themes, File icons -->
 <!-- node: settings/preferences, Settings search -->
 
 Interface icons in the header and sidebar, and Lucide file-type icons, draw
@@ -227,7 +334,8 @@ dialogs draw their icon in the danger color. Changing the theme or Omarchy
 variant recolors icons, including Catppuccin file icons and the About logo, in
 every open window.
 
-**Settings → Appearance → FILE ICONS → File icon colors** offers
+**Settings → Appearance → FILE ICONS → File icon colors** (the **FILE ICONS**
+heading follows the interface language, such as "FÁJLIKONOK" under Magyar) offers
 **Brand colors**, the default, and **Theme colors**. The choice is saved as
 `file_icon_colors = "brand"` or `"theme"`, a missing key reads as Brand colors,
 and a change applies in every open window at once. Typing
@@ -259,9 +367,11 @@ The FILE ICONS group continues with two switches:
 
 ### File-type icons
 
-<!-- node: settings/themes/icons, File-type icons -->
+<!-- node: settings/themes/icons, Color -->
 
-Code and config files, including JSON, YAML, XML, SQL, database, `.toml`, and
+Unreadable local folders that the current user cannot list or enter show the
+locked-folder icon, and broken symbolic links show an X icon. Code and config
+files, including JSON, YAML, XML, SQL, database, `.toml`, and
 Markdown files, show Catppuccin icons, such as the Rust icon for `main.rs`, the
 package-json icon for `package.json`, and the Cargo icon for `Cargo.toml`.
 Pictures, plain text, spreadsheets, and keys keep Lucide icons, such as
@@ -295,23 +405,27 @@ Some results of that order:
 - `app.apk` shows Android and `app.jar` Java archive. `.nupkg` and `.vsix` show
   Catppuccin icons; `.deb`, `.rpm`, and `.exe` keep the Lucide package icon.
 - `.mp4`, `.mkv`, `.webm`, `.mov`, `.avi`, `.m4v`, `.mpeg`, `.mpg`, `.ogv`,
-  `.3gp`, `.3g2`, `.flv`, `.wmv`, `.asf`, `.m2ts`, and `.vob` show the Lucide
-  clapperboard.
-- `.zip`, `.7z`, `.tar`, `.gz`, `.tgz`, `.bz2`, `.xz`, `.zst`, `.rar`, `.lz`,
-  `.lzma`, `.lzo`, `.rz`, `.sz`, `.cab`, `.arj`, and `.cpio` show the Lucide
-  folder-archive icon, distinct from documents.
+  `.3gp`, `.3g2`, `.flv`, `.wmv`, `.asf`, `.m2ts`, `.vob`, `.h264`, `.264`,
+  `.h265`, `.265`, and `.hevc` show the Lucide clapperboard.
+- `.zip`, `.7z`, `.tar`, `.gz`, `.tgz`, `.tbz`, `.tbz2`, `.txz`, `.tzst`,
+  `.bz2`, `.xz`, `.zst`, `.rar`, `.lz`, `.lzma`, `.lzo`, `.rz`, `.sz`, `.cab`,
+  `.arj`, and `.cpio` show the Lucide folder-archive icon, distinct from
+  documents.
 - Spreadsheets, presentations, fonts, disk images, and keys each show their own
   Lucide icon.
 
 ### Icon size and weight
 
 <!-- node: settings/themes/icons, Size and weight -->
+<!-- node: settings/themes/icons, Cache -->
 
 Header-bar and pane action icons draw at 16 logical px at the default text
 size, centered even when the desktop theme gives buttons extra space. Chrome
 icons rasterize at twice their logical size; file, sidebar, and dialog icons
 rasterize at 96 px or their device-pixel size, whichever is larger. Icons
 rasterize at the display's pixel density, so 2× displays get sharp strokes.
+The icon texture cache holds 256 textures and evicts only the least recently
+used entry when full.
 
 In the Icons view, Lucide outlines draw at half the stroke weight used in List
 rows, toolbars, and the sidebar. Above 64 logical px, strokes thin further by
@@ -331,7 +445,7 @@ Custom themes are TOML files in:
 ~/.config/strata/themes/<theme-id>.toml
 ```
 
-Under the library, Strata shows "Custom themes live in ~/.config/strata/themes" and an **Add theme** button. **Add theme** opens the **Add a theme** panel with a name field and 14 color pickers seeded from the selected theme: nine for the background, surfaces, text, accent, danger, muted and highlighted elements, borders, and dimmed text, and five for syntax colors. Strata previews edits live. **Add theme** in the panel saves the theme as a new file, created owner-only (mode 0600), and selects it. The new theme also appears in the theme library of Settings open in other windows, without a restart. The name field's accessible name is "Theme name", and each color picker is named after its row label. Saving with an empty or whitespace-only name shows "Enter a theme name" and writes nothing. The editor's color swatches keep rounded corners, with no square fragments, whether normal, hovered, focused, or pressed.
+Under the library, Strata shows "Custom themes live in ~/.config/strata/themes" and an **Add theme** button. **Add theme** opens the **Add a theme** panel with a name field and 14 color pickers seeded from the theme in use: nine for the background, surfaces, text, accent, danger, muted and highlighted elements, borders, and dimmed text, and five for syntax colors. Strata previews edits live. **Add theme** in the panel saves the theme as a new file, created owner-only (mode 0600), and selects it. The new theme also appears in the theme library of Settings open in other windows, without a restart. The name field's accessible name is "Theme name", each color picker is named after its row label, and each color field's grid cell is named once after its field (such as "Background"). Saving with an empty or whitespace-only name shows "Enter a theme name" and writes nothing. The editor's color swatches keep rounded corners, with no square fragments, whether normal, hovered, focused, or pressed.
 
 The settings configurator writes the same format, so generated themes can be edited or shared:
 
@@ -462,9 +576,9 @@ Strata in step with no further setup.
 
 All 95 bundled themes include explicit code-preview palettes. Tinted Base16 palettes map `base0E` to keywords, `base0B` to strings, `base09` to constants, `base0A` to types, and `base0C` to preprocessor directives. Catppuccin and Tokyo Night use the pinned `catppuccin-mocha` and `tokyo-night-dark` syntax palettes; Azure Glow and Omarchy Light have original curated palettes.
 
-Under **Settings → Appearance → Add theme**, the syntax color pickers in the **Add a theme** panel start with the selected theme's colors. Each picker previews changes immediately across the interface and in open code previews; Cancel restores the selected theme, and Add theme saves all five syntax colors with the interface palette. Closing Settings by any route (Escape, Close settings, a click outside it, or closing the window) discards an unsaved preview the same way and collapses the editor. A discarded preview re-applies the saved theme in every open window and in windows opened later. Pressing the library's **Add theme** button again while the editor is open keeps the draft. Opening the editor again starts from the selected theme's colors, with an empty name and no error. Changing text size, toggling Element glow, or an Omarchy theme change while following keeps the preview until it is cancelled or saved. Clicking a theme card or toggling **Follow Omarchy** ends the preview. If followed Omarchy state disappears during a preview, the preview ends and the previously selected bundled or custom theme applies. Cancel, or closing Settings, in one window leaves a preview started later in another window applied. **Dim text / comments** controls comments as well as dim interface text. Markdown headings continue to use the accent color. Rendered 3D model previews, such as STL files, are shaded in the theme's accent on the theme's opaque surface. An open model preview re-renders when the theme changes and keeps its selected camera view. A model or route preview that a narrow window hides reloads with the new theme when the window widens again; see [Local 3D model previews](preview-sandbox.md#local-3d-model-previews).
+Under **Settings → Appearance → Add theme**, the syntax color pickers in the **Add a theme** panel start with the colors of the theme in use. Each picker previews changes immediately across the interface and in open code previews; Cancel restores the theme in use, and Add theme saves all five syntax colors with the interface palette. Closing Settings by any route (Escape, Close settings, a click outside it, or closing the window) discards an unsaved preview the same way and collapses the editor. A discarded preview re-applies the saved theme in every open window and in windows opened later. Pressing the library's **Add theme** button again while the editor is open keeps the draft. Opening the editor again starts from the colors of the theme in use, with an empty name and no error. Changing text size, toggling Element glow, or an Omarchy theme change while following keeps the preview until it is cancelled or saved. Clicking a theme card or toggling **Follow system light/dark mode** or **Follow Omarchy** ends the preview. If followed Omarchy state disappears during a preview, the preview ends and the previously selected bundled or custom theme applies. Cancel, or closing Settings, in one window leaves a preview started later in another window applied. **Dim text / comments** controls comments as well as dim interface text. Markdown headings continue to use the accent color. Rendered 3D model previews, such as STL files, are shaded in the theme's accent on the theme's opaque surface. An open model preview re-renders when the theme changes and keeps its selected camera view. A model or route preview that a narrow window hides reloads with the new theme when the window widens again; see [Local 3D model previews](preview-sandbox.md#local-3d-model-previews).
 
-Each color swatch in the editor opens GTK's color chooser. Its Cancel and Select buttons and its custom color editor (hex entry, hue slider, and the value popups) follow the active theme and update live, as does the same chooser in the custom folder color dialog.
+Each color swatch in the editor opens GTK's color chooser. Its Cancel and Select buttons and its custom color editor (hex entry, hue slider, and the value popups) follow the active theme and update live, as does the same chooser in the custom folder color dialog. A keyboard-focused **Select** button in the color chooser shows a 3 px accent halo at 28% opacity and no outline.
 
 Custom TOML files can override any syntax role independently:
 
@@ -496,7 +610,7 @@ On Omarchy Quattro, turn on **Follow Omarchy** under **Settings → Appearance �
 ~/.local/state/omarchy/current/theme/colors.toml
 ```
 
-Strata follows Omarchy on first launch, when no `settings.toml` exists. It monitors the current-theme state, so switching Omarchy themes or editing `colors.toml` re-applies the palette in every window without a restart. While following, the theme library is disabled and **Current theme** reads "Managed by Omarchy. Turn off Follow Omarchy to pick a theme manually."
+Strata follows Omarchy on first launch, when no `settings.toml` exists. Turning **Follow Omarchy** on turns **Follow system light/dark mode** off, and vice versa. It monitors the current-theme state, so switching Omarchy themes or editing `colors.toml` re-applies the palette in every window without a restart. After `current/theme` is repointed to another theme folder, editing that folder's `colors.toml` in place or replacing it by rename re-applies the palette without a restart, and switching back to the earlier folder keeps watching it too; if `current/theme` points to a theme folder that is itself a symlink, repointing that inner link does not reload the palette. While following, the theme library is disabled and **Current theme** reads "Managed by Omarchy. Turn off Follow Omarchy to pick a theme manually."
 
 Before the variant applies, Strata maps Quattro's own keys into its tokens:
 

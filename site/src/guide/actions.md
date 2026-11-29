@@ -1,6 +1,6 @@
 ---
 nodes: [integration/custom-actions]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Custom actions
@@ -129,8 +129,10 @@ In Settings that is the **Confirm** switch on **Behavior**.
   save it. Actions you add with **Import…** arrive disabled.
 - `mode = "per-item"` runs the action once per file. Use `{path}` there
   instead of `{paths}`.
-- In [10xer mode](10xer.md), press `;` then `1`–`9` or `0` to run one of the
-  first ten matching actions.
+- Run actions from the keyboard: in the default key map, bind keys to the ten
+  **Custom action** slots in **Settings → Keyboard**; in [10xer mode](10xer.md),
+  press `;` then `1`–`9` or `0` for the selection, or `; .` then a digit for the
+  focused folder.
 - Actions are not offered in Trash or on remote locations.
 - A manifest that fails to load is listed under **PROBLEMS** in
   **Settings → Actions** with the reason. Your other actions still load.

@@ -1,15 +1,16 @@
 ---
 nodes: [app/updates/install, app/updates/release-channels, app/updates/package-managed]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Signed updates
 
 Strata authenticates in-place updates in process. Users need neither the GitHub
 CLI nor a GitHub account, token, keyring, OpenSSL command, or signing tool.
-Package-managed installations still use their package manager. The installer
-authenticates a first installation against the same signed manifest, with
-`openssl`.
+Package-managed installations still use their package manager, and builds
+compiled with `STRATA_UPDATER=disabled` omit the updater and **Settings →
+Updates** altogether. The installer authenticates a first installation against
+the same signed manifest, with `openssl`.
 
 ## Trust and format
 
@@ -215,3 +216,7 @@ chosen from **Install a specific release**, may intentionally select an older
 signed version: the install compares the requested tag with the signed
 manifest's tag, not version order. There is no clock-dependent manifest
 expiry.
+
+Builds compiled with `STRATA_UPDATER=disabled` (such as the Nix package) exclude
+**Settings → Updates** and automatic update checks, and their install service
+refuses to run; updates are delivered by the package manager instead.
