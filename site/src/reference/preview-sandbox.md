@@ -1,6 +1,6 @@
 ---
 nodes: [preview/preview-panel/sandbox, preview/preview-panel, preview/preview-panel/documents, preview/preview-panel/media, preview/preview-panel/media/audio, preview/preview-panel/media/video, browser/thumbnails, browser/thumbnails/workers, browser/properties/media, browser/properties/raw-metadata, devices/volumes/camera]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Preview sandbox
@@ -16,7 +16,7 @@ This page covers what runs in the sandbox, the limits you can run into, and what
 you see when a preview fails. How the isolation works (namespaces, Landlock and
 seccomp, the worker processes, and the decoder protocol) is documented for
 contributors in
-[docs/preview-sandbox.md](https://github.com/lgse/strata/blob/v1.1.1/docs/preview-sandbox.md).
+[docs/preview-sandbox.md](https://github.com/lgse/strata/blob/v1.2.2/docs/preview-sandbox.md).
 
 ## Providers
 
@@ -33,11 +33,42 @@ contributors in
 - A local file's first 8 KiB decide which provider reads it, whatever its name:
   text named `.png` or `.mp4` previews as text, `photo.txt` holding PNG bytes
   previews as an image, `paper.txt` holding a PDF previews as a PDF, and
-  `recording.ts` holding an MPEG transport stream previews as video. An SVG
-  previews as an image although its bytes are text.
-- GDK Pixbuf/camera RAW, Poppler PDF, ImageMagick, and dcraw fallbacks normalize
-  images to dimension- and size-bounded PNG images. Sony ARW files keep their
-  extension inside the sandbox so they decode as RAW.
+  `recording.ts` holding an MPEG transport stream previews as video. A local raw
+  stream named `.h264`, `.264`, `.h265`, `.265`, or `.hevc` (in any case)
+  previews as video even when the MIME database types it
+  `application/octet-stream`; a text or empty file with one of those names
+  previews as text and never reaches the media decoder, and an extensionless raw
+  stream previews as video only when the MIME database types it as video. An SVG
+  previews as an image although its bytes are text. A local WebP whose VP8X
+  header sets the animation flag—even under another name such as
+  `misnamed.png`—opens in the media player when the runtime `ffmpeg -decoders`
+  lists `webp_anim` (FFmpeg 9.0 or newer, checked once per process, so upgrading
+  FFmpeg takes effect after restarting Strata). With an older FFmpeg, or for a
+  still WebP (including a VP8X file without the animation flag) or a remote
+  (GVfs) animated WebP, it keeps the still-image preview showing its first
+  frame.
+- For a non-RAW raster image within the decoded-frame budget whose dimensions
+  are known (and not SVG), previews and thumbnails try the built-in WebP decoder
+  first, then GDK Pixbuf, ImageMagick, and dcraw; an image whose dimensions
+  cannot be read tries only ImageMagick, then dcraw. All image providers
+  normalize output to dimension- and size-bounded PNG images. Sony ARW files
+  keep their extension inside the sandbox so they decode as RAW.
+- WebP previews, thumbnails, and Markdown images decode with the built-in
+  decoder—no GDK Pixbuf WebP loader or ImageMagick is needed. Lossless, lossy,
+  alpha, and EXIF-oriented WebP files decode upright, and an animated WebP
+  decoded as a still image (such as in thumbnails) shows its first frame. A
+  WebP's dimensions (such as in the Icons caption) come from its header without
+  a GDK Pixbuf loader, and an oversized WebP (such as 16383×16383) is refused
+  before decoding.
+- AVIF and HEIF files whose primary item has an ISO BMFF `ispe` property report
+  their dimensions from the file header—swapping width and height for a 90° or
+  270° `irot` rotation and seeking past `mdat` without reading it—so each
+  preview or thumbnail decodes pixels once instead of three times. Cropped files
+  (with a `clap` property), duplicate `ispe` or `irot` properties, reserved
+  `irot` bits, `meta` boxes over 1 MiB, or files over 4096 boxes fall back to
+  the decoder probe. An oversized AVIF or HEIF with no EXIF thumbnail fails with
+  "Image dimensions exceed the decoded frame budget" before decoding, and its
+  thumbnail stays empty.
 - A camera RAW preview renders the camera's embedded JPEG through `dcraw` or
   `simple_dcraw` first, then tries GDK Pixbuf, then ImageMagick. When GDK Pixbuf
   sees only a thumbnail-sized image under 800 pixels, such as a DNG's 160×120
@@ -114,7 +145,8 @@ contributors in
   or a FIT file with a bad or missing CRC, shows "This route file is invalid or
   contains no supported coordinates." A local `.kml` or `.gpx` file previews as a
   route, never as XML text. Distances show in kilometres and heights in metres,
-  or in miles and feet with **Settings → General → Units** set to **Imperial**.
+  or in miles and feet with **Settings → General → LANGUAGE & UNITS → Units**
+  set to **Imperial**.
 - Local [Markdown, bounded HTML, RTF, CSV, and TSV previews](document-previews.md)
   are parsed in-process by pure-Rust parsers that receive only the bounded source
   string and cannot initiate filesystem access, network access, JavaScript
@@ -124,8 +156,8 @@ contributors in
   passed as data, not evaluated as JavaScript, and only validated PNG output
   returns.
 - File-list thumbnails are chosen by file extension. They cover PNG, JPEG,
-  WebP, GIF, BMP, TIFF, SVG, HEIC, HEIF, AVIF, and JPEG XL images when a decoder
-  for the format is installed; camera RAW files in any case, including `.RAF`,
+  WebP, GIF, BMP, TIFF, SVG, HEIC, HEIF, AVIF, and JPEG XL images (formats other
+  than WebP need an installed decoder); camera RAW files in any case, including `.RAF`,
   `.GPR`, `.IIQ`, and `.CRW`, from the embedded camera preview first; PDF; MP4,
   MKV, WebM, MOV, AVI, M4V, MPEG, MPG, and OGV video; cover art in MP3, FLAC,
   M4A, M4B, MKA, AIFF, AIF, and WMA files, at its aspect ratio, but never in Ogg,
@@ -137,7 +169,10 @@ contributors in
   the AppImage, whether or not `squashfs-tools` is installed.
 - A file shows its type icon while its thumbnail loads, and keeps it when
   rendering fails or the type is unsupported. Folders never get thumbnails, and a
-  file or folder with a custom icon shows that icon instead. With **Show
+  file or folder with a custom icon shows that icon instead. Files in a folder
+  opened through `admin://` get no thumbnails and show their type icons; when
+  metadata loading discovers that a shown folder is unreadable, its row switches
+  to a lock icon in place unless it has a custom icon. With **Show
   thumbnails** off under **Settings → Appearance**, in **FILE ICONS**, every file
   shows its file-type icon in Columns, List, Icons, search and filter results,
   folder peeks, and the system file chooser. Turning it off updates open windows
@@ -252,8 +287,10 @@ model input limit. A thumbnail over 4 MiB or 16 megapixels is not used.
 
 3MF, FreeCAD, and G-code browser thumbnails extract embedded images only,
 through the browser worker pool and its normal cache. G-code thumbnails show
-whenever **Show thumbnails** is on. Missing or unusable images leave the file
-icon, and the failure cache prevents immediate retries.
+whenever **Show thumbnails** is on, and G-code files over 512 MiB still get
+thumbnails (the browser input size limit does not apply to them). Missing or
+unusable images leave the file icon, and the failure cache prevents immediate
+retries.
 
 STL files keep their file-type icon by default. With **Show thumbnails** and
 **STL model thumbnails** both on, under **Settings → Appearance**, in **FILE
@@ -391,10 +428,19 @@ loaders cannot start their own sandbox inside a job, so they decode directly
 under the job's protections: PNG and JPEG thumbnails still appear when ImageMagick
 is not installed. One-shot sandboxes keep glycin's own sandbox. No GPU, network,
 desktop display, or session bus is available to these workers. On systems
-without Landlock ABI 3 (Linux 6.2 or later, with Landlock enabled), each thumbnail runs in
-its own one-shot sandbox with the same concurrency budget, and Strata logs
-"Landlock ABI 3 unavailable; retaining one-shot sandboxes". It never decodes
-without protection.
+without Landlock ABI 3 (Linux 6.2 or later, with Landlock enabled), each
+thumbnail runs in its own one-shot sandbox with the same concurrency budget, and
+Strata logs "Landlock ABI 3 unavailable; retaining one-shot sandboxes". Some
+systems allow bubblewrap to start but block nested user namespaces inside it
+(such as AppArmor's `unpriv_bwrap` profile on Ubuntu 24.04 and elementary OS 8):
+each supervisor probes job-namespace setup before its first job, and when
+permission is denied, Strata logs "Job namespaces restricted; retaining one-shot
+sandboxes" once (with no "browser sandbox started" line) and switches both the
+thumbnail pool and the preview pool below to one-shot sandboxes for the rest of
+the process, with the same concurrency budget. Any other supervisor startup
+failure (an early exit, resource exhaustion, or the 12-second deadline) fails
+only that request, and the next request starts a supervisor again. Strata never
+decodes without protection.
 
 Scheduling ranks visible items, in reading order, before a margin of 25% around
 the viewport, and offscreen requests wait until they are scrolled near.
@@ -415,8 +461,9 @@ configuration must serialize decoding and probing.
 
 Still-image previews and document media (images, Mermaid diagrams, equations)
 use a **second pool**, so an interactive Space preview never queues behind a
-scrolled directory's thumbnail flood. With Landlock ABI 3, a preview within 60 seconds of the
-previous one reuses its worker. Results are cached by file version *and*
+scrolled directory's thumbnail flood. Where Landlock ABI 3 is available and job
+namespaces are allowed, a preview within 60 seconds of the previous one reuses
+its worker. Results are cached by file version *and*
 operation, so a 256-pixel thumbnail can never satisfy an 800-pixel preview of
 the same file.
 
@@ -456,9 +503,10 @@ MOV and MP4, 3D models, GPX, FIT, and KML routes, comic and EPUB covers,
 workbooks, and DOCX, ODT, and OTT files are not offered for preview: the preview pane clears, Space opens or closes an empty
 preview drawer, and the context menu has no **Quick preview** item. In 10xer
 mode, **i**, and **l** or **Right** in List and Columns, show "Nothing to preview".
-Copy them locally first. A remote G-code file previews as text instead.
+Copy them locally first. A remote animated WebP keeps the still-image preview
+showing its first frame, and a remote G-code file previews as text instead.
 Supported still-image formats continue to depend on installed sandbox decoder
-tools; HEIC/HEIF can use ImageMagick with libheif inside the image sandbox.
+tools (except WebP, which uses the built-in decoder); HEIC/HEIF can use ImageMagick with libheif inside the image sandbox.
 
 In the file list, files on a GVfs share that has a local FUSE mirror, such as
 `smb://`, get thumbnails once their metadata loads, rendered from the mirror; the
@@ -506,8 +554,10 @@ For ordinary images and audio/video, missing individual fields are omitted; an
 unsuccessful inspection shows **MEDIA** as "Unavailable" without blocking the
 other file information.
 
-For a local `image/*`, `audio/*`, or `video/*` file, a **MEDIA** row reads
-"Loading…" until inspection finishes. The rows, in order, are:
+For a local `image/*`, `audio/*`, or `video/*` file—or a local file typed
+`application/octet-stream` whose name classifies as image, audio, or video, such
+as a raw stream named `.h264`, `.264`, `.h265`, `.265`, or `.hevc`—a **MEDIA**
+row reads "Loading…" until inspection finishes. The rows, in order, are:
 
 | Row | Example or format |
 | --- | --- |
@@ -577,7 +627,6 @@ browser thumbnails.
 
 <!-- node: preview/preview-panel/media, Playback -->
 <!-- node: preview/preview-panel/media, Resources and limits -->
-<!-- node: preview/preview-panel, Media controls -->
 
 FFmpeg decodes one original local file, read-only, inside the sandbox. Strata
 receives only bounded, validated video frames and audio samples, and plays them
@@ -588,8 +637,9 @@ Video timing is normalized **inside the sandbox** to 30 fps. Audio is 48 kHz
 stereo.
 
 Audio-only files with no video stream, such as a mono `.ogg`, play their audio.
-Raw H.264 and HEVC elementary streams, such as a bare `.h264` file, play from the
-start and can seek, even without the extension.
+Raw H.264 and HEVC elementary streams—named `.h264`, `.264`, `.h265`, `.265`, or
+`.hevc` in any case, or renamed once recognized as video—play from the start and
+can seek; detection uses the probed format rather than the filename.
 
 Previews play **the entire source**, without a 30-second playback cap. Seeking
 restarts the sandbox at the requested position, rounded down to the 30-fps
@@ -599,13 +649,29 @@ playback was instead of ending the preview. Short GIFs loop without restarting
 a process every cycle; longer GIFs play their complete animation before
 looping.
 
+When the runtime FFmpeg lists `webp_anim` (FFmpeg 9.0 or newer), local animated
+WebP files play and loop in the media player with only a Play/Pause control (no
+seek bar or volume). An animated WebP under 30 seconds whose frames × width ×
+height × 4 fit within 256 MiB and at most 32,767 frames loops in the filter
+graph without restarting the decoder; one that is 30 seconds or longer, exceeds
+that budget, or has unreadable container timing (over 32,767 frames, all-zero
+frame durations, a RIFF size past EOF, or a truncated chunk or frame header)
+plays through and restarts from 0:00 in a new sandbox run. Pausing an animated
+WebP and playing it again resumes at the frame shown when it stopped rather
+than frame 0; selecting another file and returning also resumes there when left
+past the first second and before the end (matching the session-resume rule
+below), and otherwise restarts at frame 0. Resuming in a new sandbox run
+reaches that frame by decoding from the start and trimming. Animated WebP
+always decodes in software, whatever the hardware acceleration setting.
+
 Files without a reported duration play until decoded EOF. Their timeline remains
 unknown and seeking is disabled until the actual end is established; pause/idle
 resume still retains the playback position.
 
-On the plain media bar, as for an animated GIF, the play button's tooltip and
-accessible name read "Play/Pause" with its shortcut in parentheses, and the mute
-button's read "Mute/unmute" with its shortcut.
+On the plain media bar, as for an animated GIF or animated WebP, the play
+button's tooltip and accessible name read "Play/Pause" with its shortcut in
+parentheses, and where present the mute button's read "Mute/unmute" with its
+shortcut.
 
 The decode size follows the pane's logical size times display scale, capped
 at 1280 pixels on either axis. Frames preserve display aspect ratio, including
@@ -660,9 +726,12 @@ extension, and a tagged track number reads "Track 3 of 12". Each part is sandbox
 
 Audio previews always start from the beginning, like a music player, and do not
 remember where they stopped. Local video previews reopen where they were closed
-while Strata keeps running, unless they had played less than a second or reached
-the end. Remote MOV and MP4 previews always start from the beginning. Positions are kept in memory for the last 128 files and are lost when
-Strata quits.
+while Strata keeps running (kept in memory for the last 128 files and lost when
+Strata quits), unless they closed within their first second or at the end—in
+which case they reopen at 0:00 if **Video preview start** was non-zero when they
+opened, or otherwise forget their position so a later start setting can apply
+(see [Video previews](#video-previews)). Remote MOV and MP4 previews always
+start from the beginning.
 
 Uncached tags and artwork also wait 50 ms; cache hits are immediate. Completed
 lookups are cached for the last 12 tracks, but failed or cancelled lookups are
@@ -679,7 +748,9 @@ layout, the spectrum hides first, then the art. Clicking the art or the spectrum
 plays or pauses. Spectrum peak caps hold before falling. Hovering the waveform
 shows the target time in the elapsed label, and clicking or dragging seeks.
 
-Previous/next skip playlists and MIDI. During filtering they follow visible audio
+Previous/next skip playlists and MIDI, and local audio files join the sequence
+by content (once a metadata probe finds a duration, or their first 8 KiB do not
+read as text), matching video stepping below. During filtering they follow visible audio
 results, including subfolders, and untagged captions read "X of Y in results"
 instead of "X of Y in folder". Previous and next keep playing if the track was
 playing. Previous is disabled on the first audio file and next on the last;
@@ -690,7 +761,8 @@ without disabling track navigation. Tracks never advance automatically.
 
 <!-- node: preview/preview-panel/media/video -->
 <!-- node: preview/preview-panel/media, Autoplay -->
-<!-- node: preview/preview-panel, Media stepping -->
+<!-- node: preview/preview-panel/media, Start position -->
+<!-- node: preview/preview-panel/media, Stepping -->
 
 Video files open in a now-playing view of their own, laid out like the audio
 view: the frame is the hero, the header with the file's position among the
@@ -703,8 +775,19 @@ one, until the video reports its own size. Clicking the frame toggles playback; 
 play button over the frame. Consecutive video files reuse one view, like audio.
 Previous/next step to the previous or next file of the same media family, so
 audio steps to audio and video to video, following visible search results like
-audio does. Previous and next skip an audio or video entry whose bytes or
-metadata probe showed no playable duration, such as text named `clip.mp4`. Playback errors show their title and detail inside the view; play is
+audio does. In List, Columns, and Icons, local audio and video files join the
+sequence by content rather than filename: a file joins once its metadata probe
+found playable media (duration for audio; duration or known dimensions for
+video, so raw `.h264`, `.264`, `.h265`, `.265`, and `.hevc` streams with
+dimensions and no duration are kept), or otherwise once its first 8 KiB do not
+read as text (so text files named `fake.mp4` or `notes.h264` are excluded from
+the count and from stepping). Unchecked local files stay out until background
+reads—running outward from the shown file, nearest first, through the mount's
+request lane (waiting up to 10 seconds while busy and giving up once it
+stalls)—answer in chunks, updating the header position and Previous/Next buttons
+as they arrive. The shown file always anchors its own sequence, and checks stop
+when the preview closes or switches to another kind of preview. Remote (GVfs)
+files and route files still join by name. Playback errors show their title and detail inside the view; play is
 disabled, and previous and next stay usable. The timeline is the audio view's waveform slider, with chapter
 starts added as ticks.
 
@@ -748,9 +831,10 @@ players, failed timed launches and positions within a second of either end open
 the file plainly. When Strata itself runs as a Flatpak, the file goes through the
 desktop portal with no start position.
 
-**Autoplay media previews** (**Settings → General**, under **BROWSING**) is off
-by default: a selected media file shows paused with a play control. A playing
-preview hidden by a narrow window resumes when shown again, whatever the setting.
+**Autoplay media previews** (**Settings → General → BROWSING**) is off
+by default: a selected video, audio, GIF, or animated WebP file shows paused
+with a play control. A playing preview hidden by a narrow window resumes when
+shown again, whatever the setting.
 
 With **Autoplay media previews** on, playback starts silent and rises to the
 saved volume, which it never changes: over 1 s from the first frame for video
@@ -758,6 +842,23 @@ and over 0.5 s from the first sample for audio. Files shorter than 10 s play at
 full volume from the start; unknown durations ease in. A muted saved state skips
 the ramp, and any play, pause, seek, volume or mute input, or moving to another
 file, ends it immediately.
+
+**Video preview start** (**Settings → General → BROWSING**, saved as
+`preview_video_start` in `settings.toml`) sets a whole percentage from **0**
+(the default, start at `0:00`) to **99** (values above `99` clamp to `99`; a
+missing key loads as `0`). A video of known duration not yet previewed in the
+current session opens at that percentage of its length—for example, `20` opens a
+60-second clip at `0:12`—including when stepping to it with `Ctrl+Alt+<` or
+`Ctrl+Alt+>` (`<` or `>` in 10xer mode). A percentage that rounds to the first
+frame starts at `0:00` without restarting the decoder. A video with a position
+remembered this session resumes there instead of using the configured start; if
+a video opened with a non-zero start and closed within its first second or at
+its end, it counts as previewed and reopens at `0:00`, whereas with the start at
+`0` its position is forgotten so a later start setting can apply. Audio files,
+animated GIFs and WebPs, raw streams named `.h264`, `.264`, `.h265`, `.265`, or
+`.hevc`, and streams of unknown length always start at `0:00`. The setting is
+read when a preview opens; changing it leaves an already-open preview where it
+is.
 
 Ambient light bleeds the frame's border colours into a 24-pixel band around the
 picture, sampled from decoded frames at most ten times a second. While the
@@ -785,7 +886,7 @@ browser windows and file choosers sharing that process. A fifth request shows
 "Media previews are busy (four active players). Pause or close another preview
 and retry." instead of interrupting another player. A player keeps its slot
 while it plays out buffered frames, so a fifth player cannot take it between GIF
-loops. Separate application and
+or animated WebP loops. Separate application and
 file-chooser processes have separate limits, not a machine-global scheduler.
 
 | State | Bound / behavior |
@@ -830,21 +931,26 @@ thumbnails still shown are requested again when the operation ends.
 Strata starts bubblewrap only from admin-managed system locations
 (`/run/wrappers/bin`, `/usr/bin`, `/usr/sbin`, `/bin`, `/sbin`, and the NixOS and
 Guix system profiles), never from your `PATH`. A copy whose real location is
-outside the system directories, `/nix/store`, or `/gnu/store` is refused. When
-bubblewrap is missing or cannot start, a native-format preview shows **Preview
-unavailable** with the reason, and the file is never decoded outside the
-sandbox.
+outside the system directories, `/nix/store`, or `/gnu/store` is refused.
+Bubblewrap lookup also skips setuid and setgid binaries (such as NixOS's
+`/run/wrappers/bin/bwrap`) and continues to the next unprivileged copy in those
+directories (including build-time `STRATA_TRUSTED_COMMAND_PATH`), because
+bubblewrap cannot apply the sandbox's size-limited `/tmp` in setuid mode. When
+no unprivileged trusted bubblewrap is available or bubblewrap cannot start, a
+native-format preview shows **Preview unavailable** with the reason, and the
+file is never decoded outside the sandbox.
 
 To find out why previews or thumbnails fail, open **Settings → Diagnostics** and
 click **Run**. Nothing is checked until then, and no check changes or installs
 anything. Under **PREVIEW SANDBOX**, **Preview sandbox** renders a sample image
-in a one-shot sandbox and reports a missing trusted bubblewrap, or a missing
-`prlimit` at the sandbox's path. **Sandboxed workers** renders it through the
-pooled workers, or warns that each thumbnail starts its own sandbox when the
-kernel lacks Landlock ABI 3. **PDF thumbnails** and **Video thumbnails** render
-samples through the file list's thumbnail path, and **Video and audio previews**
-reads a sample with FFprobe. A row that needs a package shows "Install with:"
-and the command for your distribution.
+in a one-shot sandbox and reports a missing unprivileged trusted bubblewrap, or
+a missing `prlimit` at the sandbox's path. **Sandboxed workers** renders it
+through the pooled workers, or warns that each thumbnail starts its own sandbox
+when the kernel lacks Landlock ABI 3 or the system blocks nested user namespaces
+(for example through AppArmor). Under **PREVIEWS**, **PDF thumbnails** and
+**Video thumbnails** render samples through the file list's thumbnail path, and
+**Video and audio previews** reads a sample with FFprobe. A row that needs a
+package shows "Install with:" and the command for your distribution.
 
 A package whose bubblewrap and other host helpers live outside those locations,
 such as in a Nix runtime closure, can list their directories in
@@ -871,13 +977,13 @@ restart.
 | --- | --- | --- |
 | `STRATA_SANDBOX_PATH` | `/usr/bin` | Colon-separated helper binary directories inside the sandbox |
 | `STRATA_SANDBOX_ROOT` | `/usr` | System runtime tree, bound read-only at the same path |
-| `STRATA_SANDBOX_PRLIMIT` | `/usr/bin/prlimit` | Resource-limit launcher path for one-shot helpers and RAR extraction |
+| `STRATA_SANDBOX_PRLIMIT` | `/usr/bin/prlimit` | Absolute resource-limit launcher path for one-shot helpers, media playback, audio cover art, waveforms, storyboards, and RAR extraction |
 | `STRATA_SANDBOX_GDK_PIXBUF_MODULE_FILE` | Unset | GDK Pixbuf `loaders.cache` path passed to helpers |
 
 For example, a Nix package can compile with:
 
 ```sh
-STRATA_SANDBOX_PATH='/nix/store/<ffmpeg>/bin:/nix/store/<imagemagick>/bin:/nix/store/<util-linux>/bin:/nix/store/<coreutils>/bin' \
+STRATA_SANDBOX_PATH='/nix/store/<ffmpeg>/bin:/nix/store/<imagemagick>/bin' \
 STRATA_SANDBOX_ROOT='/nix/store' \
 STRATA_SANDBOX_PRLIMIT='/nix/store/<util-linux>/bin/prlimit' \
 STRATA_SANDBOX_GDK_PIXBUF_MODULE_FILE='/nix/store/<pixbuf-loaders>/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache' \
@@ -911,13 +1017,20 @@ itself still starts with an empty environment.
 
 The resource-limit launcher, the helper binaries, the loaders cache, its
 modules, and their runtime libraries must all be reachable inside the sandbox
-mounts. `STRATA_SANDBOX_PATH`, `STRATA_SANDBOX_ROOT` and
+mounts. `STRATA_SANDBOX_PATH`, `STRATA_SANDBOX_ROOT`, and
 `STRATA_SANDBOX_GDK_PIXBUF_MODULE_FILE` apply to every sandbox: one-shot
 previews, the browser worker pools, media playback, RAR extraction, and the
-Diagnostics checks. `STRATA_SANDBOX_PRLIMIT` applies only to one-shot previews
-and RAR extraction. Media playback, waveform and storyboard helpers run `prlimit`, and
-`nice` for background decodes, from `STRATA_SANDBOX_PATH`, so that path must
-include the util-linux and coreutils binary directories.
+Diagnostics checks. `STRATA_SANDBOX_PRLIMIT` applies to one-shot previews,
+media playback, waveform and storyboard helpers, embedded audio-artwork helpers,
+and RAR extraction (media and audio-artwork helpers receive the resolved limiter
+path in `STRATA_SANDBOX_PRLIMIT`; no other helper receives it), so `util-linux`
+need not be listed on `STRATA_SANDBOX_PATH`. If `STRATA_SANDBOX_PRLIMIT` points
+to a failing executable (such as `/usr/bin/false`), video previews show "Unable
+to play this media preview" until Strata restarts with a valid limiter. Waveform
+and storyboard helpers lower their own scheduling priority in-process (raising
+niceness by 10, capped at 19) before probing or spawning decoders, without
+needing `nice` or `coreutils` on `STRATA_SANDBOX_PATH`; interactive playback
+keeps normal priority.
 
 The root replaces `/usr` rather than adding a mount. Use only admin-managed
 runtime trees: binding `/` or a user tree exposes private files to untrusted
@@ -956,11 +1069,14 @@ A new folder skips a leftover with the same name instead of failing the
 preview. Folders still in
 use when Strata exits stay until the next process that creates one sweeps them. Media has no input-file size cap, playback-duration cap,
 or cumulative CPU limit; frame sizes, buffer limits, and the deadlines above
-bound active work. Each software FFmpeg process has a 2-GiB address-space limit;
-all decoding processes disable core dumps and cap files and individual media
-allocations at 512 MiB and source frames at 50 million pixels. Hardware
-decoders are exempt from the address-space limit because drivers reserve large
-virtual ranges.
+bound active work. Each software FFmpeg process has a 2-GiB address-space limit
+and a 512-MiB file-size limit; all decoding processes disable core dumps and cap
+individual media allocations at 512 MiB and source frames at 50 million pixels.
+Hardware decoders (VA-API and Vulkan) are exempt from both the 2-GiB
+address-space limit and the 512-MiB file-size limit because GPU drivers reserve
+large virtual ranges and sparse memfds (such as Intel Mesa ANV's Vulkan state
+table). Audio-only playback, waveforms, storyboards, and embedded cover art
+always decode in software and keep both limits.
 
 Hardware decoding is controlled by **Hardware-accelerated video previews** and
 **Decoding backend** (**Automatic**, **VA-API**, or **Vulkan**) in
@@ -972,14 +1088,22 @@ Strata restarts at the last position, up to 3 times, and each restart tries the
 hardware backends again before software. Then the preview fails with the last
 error.
 VA-API receives only GPU render nodes (`/dev/dri/renderD*`); Vulkan/Automatic
-may also receive NVIDIA device nodes. Accelerated helpers receive read-only
-`/sys` for discovery. With hardware acceleration off, and always for audio
-previews, waveforms, storyboards, metadata, image, PDF, and thumbnail helpers,
-the sandbox receives no GPU devices or `/sys` mount. With it on, a video
+may also receive NVIDIA device nodes (`/dev/nvidia*` and `/dev/nvidiactl`).
+Accelerated helpers receive read-only `/sys` for discovery and, when present,
+read-only `/run/opengl-driver` (`--ro-bind-try /run/opengl-driver /run/opengl-driver`),
+so NixOS hosts expose their Mesa, VA-API, and Vulkan drivers when the driver
+files it links to sit under `STRATA_SANDBOX_ROOT` (if `/run/opengl-driver` links
+outside `STRATA_SANDBOX_ROOT`, the helper finds no driver and decodes in
+software). On hosts without `/run/opengl-driver`, accelerated helpers start
+normally. `/run/opengl-driver-32` is never bound for any helper. With hardware
+acceleration off, and always for audio previews, waveforms, storyboards,
+metadata, image, PDF, and thumbnail helpers, the sandbox receives no GPU
+devices, no `/sys` mount, and no `/run/opengl-driver` bind. With it on, a video
 preview's sandbox keeps that access even when it decodes in software, such as a
-GIF, a file whose only picture is cover art, or a fallback after the hardware
-attempts fail. Changing these settings applies to the next preview
-without interrupting the current one.
+GIF, an animated WebP, a file whose only picture is cover art, or a fallback
+after the hardware attempts fail; animated WebP always decodes in software
+whatever the acceleration setting. Changing these settings applies to the next
+preview without interrupting the current one.
 
 With no saved choice, systems with an AMD Polaris 10, 11, or 12 GPU (PCI IDs
 `0x67c0–0x67df`, `0x67e0–0x67ff`, or `0x6980–0x699f`) decode in software.

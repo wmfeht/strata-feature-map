@@ -1,6 +1,6 @@
 ---
 nodes: [browser/view-modes, browser/view-modes/columns, browser/view-modes/icons, browser/view-modes/list, browser/view-modes/sorting, browser/view-modes/folder-views, browser/view-modes/text-size, browser/view-modes/position-restore]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Views
@@ -20,39 +20,43 @@ folder its own way, and set the text size for the whole app.
 | --- | --- | --- |
 | Ctrl+1 | Columns | One column per open folder, so the whole path stays visible. The default. |
 | Ctrl+2 | Icons | A grid of thumbnails, with size, dimensions, duration, or item count under each name. |
-| Ctrl+3 | List | A table with Name, Mode, Size, Type, and Modified columns. You can reorder any column and hide any except Name. |
+| Ctrl+3 | List | A table with Name, Mode, Size, Type, and Modified by default, plus optional Duration, Dimensions, and Created columns. Reorder any column and hide any except Name. |
 
 Or click **Appearance** in the window header and pick a view under **VIEW**.
 Switching keeps your folder, selection, and filter.
 
 In Columns, click a folder to open it as the next column. Drag a column's right
-edge to resize it. When you let go, the window's other open columns match that
-width, and new columns open at it. Double-click the edge to fit one column to its
-contents.
+edge to resize all open and future columns; double-click the edge to fit one
+column to its contents.
 
-In Icons, click **Thumbnail size** in the pane header and drag the slider
-between 32 and 256 px, or press Ctrl+Alt++ and Ctrl+Alt+−, or use
-Ctrl+Shift+wheel, to step it. Ctrl+Alt+0 resets it.
+In Icons, click **Thumbnail size** in the pane header and drag between 32 and
+256 px, or press Ctrl+Alt++ / Ctrl+Alt+−, or Ctrl+Shift+wheel. Ctrl+Alt+0
+resets it.
 
 In List, click **Columns** in the pane header, or **Appearance → Customize
-columns…**, to hide any column but Name, or **Reset to default columns**. Drag a heading sideways to move its column. Every
-window shares the layout.
+columns…**, to show or hide any column except Name, or **Reset to default
+columns**. Drag a heading to reorder it; every window shares the layout.
 
 ## Sort a folder
 
 <!-- node: browser/view-modes/sorting, Controls -->
+<!-- node: browser/view-modes/sorting, List label -->
 <!-- node: browser/view-modes/sorting, Order -->
 <!-- node: browser/view-modes/list, Headings -->
 
-- **Columns and Icons:** click **Choose sort field** in the pane header and pick
-  **Name**, **Size**, **Modified**, or **Type**. The arrow button beside it
-  reverses the order.
-- **List:** click the **Name**, **Size**, **Type**, or **Modified** heading to
-  sort by it. Click it again to reverse.
+Click **Choose sort field** in any pane header to pick **Name**, **Size**,
+**Modified**, **Type**, **Extension**, **Created**, **Duration**, or
+**Dimensions**; pick the checked field again for **Unsorted**. The menu stays
+open as you adjust options:
 
-Name sorting ignores case and reads numbers by value, so `File 2` comes before
-`File 10`. **Folders first**, in the Columns and Icons sort menu, is on by
-default and keeps folders ahead of files in both directions, in every view.
+- **Direction:** use the arrow button beside the menu in Columns and Icons, or
+  **Ascending** / **Descending** in List's menu. In List, click any sortable
+  heading (**Name**, **Size**, **Type**, **Modified**, **Duration**,
+  **Dimensions**, or **Created**) and click again to reverse.
+- **NAME ORDER:** pick **Natural** (default, so `File 2` precedes `File 10`) or
+  **Alphabetical**, and toggle **Case-sensitive names**.
+- **Folders first:** on by default; keeps folders ahead of files in both
+  directions, in every view.
 
 ## Keep settings per folder
 
@@ -60,24 +64,21 @@ default and keeps folders ahead of files in both directions, in every view.
 <!-- node: browser/view-modes/folder-views, Settings -->
 <!-- node: browser/view-modes/folder-views, Pane menus -->
 
-Each local folder remembers the sort you choose in it and its Icons thumbnail
-size. Remote shares, Trash, and Recent do not.
-Sort `~/Downloads` by **Modified**, descending, and only `~/Downloads` changes,
-even after a restart. Other folders keep the default.
+Each local folder remembers its sort (including name order) and Icons thumbnail
+size; remote shares, Trash, and Recent do not. Sort `~/Downloads` by
+**Modified**, descending, and only `~/Downloads` changes, even after a restart.
 
-Once a folder has its own sort, its sort menu in Columns or Icons offers
-**Make this the default sort** and **Reset to default sort**. Once you move a
-folder's thumbnail slider off the default, the popover offers **Make this the
-default size** and **Reset to default size**. A subfolder does not inherit its
-parent's sort or size.
+Once a folder's sort differs from the default, its sort menu offers **Make
+default** and **Reset to default sort**. Once its thumbnail slider moves off the
+default, the popover offers **Make this the default size** and **Reset to
+default size**. Subfolders do not inherit a parent's sort or size.
 
 Press Ctrl+, and open **General**. Under **BROWSING** you find:
 
 - **Remember sort and icon size per folder**, on by default. Turn it off and the
   last sort you choose becomes the default for later folders.
-- **Default sort**, a field and a direction, Name ascending at first.
-- **Forget all folder settings**, whose **Clear** button returns every folder to
-  the defaults.
+- **Default sort**, a field and direction (Name ascending at first).
+- **Forget all folder settings**, whose **Clear** button resets every folder.
 
 ## Change the text size
 

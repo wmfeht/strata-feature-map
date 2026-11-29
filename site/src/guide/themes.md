@@ -1,25 +1,29 @@
 ---
 nodes: [settings/themes, settings/themes/omarchy, settings/themes/icons]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Themes
 
-Strata ships 95 themes, follows your Omarchy theme if you have one, and reads
-your own theme files. Changes restyle every open window at once.
+Strata ships 95 themes, follows your desktop's light/dark mode or Omarchy theme,
+and reads your own theme files. Changes restyle every open window at once.
 
 ## Pick a bundled theme
 
 <!-- node: settings/themes, Theme library -->
 <!-- node: settings/themes/omarchy, Following -->
 
-Press Ctrl+, and open **Appearance**. On Omarchy, first turn off **Follow
-Omarchy** under **THEME**; while it is on, the library is greyed out. In **THEME
-LIBRARY**, type in **Search themes** or pick **Light** or **Dark**, then click a
-card. The theme applies at once, the card gets a check, and Strata remembers it
-after a restart.
+Press Ctrl+, and open **Appearance**. On Omarchy, turn off **Follow Omarchy**
+under **THEME** first. In **THEME LIBRARY**, filter with **Search themes**,
+**Light**, or **Dark**, then click a card. A fresh install without Omarchy
+Quattro starts with Tokyo Night.
 
-Without Omarchy Quattro, a fresh install starts with Tokyo Night.
+To switch light and dark themes automatically with your desktop, turn on
+**Follow system light/dark mode** under **THEME**, then pick any card from a
+paired family (such as Catppuccin, One, Rosé Pine, or Solarized). Strata follows
+your desktop's light/dark preference live across 28 curated pairs without
+loading your desktop GTK theme; unpaired themes such as Tokyo Night keep one
+palette. Enabling it turns **Follow Omarchy** off.
 
 ## Follow Omarchy
 
@@ -27,31 +31,31 @@ Without Omarchy Quattro, a fresh install starts with Tokyo Night.
 <!-- node: settings/themes/omarchy, Variants -->
 <!-- node: settings/themes/omarchy, Per-theme memory -->
 
-On Omarchy Quattro, a fresh install follows your desktop theme. The **Follow Omarchy**
-switch sits under **THEME** on the same page. Strata restyles itself whenever you
-switch Omarchy themes or edit `colors.toml`, with no restart.
+On Omarchy Quattro, a fresh install follows your desktop theme. **Follow
+Omarchy** sits under **THEME** and turns off **Follow system light/dark mode**
+when enabled. Switching Omarchy themes or editing `colors.toml` restyles open
+windows without a restart.
 
-**Omarchy variant** sets how Strata lays out the palette:
+**Omarchy variant** sets how Strata lays out the palette and is remembered per
+Omarchy theme:
 
-- **Lighter** puts file columns on the theme's background and the sidebar,
-  headers, and preview on its darker pane color.
-- **Darker**, the default, puts the whole window on the darker pane color.
-- **Contrast** keeps the Darker layout and raises text, accent, and border
-  contrast.
-
-Strata remembers the variant for each Omarchy theme.
+- **Lighter** puts file columns on the background and other panes on the darker
+  pane color.
+- **Darker** (default) puts the whole window on the darker pane color.
+- **Contrast** keeps Darker and raises text, accent, and border contrast.
 
 ## Write your own theme
 
 <!-- node: settings/themes, Custom themes -->
 
-A theme is a TOML file with a name and nine colors. Create the themes folder:
+Create `~/.config/strata/themes` and save a TOML file with a name and nine
+colors (`danger` is optional):
 
 ```sh
 mkdir -p ~/.config/strata/themes
 ```
 
-Then save this as `~/.config/strata/themes/ocean-blue.toml`:
+Save `~/.config/strata/themes/ocean-blue.toml`:
 
 ```toml
 name = "Ocean Blue"
@@ -66,29 +70,23 @@ border = "#315b75"
 dim_text = "#6f8da3"
 ```
 
-Restart Strata if the themes folder did not exist when it started. Your theme
-appears in the library after the bundled ones; click its card to use it. On
-Omarchy, turn off **Follow Omarchy** first. Colors can
-be hex (`#rgb`, `#rrggbb`, or `#rrggbbaa` for translucency), `rgb()`, or a color
-name. A file with a missing key or an invalid color is skipped without a
-message. `danger` is the one color you may leave out.
+Restart Strata if the folder did not exist at startup, then click your theme in
+the library (turn off **Follow Omarchy** first). Colors accept hex (`#rgb`,
+`#rrggbb`, `#rrggbbaa`), `rgb()`, or color names; invalid files are skipped.
+Once selected, saving the file—even through a dotfiles symlink—recolors every
+window live, so generators like matugen work.
 
-Once your theme is selected, saving the file recolors every open window, even
-through a symlink into your dotfiles, so generators such as matugen work.
-
-Or click **Add theme** below the library. The **Add a theme** panel opens with
-a name field and a picker for each color, seeded from your current theme. Every
-change previews live; **Cancel** puts your theme back. Click **Add theme** to
-save the file and switch to it. `Ocean Blue` saves as `ocean-blue.toml`, or
-`ocean-blue-2.toml` if that file exists.
+Or click **Add theme** below the library to open **Add a theme**, seeded from
+your current theme. Edits preview live, **Cancel** reverts, and **Add theme**
+saves and selects the new file.
 
 ## Syntax colors for code previews
 
 <!-- node: settings/themes, Syntax colors -->
 <!-- node: settings/themes/omarchy, Following -->
 
-Add any of these five keys to a theme file to tune code previews. If the theme
-is selected, saving the file recolors open previews at once:
+Add any of these five keys to tune code previews (saving recolors open previews
+at once):
 
 ```toml
 syntax_keyword = "#ff7b72"
@@ -98,10 +96,9 @@ syntax_type = "#ffa657"
 syntax_preprocessor = "#d2a8ff"
 ```
 
-A key you leave out keeps a color derived from your accent and text. Comments
-use `dim_text`, and Markdown headings use `accent`. The **Add a theme** panel has
-a picker for each role. Bundled themes and Omarchy bring their own syntax
-colors.
+Omitted keys derive from `accent` and `text`; comments use `dim_text` and
+Markdown headings use `accent`. **Add a theme** includes pickers for all five.
+Bundled themes and Omarchy bring their own syntax colors.
 
 ## Good to know
 
@@ -110,18 +107,17 @@ colors.
 <!-- node: settings/themes, Styling and effects -->
 <!-- node: settings/themes, User stylesheet -->
 
-- Name a file after a bundled theme id, such as `dracula.toml`, and yours
-  replaces the bundled one. Saving from the panel never does this: it picks a
-  free name such as `dracula-2.toml`.
-- Interface icons draw in the accent. Icons for code and config files keep
-  their own colors; set **File icon colors** to **Theme colors** to tint them
-  too.
-- Desktop GTK themes and `~/.config/gtk-4.0/gtk.css` do not change Strata.
-  Write rules in `~/.config/strata/style.css` instead; they apply live and can
-  use colors such as `@strata_accent`.
-- **Corner roundness** squares corners at 0 and softens them up to 200, from a
-  default of 60. **Interface font** picks the typeface outside file previews.
+- Naming a file after a bundled theme id, such as `dracula.toml`, replaces it;
+  saving from **Add a theme** picks a free name like `dracula-2.toml`.
+- Code and config files keep their own icon colors; set **File icon colors** to
+  **Theme colors** to tint them in the accent.
+- Desktop GTK themes and `~/.config/gtk-4.0/gtk.css` do not affect Strata; put
+  live overrides in `~/.config/strata/style.css` using `@strata_*` colors.
+- **Corner roundness** scales corners from 0 to 200 (default 60). **Interface
+  font** sets the typeface outside file previews.
+- **Reduce motion** disables interface and toolkit animations across windows and
+  restores your desktop setting when turned off.
 
-**Full detail:** the [Themes reference](../reference/themes.md) covers the
-Base16 mapping, desktop isolation, the user stylesheet, live updates, a
-matugen template, and Omarchy colors.
+**Full detail:** the [Themes reference](../reference/themes.md) covers system
+light/dark pairs, Base16 mapping, desktop isolation, the user stylesheet, live
+updates, a matugen template, and Omarchy colors.

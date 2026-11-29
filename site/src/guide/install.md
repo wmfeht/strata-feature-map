@@ -1,19 +1,20 @@
 ---
 nodes: [app/packaging, app/packaging/installer, app/packaging/aur, app/updates, app/updates/install, app/updates/package-managed, app/updates/release-channels, integration/file-manager-interface, integration/portal-file-chooser, integration/portal-file-chooser/setup]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Install and integrate
 
-Install Strata with one command, then choose how much of your desktop it takes
-over. The recommended setup turns on every integration your system supports;
-you can leave any of them out, and each one is reversible.
+Install Strata with one command, then choose how much of your desktop it
+handles. The recommended setup enables every supported integration; each is
+optional and reversible.
 
 ## Install interactively or unattended
 
 <!-- node: app/packaging/installer -->
 <!-- node: app/packaging/aur, Packages -->
 <!-- node: app/packaging, Version -->
+<!-- node: app/packaging, Nix -->
 
 Run the installer as your normal user:
 
@@ -36,30 +37,29 @@ installation** to uncheck some:
 | **Omarchy file-manager shortcuts** | Omarchy 3 or 4 | `--without-omarchy-keybinds` |
 | **Encrypted-drive unlock** | Arch-based, with `udiskie` installed | `--without-udiskie-unlock` |
 
-**Default file manager** also checks the launcher and **Open file location**.
-The installer then verifies the release's signature, installs missing packages
-with `sudo pacman` on Arch and Omarchy, and installs Strata to
-`~/.local/bin/strata`. On other distributions it lists the libraries to install
-yourself, then asks you to confirm.
+**Default file manager** also selects the launcher and **Open file location**.
+The installer verifies the release signature, installs missing packages with
+`sudo pacman` on Arch and Omarchy, and installs `~/.local/bin/strata`. On other
+distributions it lists the libraries to install yourself, then asks to confirm.
 
 On Arch or Omarchy, `--non-interactive` installs every supported integration
-without questions; add a `--without-*` flag for each one to leave out:
+without prompts; add `--without-*` flags to omit any:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/lgse/strata/main/install.sh \
   | bash -s -- --non-interactive --without-file-chooser --without-smb
 ```
 
-Unattended package installs need passwordless sudo or cached credentials.
-`--help` lists every flag. Unattended mode refuses to replace an existing
-binary; to add an integration later, rerun the installer without flags.
+Unattended package installs need passwordless sudo or cached credentials, and
+refuse to replace an existing binary. Run with `--help` for every flag, or rerun
+without flags to add integrations later.
 
-Run `~/.local/bin/strata --version` to confirm the install. If the installer
-warns that `~/.local/bin` is not on PATH, add it to run `strata` by name. If
-previews or drives don't work, open **Settings → Diagnostics** and click
-**Run** to see which package is missing.
+Run `~/.local/bin/strata --version` to confirm. If `~/.local/bin` is not on
+PATH, add it to run `strata` by name. If previews or drives fail, open
+**Settings → Diagnostics** and click **Run** to see what is missing.
 
-AUR packages are not yet published; use the installer.
+On Nix or NixOS, run `nix profile add github:lgse/strata`. AUR packages are not
+yet published.
 
 ## Add Strata to your launcher
 
@@ -79,12 +79,13 @@ installer writes
 <!-- node: integration/file-manager-interface, Activation and installation -->
 
 The recommended install does this. To set it up later, press Ctrl+, and open
-**Settings → General**. The **System file manager** row
-lists **Open and Save dialogs**, **Opening
-folders**, **Reveal in File Manager**, and, on Omarchy, **Keyboard shortcuts**.
-Close any open file dialogs, then click **Complete setup** to configure all of
-them. On Omarchy, Super+Shift+F and Super+Alt+Shift+F then open Strata instead
-of Nautilus. **Restore default** undoes it.
+**Settings → General → DESKTOP INTEGRATION**. The **System file manager** row
+lists **Open and Save dialogs**, **Opening folders**, **Reveal in File
+Manager**, and, on Omarchy, **Keyboard shortcuts**. Close open file dialogs,
+then click **Complete setup**. On Omarchy, Super+Shift+F and Super+Alt+Shift+F
+then open Strata instead of Nautilus. **Restore default** undoes it. Store-based
+packages such as Nix configure these integrations in your system configuration
+instead.
 
 To set these up by hand, see
 [Usage and desktop integration](../reference/install.md#usage-and-desktop-integration).
@@ -95,42 +96,38 @@ To set these up by hand, see
 <!-- node: integration/portal-file-chooser, Requests -->
 
 Strata can draw portal Open and Save dialogs for local files. The recommended
-install turns this on and restarts the portal service, so close open file
-dialogs first. **Complete setup** in **Settings → General** also turns it on.
-Your current chooser stays listed as the fallback, and **Restore default** brings
-it back.
+install enables this and restarts the portal service, so close open file dialogs
+first. **Complete setup** also enables it. Your current chooser stays the
+fallback, and **Restore default** brings it back.
 
 To switch only the chooser by hand, see
 [Per-user installation](../reference/portal-file-chooser.md#per-user-installation).
 
 ## Keep Strata up to date
 
+<!-- node: app/updates, Builds without the updater -->
 <!-- node: app/updates, Checking -->
 <!-- node: app/updates/install, Starting -->
 <!-- node: app/updates/release-channels, Channels -->
 <!-- node: app/updates/release-channels, Release list -->
 <!-- node: app/updates/package-managed, Settings and actions -->
 
-Strata checks for a newer release automatically. When one exists, an
-**Update available** notice appears in the sidebar. Click it to read the release
-notes, then click **Download update**. You can also open **Settings → Updates**
-and click **Check now** or **Install update**.
+Strata checks for updates automatically. When one exists, click the sidebar's
+**Update available** notice to read the notes and click **Download update**, or
+use **Check now** and **Install update** in **Settings → Updates**.
 
-Strata verifies the release's signature, replaces the binary, and restarts. If
-the new build fails to start, it restores the previous one.
+Strata verifies the release signature, replaces the binary, and restarts,
+restoring the previous build if the new one fails to start.
 
-To try builds early, set **Release channel** in **Settings → Updates** from
-**Stable** to **Preview** (alpha, beta, and release candidates) or **Nightly**
-(daily builds). Switching a prerelease install back to **Stable** offers
-**Return to stable**.
+To try builds early, set **Release channel** to **Preview** (alpha, beta, RC) or
+**Nightly** (daily builds). Switching a prerelease back to **Stable** offers
+**Return to stable**. To roll back or switch builds, use **Install a specific
+release** and click **Install release**.
 
-To roll back or switch builds, open **Install a specific release** in
-**Settings → Updates**, pick a release your channel offers, and click **Install
-release**.
-
-When a package manager installed Strata, Strata never replaces itself. It offers
-**Open Omarchy Update**, **Open AUR Update** (**View on AUR** without an AUR
-helper), or tells you to run a full system update.
+Package-managed installs never replace themselves: Strata offers **Open Omarchy
+Update**, **Open AUR Update** (**View on AUR** without a helper), or a full
+system update. Builds compiled without the updater (such as Nix) omit
+**Settings → Updates** altogether.
 
 **Full detail:** [Installation and desktop integration](../reference/install.md),
 [System file chooser](../reference/portal-file-chooser.md),

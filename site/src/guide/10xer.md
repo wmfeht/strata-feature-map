@@ -1,6 +1,6 @@
 ---
 nodes: [integration/10xer-mode, integration/10xer-mode/file-verbs, integration/10xer-mode/places, integration/10xer-mode/search, integration/10xer-mode/preview-keys, integration/10xer-mode/file-chooser]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # 10xer mode
@@ -66,17 +66,19 @@ highlights. Your selection stays.
 <!-- node: integration/10xer-mode/places, Folder picker -->
 <!-- node: integration/10xer-mode/preview-keys, Opening and leaving -->
 
-You don't need to memorize every key. Five keys start a chord: press one, and a
+You don't need to memorize every key. Seven keys start a chord: press one, and a
 panel above the footer lists the keys that can follow. Remember what each chord
 is for and read the rest off the panel. Escape cancels a chord.
 
 | Press | Think | For example |
 | --- | --- | --- |
 | `g` | "go somewhere" | `g h` Home, `g d` Downloads, `g g` first item, `g` Space to type a path |
-| `;` | "do something" | `; t` terminal here, `; c` compress, `; 1` first custom action |
+| `;` | "do something" | `; t` terminal here, `; c` compress, `; 1` first custom action, `; . 1` folder action |
 | `t` | "tabs" | `t n` new tab, `t x` close it, `t 1` first tab |
 | `c` | "copy a path or name" | `c c` path, `c n` name |
-| `,` | "sort by something" | `, a` name, `, m` modified; Shift reverses |
+| `,` | "sort by something" | `, a` name, `, m` modified (Shift reverses), `, f` folders first |
+| `m` | "mark this folder" | `m a`–`m z` save the open folder under a letter |
+| `'` | "jump to a mark" | `' a`–`' z` open a bookmarked folder |
 
 The rest are single keys. They work in List and Columns. In Icons, `h`, `j`,
 `k`, and `l` move between tiles; press Enter to open one. Capitals mean Shift:
@@ -95,9 +97,9 @@ The rest are single keys. They work in List and Columns. In Icons, `h`, `j`,
 | `y` / `x` / `p` | Copy / cut / paste |
 | `d` | Move to Trash; `d` again confirms |
 | `a` | Create a file; end with `/` for a folder |
-| `r` | Rename |
+| `r` | Rename, or move with a relative path |
 | `/`, a name, Enter; then `n` / `N` | Find a name, then next / previous match |
-| `f` | Filter this folder |
+| `f` | Filter this folder; type `/` to enter a matching folder |
 | `s` | Search this folder and its subfolders |
 | `z` | Jump to a visited folder |
 | Escape | End one thing: prompt, filter, range, preview, then selection |

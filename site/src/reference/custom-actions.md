@@ -1,14 +1,17 @@
 ---
 nodes: [integration/custom-actions, operations/progress/jobs, integration/10xer-mode/file-verbs, browser/context-menu, remote/file-providers/external]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Custom actions reference
 
 Custom actions add your own scripts to the file and folder context menus. In
 [10xer mode](10xer-mode.md), **;** then **1**–**9** / **0** runs the first
-ten matching actions that can run on the focused item or filled selection;
-actions whose interpreter or program is missing are skipped.
+ten matching actions that can run on the focused item or filled selection, and
+**; .** then a digit runs the first ten matching actions for the
+keyboard-focused folder itself; actions whose interpreter or program is missing
+are skipped. In the default key map, you can bind keys to ten **Custom action**
+slots in **Settings → Keyboard** (see [Custom action slots](#custom-action-slots)).
 
 They are ordinary programs running with your permissions. There is no sandbox and
 no install step beyond enabling an action. Strata validates the definition and the
@@ -66,7 +69,8 @@ enable the action in Settings → Actions.
 Choose **Settings → Actions → New action…**. The editor has three tabs:
 
 - **General**: name, directory id, description, bundled icon, and enabled state.
-  Leave the id blank to derive it from the name.
+  Leave the id blank to derive it from the name. Icon names in the picker follow
+  the interface language.
 - **Script**: choose Python, Bash, or Command. Scripts have a line-numbered editor;
   commands take an installed program and one argument per line. Switching runtimes
   keeps each script draft until you close the dialog; only the runtime selected
@@ -162,14 +166,16 @@ script** or **Keep draft**, without opening another dialog.
 Code replacement can be undone in the editor; drafts for the other runtimes are retained.
 **Escape** or clicking outside closes only the dropdown, leaving the editor open.
 Searching, browsing, or applying a template never saves or executes it. Review
-and save the action, then launch it from its file/folder context menu or, in
-10xer mode, **;** then a digit. The digits follow context-menu order. A vacant
-digit flashes `No action N` and runs nothing. A digit pressed after the targets
-or the action list changed flashes `Selection changed` or `Actions changed` and
+and save the action, then launch it from its file/folder context menu, a key
+bound to its custom action slot in **Settings → Keyboard**, or, in 10xer mode,
+**;** then a digit (or **; .** then a digit for the focused folder). The 10xer
+digits follow context-menu order. A vacant digit flashes `No action N` and runs
+nothing. A digit pressed after the targets, focused folder, or action list
+changed flashes `Selection changed`, `Folder changed`, or `Actions changed` and
 runs nothing; see [10xer mode](10xer-mode.md).
 
 The documented Python starter and every Python recipe include the same maintained
-[`context()` reference](https://github.com/lgse/strata/blob/0a086aa3bdb251842a1e8413e2a6b35970d0b409/data/actions/context-api.txt) as a module docstring.
+[`context()` reference](https://github.com/lgse/strata/blob/ed544cf3bbb3968299ed8223148a65823739d48f/data/actions/context-api.txt) as a module docstring.
 Examples are starting points: edit the output format, quality, resize limit,
 FFmpeg flags, or filters before saving. Shared rename-recipe code is embedded
 into the inserted script, so saved recipes do not depend on files in Strata's
@@ -290,10 +296,13 @@ are guessed from the file name alone; Strata never reads file contents to match
 an action. `image/*` matches every `image/` type.
 
 Opening the folder background menu offers the same rules with the folder itself as
-the single input. Actions are only offered for native paths: Trash, GVfs, and other
-non-native locations are excluded in this release.
+the single input; in 10xer mode, **; .** offers those same background actions
+for the keyboard-focused folder from the keyboard (including in an empty
+folder). At `/`, which has no folder name, neither the background menu nor
+**; .** offers custom actions. Actions are only offered for native paths: Trash,
+GVfs, and other non-native locations are excluded in this release.
 
-Custom actions occupy a separate section after the opening, printing, and extract
+Custom actions occupy a separate section after the opening and extract
 commands and before Cut/Copy. Actions with `menu = "top"` are listed first in that
 section of the menu body, followed by the **Actions** submenu row, with a play
 icon, holding the rest. Both groups are sorted by name, ignoring case. The context menu uses GTK's native nested menu model: hover over
@@ -304,11 +313,42 @@ the submenu with its first action focused; **Left** closes only the submenu and
 refocuses its row. An outside click or **Escape** dismisses the menu. Long filenames and
 paths use middle ellipsis, preserving their beginning and extension.
 
-A menu opens at the click, below it when the screen has room, otherwise above
-it. It may extend past a small window, slides sideways to stay on screen, and
-scrolls when it is taller than the monitor less 16 px at each edge. Releasing
-the right button over a row of the menu it just opened runs nothing; choose a
-row with a separate click.
+A menu opens at the click and stays at least 8 px inside each window edge, even
+when the screen has room beyond the window: it opens below the click when it
+fits there whole, above when only that side fits, otherwise slides up inside the
+window so every item shows. It shifts horizontally to stay inside the window,
+refits on following frames as trailing items take their final size, and scrolls
+only when taller than the window less 8 px at the top and 8 px at the bottom.
+Menus opened with **Menu** or **Shift+F10**, background menus, file chooser
+menus, and global search result menus follow the same placement. Releasing the
+right button over a row of the menu it just opened runs nothing, and right,
+middle, back, forward, or any other non-primary click on a menu or submenu row
+runs nothing and leaves the menu open; choose a row with a separate primary
+(left) click inside the menu.
+
+### Custom action slots
+
+In the default key map, **Settings → Keyboard** lists ten slots, **Custom action
+1** to **Custom action 10**, under **Custom actions**, with no keys shipped.
+Slot N runs the Nth loaded action listed in **Settings → Actions** (ordered by
+folder name, disabled actions included) on the selection in the focused file
+list. Each slot row shows the name of the action it currently runs, or **No
+action**, and updates as actions are added, renamed, or removed. Adding or
+removing an action can shift later actions to other slots; renaming an action's
+Name or disabling it does not.
+
+A slot key runs only in the default map while the file list has focus, and only
+when the action is enabled, its interpreter or program is found, the selection
+is native local, and the selection size and every item match `[when]` (with
+confirmation if `confirm = true`). In List view, slot keys act only on selected
+items, never on an unselected focused row; in Columns, with nothing selected in
+a non-root column, they target that column's folder. If the slot holds no
+action, the footer flashes `No action N`; if the action is disabled,
+unavailable, or does not match the selection, it flashes `No matching actions`
+and runs nothing else. Once bound, a slot appears under **Custom actions** in
+the **F1** reference, and **Settings → Keyboard** search matches slot rows by
+the name of the custom action they run. 10xer mode has no slots and uses **;**
+and **; .** instead.
 
 ## How an invocation runs
 
@@ -316,9 +356,9 @@ row with a separate click.
 <!-- node: operations/progress/jobs, Run directory -->
 
 Choosing an action reads its definition from disk again before anything runs.
-If the action changed since the menu or the 10xer **;** list showed it, nothing
-runs and "Unable to run action" opens with "Actions changed". If its folder was
-removed, the dialog reads "The action “\<id>” no longer exists".
+If the action changed since the menu or the 10xer **;** / **; .** list showed
+it, nothing runs and "Unable to run action" opens with "Actions changed". If its
+folder was removed, the dialog reads "The action “\<id>” no longer exists".
 
 Nothing is ever passed through a shell. Programs and interpreters receive argv
 entries directly, and every path is absolute, so a selected file name can never be
@@ -329,7 +369,7 @@ read as a command or as an option such as `-rf`.
 | `STRATA_ACTION_VERSION` | Protocol version, currently `1`. |
 | `STRATA_ACTION_ID` | Definition identity; the display name is in context JSON. |
 | `STRATA_ACTION_MODE` | `per-item` or `whole-selection`. |
-| `STRATA_ACTION_SOURCE` | `selection` or `background`. |
+| `STRATA_ACTION_SOURCE` | `selection` (the items, from their menu, 10xer **;**, or a custom action slot key) or `background` (the folder itself, from its background menu or 10xer **; .**). |
 | `STRATA_ACTION_COUNT`, `STRATA_ACTION_POSITION` | Input count, and 1-based position for per-item runs. |
 | `STRATA_ACTION_PATHS` | File containing every input path, NUL-delimited and byte-exact. |
 | `STRATA_ACTION_PARENT` | File containing the invoking folder. |
@@ -500,8 +540,10 @@ while jobs exist. It reads, for example, “2 jobs running · 1 queued”, or �
 finished” when none are active, with “ · failures” added when any job failed.
 Clicking it reopens the dashboard.
 
-Minimizing, pressing **Escape**, or clicking away only hides the dashboard. Progress
-and completion updates do not reopen it; launching another action does.
+Minimizing, pressing **Escape**, or clicking away only hides the dashboard. When
+**Escape** closes Jobs after launching an action, focus stays on the footer's
+**Jobs** button. Progress and completion updates do not reopen it; launching
+another action does.
 **Remove** on a queued job ends it as Cancelled (“Removed before starting”)
 without running it. **Cancel** on a running job shows “Cancelling…” and sends
 SIGTERM to its whole process group, then SIGKILL after 2 seconds. A job still

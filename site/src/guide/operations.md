@@ -1,12 +1,12 @@
 ---
 nodes: [operations/clipboard, operations/clipboard/conflicts, operations/create, operations/rename, operations/trash, operations/trash/restore, operations/delete, operations/undo, operations/archives, operations/drag-and-drop, operations/drag-and-drop/copy-or-move, operations/progress, operations/progress/jobs]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Everyday operations
 
-Copy, move, rename, and delete files with familiar keys, and press Ctrl+Z when
-something goes wrong.
+Copy, move, rename, and delete files with familiar keys, or press Ctrl+Z to
+undo.
 
 ## Copy, move, and paste
 
@@ -17,26 +17,27 @@ something goes wrong.
 <!-- node: operations/clipboard/conflicts, Dialog -->
 <!-- node: operations/clipboard/conflicts, Choices -->
 
-1. Select files and press Ctrl+C to copy or Ctrl+X to cut. Cut items show
-   scissors.
-2. Go to the destination and press Ctrl+V.
+1. Select files and press Ctrl+C to copy or Ctrl+X to cut (cut items show
+   scissors).
+2. Open the destination and press Ctrl+V (works with other Linux file managers
+   too).
 
-With exactly one folder selected, Ctrl+V pastes into it. Otherwise it pastes
-into the folder you are viewing. A copy pasted into its own folder becomes
-`report (1).pdf`; Ctrl+D (**Duplicate**) does this without the clipboard.
-
-Or right-click and choose **Move to…** or **Copy to…**.
+With one folder selected, Ctrl+V pastes inside it; otherwise into the current
+folder. Pasting a copy into its own folder creates `report (1).pdf`; Ctrl+D
+(**Duplicate**) skips the clipboard. Right-click for **Move to…** or
+**Copy to…**.
 
 When a name is taken, **File already exists** offers:
 
-- **Replace**: overwrite that item.
-- **Keep Both**: add `name (1).ext` beside it.
-- **Merge** (folder copied onto folder): add the incoming contents, replacing
-  same-named files.
-- **Skip** (several items): keep the existing item, transfer the rest.
-- **Cancel**: transfer nothing.
+| Choice | Result |
+| --- | --- |
+| **Replace** | Overwrite a same-kind item |
+| **Keep Both** | Add `name (1).ext` beside it |
+| **Merge** | Combine folders, replacing same-named files; moved merges remove the source and cannot be undone |
+| **Skip** | Keep the existing item and transfer the rest (several items) |
+| **Cancel** | Transfer nothing |
 
-**Apply to All** reuses your answer for the remaining conflicts.
+**Apply to All** applies your choice to matching conflicts.
 
 ## Create and rename
 
@@ -46,15 +47,17 @@ When a name is taken, **File already exists** offers:
 <!-- node: operations/rename, Starting a rename -->
 <!-- node: operations/rename, Editing -->
 <!-- node: operations/rename, Committing and cancelling -->
+<!-- node: operations/rename, Renaming a run of items -->
 
-Press Ctrl+Shift+N for a new folder, type its name, and press Enter.
-Right-click empty space for **New Folder** or **New File**. Ctrl+Alt+N
-(**New Folder with Selection**) moves the selected items into a new folder.
+Press Ctrl+Shift+N for a new folder, type a name, and press Enter. Right-click
+for **New Folder** or **New File**. Ctrl+Alt+N (**New Folder with Selection**)
+moves the selection into a new folder.
 
-To rename, press F2 or Ctrl+R, or click the name of a single selected item
-again after a pause. Enter, Tab, or clicking elsewhere saves; Escape keeps the
-old name. A name the drive cannot store, such as `x:y` on FAT, is refused with
-the reason.
+To rename, press F2 or Ctrl+R, or pause and click a selected name. Enter or
+clicking outside saves; Tab and Shift+Tab save and move to the next or previous
+item; Escape cancels. In local folders, a relative path like `notes/todo.txt`
+creates folders and moves the item there. Names the drive cannot store, such as
+`x:y` on FAT, are refused with a reason.
 
 ## Trash, restore, and delete
 
@@ -65,19 +68,18 @@ the reason.
 <!-- node: operations/trash, Deletion confirmations -->
 <!-- node: operations/delete, Entry points -->
 
-Press Delete to move the selection to Trash, with no prompt. To get it back
-later, open **Trash** in the sidebar, right-click the item, and choose
-**Restore**. Strata shows the original path before restoring.
+Press Delete to move items to Trash without a prompt. To restore one, open
+**Trash** in the sidebar, right-click it, and choose **Restore**; Strata shows
+its original path first.
 
-Press Shift+Delete, or choose **Permanently delete**, to delete for good after a
-confirmation. This cannot be undone. On network shares the item reads
-**Delete without Trash**.
+Press Shift+Delete or choose **Permanently delete** (**Delete without Trash** on
+network shares) to delete permanently after confirming. This cannot be undone.
 
 Good to know:
 
-- Inside Trash, Delete always deletes permanently, after confirming.
-- Locations without Trash, such as `/dev/shm` or a FUSE mount that refused it,
-  ask before deleting permanently.
+- Inside Trash, Delete always confirms and deletes permanently.
+- Locations without Trash—such as `/dev/shm`, folders opened as administrator,
+  or a FUSE mount that refused it—ask before deleting permanently.
 
 ## Undo a mistake
 
@@ -89,7 +91,7 @@ Press Ctrl+Z to undo the last file operation; Ctrl+Shift+Z or Ctrl+Y redoes it.
 
 | You did | Ctrl+Z |
 | --- | --- |
-| Move, cut, or Trash | Puts items back |
+| Move, cut, or Trash | Puts items back, and restores originals replaced by a move |
 | Copy | Trashes the copies |
 | Rename | Restores the old name |
 | New folder or file | Trashes it |
@@ -103,10 +105,9 @@ The history holds 32 operations, shared by every window.
 <!-- node: operations/archives, Extraction output -->
 <!-- node: operations/archives, Compressing -->
 
-Right-click an archive and choose **Extract here** or **Extract to…**, or
-double-click it. A single top-level entry lands under its own name. Several land
-in a folder named after the archive, such as `photos/` for `photos.zip`.
-Nothing existing is overwritten.
+Double-click an archive, or right-click for **Extract here** or **Extract to…**.
+One top-level entry lands under its own name; several land in a folder named
+after the archive (`photos/` for `photos.zip`). Nothing existing is overwritten.
 
 To create one, select items and choose **Compress…**. Pick **ZIP**, **7Z**,
 **TAR.GZ**, or **TAR**; ZIP and 7Z can be **Password protected**.
@@ -116,9 +117,10 @@ To create one, select items and choose **Compress…**. Pick **ZIP**, **7Z**,
 <!-- node: operations/drag-and-drop, Drop targets -->
 <!-- node: operations/drag-and-drop, Spring-loaded navigation -->
 <!-- node: operations/drag-and-drop/copy-or-move, Choosing the action -->
-<!-- node: operations/drag-and-drop/copy-or-move, Copy or move dialog -->
+<!-- node: operations/clipboard, Cross-device drop prompt -->
 
-Drop items onto a folder, a sidebar place, or a parent breadcrumb.
+Drop items onto a folder, a sidebar place, a parent breadcrumb, or an existing
+tab.
 
 | Drop | Result |
 | --- | --- |
@@ -127,27 +129,29 @@ Drop items onto a folder, a sidebar place, or a parent breadcrumb.
 | Holding Ctrl | Copy |
 | Holding Shift | Move |
 
-Hover over a folder for 750 ms to open it mid-drag, or press Escape to cancel
-the drag. To skip the question, set
+Hover a folder for 750 ms to open it mid-drag, or press Escape to cancel. Drop
+images, text, or links from other apps onto local folders to save them. To skip
+the cross-device prompt, set
 **Settings → General → FILE TRANSFERS → Drag & drop to another device** to
 **Always copy** or **Always move**.
 
 ## Follow progress in Jobs
 
 <!-- node: operations/progress, Progress dialog -->
+<!-- node: operations/progress, Deletion progress -->
 <!-- node: operations/progress, Cancellation -->
 <!-- node: operations/progress/jobs, Dashboard -->
 <!-- node: operations/progress/jobs, Cancellation -->
 
-A file operation that runs past 350 ms, or touches 16 or more items, shows its
-progress. Copies, deletions, and compression get a card in the bottom-right
-corner, so you can keep browsing; the card's X cancels it. Moves, extraction,
-and restores show a progress dialog; **Cancel** stops them. Either way, what is
-already done stays done.
+Operations lasting past 350 ms, or touching 16 or more items, show progress.
+Copies, deletions, and compression use a bottom-right card while you browse; X
+cancels, and permanently deleting one large local folder shows a live `N items
+deleted` count. Moves, extraction, and restores use a progress dialog;
+**Cancel** stops them. Completed changes stay done.
 
-[Custom actions](actions.md) run in the background and open **Jobs**. Reopen it
-from the footer button, such as `1 job running`. **Details** shows a job's
-output; **Cancel** stops it. Escape hides Jobs without stopping anything.
+[Custom actions](actions.md) run in **Jobs** (reopen from the footer, such as
+`1 job running`). **Details** shows output; **Cancel** stops a job; Escape
+hides Jobs.
 
 **Full detail:** [Archives reference](../reference/archives.md),
 [Creating files and folders](../reference/keyboard-navigation.md#creating-files-and-folders),

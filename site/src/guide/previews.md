@@ -1,6 +1,6 @@
 ---
 nodes: [preview/preview-panel, preview/preview-panel/layout, preview/preview-panel/documents, preview/preview-panel/find, preview/preview-panel/media, preview/preview-panel/media/audio, preview/preview-panel/media/video, preview/preview-panel/sandbox, preview/quick-preview, preview/quick-preview/folder-peek]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Previews
@@ -15,9 +15,8 @@ panel beside your files.
 <!-- node: preview/preview-panel -->
 
 In Columns, the default view, the panel is already on. In Icons and List it
-starts hidden: click the view button in the header bar (your current view's icon,
-tooltip **Appearance**) and click **Preview panel**. Click it again to hide
-it.
+starts hidden: click the view button in the header bar (tooltip **Appearance**)
+and click **Preview panel**. Click again to hide it.
 
 Drag the divider to resize the panel. In a narrow window the preview hides
 and media pauses until you widen it.
@@ -54,8 +53,10 @@ a popover lists up to eight of its entries. Columns never peeks.
 <!-- node: preview/preview-panel/media/audio -->
 <!-- node: preview/preview-panel/media/video -->
 
-Audio, video, and GIF previews open paused. To start them at once, turn on
-**Settings → General → BROWSING → Autoplay media previews**.
+Audio, video, GIF, and animated WebP previews open paused. To start them at
+once, turn on **Settings → General → BROWSING → Autoplay media previews**. Set
+**Video preview start** (0–99%) in the same group to open new video previews
+part-way in.
 
 | Keys | Action |
 | --- | --- |
@@ -65,30 +66,30 @@ Audio, video, and GIF previews open paused. To start them at once, turn on
 | Ctrl+Alt+M | Mute |
 | Ctrl+Alt+<, Ctrl+Alt+> | Previous or next file of the same type |
 
-On a video, press Enter to open it in your default player. Unless Strata runs
-as a Flatpak, mpv, VLC, Celluloid, and MPlayer start where the preview stopped.
+On a video, press Enter to open it in your default player. Outside Flatpak,
+mpv, VLC, Celluloid, and MPlayer start where the preview stopped.
 
 <!-- node: preview/preview-panel/documents, Rendered and Source -->
 <!-- node: preview/preview-panel/documents, Tables and workbooks -->
 
 Local Markdown, HTML, RTF, CSV, and TSV files open rendered. Click **View
-source** for the raw text, and **View rendered** to go back. To
-start in source, turn off **Render documents by default** in the same
-BROWSING group. Local XLS, XLSX, and ODS files show their first sheet as a
-sortable table, and local DOCX, ODT, and OTT documents render too.
+source** for raw text, and **View rendered** to go back. To start in source,
+turn off **Render documents by default** in BROWSING. Local XLS, XLSX, and ODS
+files show their first sheet as a sortable table; DOCX, ODT, and OTT files
+render too.
 
 <!-- node: preview/preview-panel, Images and PDFs -->
 
-Ctrl+wheel over a PDF zooms its pages, and Ctrl+0 on a focused PDF resets
-them; text size stays put. A password-protected PDF says so and
-offers **Open** to unlock it in your PDF reader.
+Ctrl+wheel over a PDF zooms its pages, and Ctrl+0 on a focused PDF resets zoom;
+text size stays put. A password-protected PDF offers **Open** to unlock it in
+your PDF reader.
 
 <!-- node: preview/preview-panel -->
 
-Rendered STL and 3MF models turn through four camera views with **Previous
-model view** and **Next model view**. GPX, FIT, and KML files draw their route
-and elevation offline. **Settings → General → Units** switches between
-kilometres and miles.
+Rendered STL and 3MF models rotate through four views with **Previous model
+view** and **Next model view**. GPX, FIT, and KML files draw their route and
+elevation offline; **Settings → General → LANGUAGE & UNITS → Units** switches
+between kilometres and miles.
 
 <!-- node: preview/preview-panel/find -->
 
@@ -107,16 +108,15 @@ filters filenames instead.
 
 <!-- node: preview/preview-panel/sandbox -->
 
-A file can be crafted to attack the program that reads it. So Strata decodes
-images, PDFs, office documents, models, routes, and media in a helper process
-inside [Bubblewrap](https://github.com/containers/bubblewrap). The helper sees
-only that one file, has no network, and is killed when you move on. Plain text
-is read directly, up to the first 1 MiB.
+A file can be crafted to attack its parser, so Strata decodes images, PDFs,
+office documents, models, routes, and media inside
+[Bubblewrap](https://github.com/containers/bubblewrap). The helper sees only
+that file, has no network, and stops when you move on. Plain text is read
+directly, up to 1 MiB.
 
-If Bubblewrap is missing, these previews show **Preview unavailable**; Strata
-never decodes them outside the sandbox. To find what is missing, open
-**Settings → Diagnostics** and click **Run**: a missing package shows its
-install command.
+If Bubblewrap is missing, native previews show **Preview unavailable**; Strata
+never decodes them outside the sandbox. Open **Settings → Diagnostics** and
+click **Run** to see any missing package and its install command.
 
 **Full detail:** [Document previews](../reference/document-previews.md),
 [Preview sandbox](../reference/preview-sandbox.md), and

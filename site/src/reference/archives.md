@@ -1,6 +1,6 @@
 ---
 nodes: [operations/archives, operations/archives/rar, operations/progress, operations/progress/dock, integration/10xer-mode/file-verbs, devices/volumes/drive-dialogs]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # Archives
@@ -170,7 +170,9 @@ kept partial output in place.
 
 Symbolic links are recreated with their stored targets, including absolute
 targets and targets outside the archive, and are never followed by later
-members: a member under a link name fails instead of writing through the link.
+members: a ZIP, 7Z, or TAR member under an extracted link name, such as
+`lnk/escape.txt` after the link `lnk`, fails with "Refusing to extract through
+the symbolic link “\<path>”" instead of writing through the link.
 TAR names and hard-link targets retain their native bytes where the destination
 stores them. Hard links become links to the member of that name extracted
 earlier from the same archive, following any conflict rename or fixed name, so
@@ -275,6 +277,17 @@ archive, such as `notes.txt` or a folder named `photos.zip`, they flash "Not an
 archive". With no target, as in an empty folder, they flash "Nothing to
 extract".
 
+In the default key map, **Compress the selection, or the focused item**,
+**Extract here**, and **Extract to a typed folder** are unbound by default; if
+you assign them shortcuts in **Settings → Keyboard**, they act on the selection
+(never the cursor item alone, except in Columns where nothing selected in the
+deepest non-root column targets the folder that column descends from). When
+Columns falls back to that entered folder, **Compress the selection, or the
+focused item** opens Compress for it (when it has a local path), while **Extract
+here** and **Extract to a typed folder** flash "Not an archive". When there is
+no target—such as in List, Icons, the root column, or a non-deepest column with
+nothing selected—they flash "Nothing to compress" or "Nothing to extract".
+
 ### Passwords
 
 Extracting a password-protected ZIP, 7Z, or RAR first runs without a password,
@@ -296,15 +309,20 @@ containing "password" cannot open the prompt.
 ### RAR
 
 RAR archives extract like the other formats, with the same output and
-conflict rules. Encrypted contents or encrypted headers open the password
-dialog, and a damaged unencrypted RAR fails with "This file is not a valid
-archive or is damaged." without a prompt. Cancelling a RAR extraction stops it
-at once and reports it as cancelled. Extraction fails if the decoder sends no
-data for 30 seconds, if a member continues into another volume of a
-multi-volume RAR ("The next RAR volume is missing"), or if the archive's
-dictionary exceeds the decoder's memory limit ("RAR dictionary exceeds the
-decoder's memory limit"). Official release builds and AUR builds include RAR extraction. A build made without RAR support shows no Extract actions for
-`.rar` files, and Enter or double-click opens them externally.
+conflict rules. RAR decoding runs in a read-only Bubblewrap (`bwrap`) helper
+process using an unprivileged `bwrap` binary (without setuid or setgid bits);
+if no unprivileged `bwrap` is installed in a trusted system directory,
+extraction fails with "The bubblewrap sandbox is not available". Encrypted
+contents or encrypted headers open the password dialog, and a damaged
+unencrypted RAR fails with "This file is not a valid archive or is damaged."
+without a prompt. Cancelling a RAR extraction stops it at once and reports it as
+cancelled. Extraction fails if the decoder sends no data for 30 seconds, if a
+member continues into another volume of a multi-volume RAR ("The next RAR volume
+is missing"), or if the archive's dictionary exceeds the decoder's memory limit
+("RAR dictionary exceeds the decoder's memory limit"). Official release builds
+and AUR builds include RAR extraction. A build made without RAR support shows no
+Extract actions for `.rar` files, and Enter or double-click opens them
+externally.
 
 ## Archive creation
 
@@ -447,6 +465,7 @@ original is in Trash.
 <!-- node: operations/progress/dock, Notices -->
 <!-- node: operations/progress, Progress dialog -->
 <!-- node: operations/progress, Transfer progress -->
+<!-- node: operations/progress, Deletion progress -->
 <!-- node: operations/progress, Cancellation -->
 <!-- node: devices/volumes/drive-dialogs, Format -->
 <!-- node: operations/archives, Compressing -->
@@ -511,13 +530,28 @@ cards at the bottom right, without a progress modal or a restore action. Browsin
 continues while the jobs run. Cards show the full filename/status and destination
 (or the drive being formatted), wrapping long text instead of truncating it.
 A card also shows its title, a progress bar, and its percentage once, at the
-right of its footer. The footer's left label shows a copy's speed, or a
-compression's count such as `1 / 2 files`; during a deletion it is empty.
+right of its footer. The footer's left label shows a copy's speed, a
+compression's count such as `1 / 2 files`, or a status such as "Stopping…".
+During a deletion the left label is empty, except when permanently deleting one
+item at a native filesystem path (such as a large folder on a local disk or a
+mounted network share like NFS, SMB, or sshfs): then the bar pulses, the
+footer's right label reads `…` instead of a percentage, and the left label shows
+the running count of removed files, symlinks, and folders, such as `270,325
+items deleted`, refreshed about every 250 ms when it changes (excluding leftover
+`.nfs…`, `.__smbfile_silly…`, and `.fuse_hidden…` files left in place). Once
+that item finishes, the bar stops pulsing and shows `100%`; after X,
+removed-entry counts no longer update the status or bar. Permanently deleting
+two or more items keeps the item percentage with no removed-entry count, and
+moving one folder to Trash, permanently deleting inside Trash, or permanently
+deleting over a non-native GVfs location (such as `smb://`, `sftp://`, or
+`admin://`) keeps the left label empty. Once a deletion's card appears (after 350 ms, or at
+once for 16 or more items), Strata drops its dissolve and Trash-flight
+animations so a slow deletion never blocks browsing.
 After X, a copy's label reads "Waiting for device…" and a compression's count
-stops updating. A docked copy also shows files done of total. A copy onto
-removable media shows "Writing to device…" in its footer and is not reported
-complete until the filesystem flush returns. A compression card names the
-archive instead of the first item. The
+stops updating (showing "Stopping…" on further updates). A docked copy also
+shows files done of total. A copy onto removable media shows "Writing to
+device…" in its footer and is not reported complete until the filesystem flush
+returns. A compression card names the archive instead of the first item. The
 destination reads "→ \<path>" for a folder, "→ Trash" for Move to Trash, and
 "Permanent deletion" for permanent deletion, or "Deletion without Trash" when
 every deleted item is on a network location. Several cards stack and update
@@ -548,9 +582,10 @@ use neutral styling, not error borders or text. When a docked operation is
 cancelled, its card closes and the "Operation cancelled" dialog described
 under [Cancellation](#cancellation) opens. When one fails, its card closes
 and an "Unable to complete operation" dialog shows the error. If a docked
-deletion partly fails and you choose Delete Permanently while another
-operation runs, "Another operation is active" appears and nothing more is
-deleted.
+deletion partly fails and you choose **Delete Permanently** (or **Delete without
+Trash** for remote items), Strata first docks any backgroundable foreground
+operation, and shows "Another operation is active" without deleting anything
+further only if a foreground operation is still running.
 
 Formatting cannot be cancelled: its card reads "Formatting drive" and "Do not
 unplug until formatting finishes." and has no X while formatting runs. On
@@ -561,7 +596,8 @@ dialog opens.
 A finished copy, compression, or deletion retitles its card "Copy complete",
 "Compression complete", or "Deletion complete", with a check icon, a clickable
 **Complete** button, and `100%`. Its bar becomes a five-second auto-dismiss
-countdown, with "closing in" text; formatting completes the same way. Hovering
+countdown, with "closing in" text, then fades out and closes (or closes at once
+when Reduce motion disables animations); formatting completes the same way. Hovering
 or focusing a card pauses the remaining time and shows "paused"; leaving
 resumes it rather than restarting the countdown. The pin button, **Keep
 notification**, keeps a completed card until dismissed and shows "pinned".

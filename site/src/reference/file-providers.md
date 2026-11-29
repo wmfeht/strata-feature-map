@@ -1,6 +1,6 @@
 ---
 nodes: [remote/file-providers/external]
-reviewed_at: be3343a5992a2a5497b1a2ee7faa525be18e988f
+reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
 ---
 
 # External file providers
