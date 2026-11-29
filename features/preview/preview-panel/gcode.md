@@ -3,8 +3,8 @@ title: G-code thumbnail previews
 status: shipped
 origin: {issue: lgse/strata#1863, pr: lgse/strata#1864}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [crates/strata-preview/src/sandbox_helper/model/gcode.rs]
 tests: [crates/strata-preview/src/sandbox_helper/model/gcode/tests.rs]
 related: [preview/preview-panel/model-views, preview/preview-panel/sandbox, browser/thumbnails]
@@ -35,7 +35,7 @@ Previews of sliced 3D-printer files from the image the slicer embedded in them, 
 
 - Rendering the toolpath, as gcodeThumb does, needs a different viewer and was left out. STEP and STP have no embedded image and need a CAD kernel, so they are out of scope (lgse/strata#1863).
 - Several thumbnail sizes are normal in G-code, unlike two usable PNGs in a 3MF, so the largest decodable image wins rather than counting as ambiguous (lgse/strata#1864).
-- The reader reuses the embedded-image limits of `src/sandbox_helper/model/embedded.rs`: candidates, bytes per image, total bytes, and total pixels (lgse/strata#1864).
+- The reader reuses the embedded-image limits of `crates/strata-preview/src/sandbox_helper/model/embedded.rs`: candidates, bytes per image, total bytes, and total pixels (lgse/strata#1864).
 - Reading only the header lets G-code skip the 128 MiB model input cap (lgse/strata#1864).
 
 ## History

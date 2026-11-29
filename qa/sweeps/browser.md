@@ -425,7 +425,7 @@ Tab-strip drops that open or move tabs belong here. Left to other sweeps: file d
 - In Ctrl+K, separate two terms with a Tab, then a double space; then use a term found only in the searched root's own path.
 - Open the Ctrl+Shift+K palette from the sidebar, the location entry, and a rename editor, then press Escape; note where focus lands each time.
 - Create 121 equal-score files in reverse name order on tmpfs; search them with Ctrl+K and with Ctrl+F in each view, and compare the first and last names.
-- Read the palette field with Orca after Ctrl+K, then Ctrl+Shift+K, then Ctrl+K again without closing.
+- Open Ctrl+K and read the palette field with Orca, press Ctrl+Shift+K to close it, then reopen with Ctrl+Shift+K and read its label.
 - In a file chooser with a `*.pdf` filter, Ctrl+K a query matching 300 images and 3 PDFs; repeat in a folder chooser and a save dialog.
 - In a file chooser with hidden files off while the main window shows them, Ctrl+K a dotfile; then toggle the chooser's hidden files and reopen.
 

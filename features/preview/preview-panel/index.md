@@ -3,7 +3,7 @@ title: Preview panel
 status: shipped
 origin: {issue: null, pr: lgse/strata#17}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/preview.rs, crates/strata-preview/src/services/preview.rs, crates/strata-fs/src/adapters/local_preview.rs, crates/strata-fs/src/adapters/local_preview/remote.rs, src/ui/preview/components.rs, crates/strata-preview/src/sandbox_helper/archive_cover.rs, crates/strata-fs/src/adapters/local_preview/load.rs, src/ui/preferences/preview_settings.rs, src/ui/preview/drawer.rs, src/ui/preview/drawer/header.rs, src/ui/preview/feedback.rs, src/ui/preview/lifecycle.rs, src/ui/preview/loading.rs, src/ui/preview/render.rs, src/ui/preview/source_view.rs]
 tests: [crates/strata-preview/src/services/preview/tests.rs, crates/strata-fs/src/adapters/local_preview/tests.rs, crates/strata-fs/src/adapters/local_preview/tests/cover_preview.rs, crates/strata-fs/src/adapters/local_preview/tests/remote_preview.rs, crates/strata-fs/src/adapters/local_preview/remote/tests.rs, crates/strata-fs/src/adapters/local_preview/tests/cache.rs, crates/strata-fs/src/adapters/local_preview/tests/cancellation.rs, crates/strata-fs/src/adapters/local_preview/tests/heavy_queue.rs, crates/strata-fs/src/adapters/local_preview/tests/resolution.rs, src/ui/preview/tests/pdf.rs, src/ui/preview/tests/operations.rs, crates/strata-preview/src/sandbox_helper/archive_cover/tests.rs, tests/fixtures/documents/password-protected.pdf, tests/fixtures/documents/owner-restricted.pdf, tests/qa/scenarios/quick_preview/password-protected-pdf-reports-reason.jsonl, tests/qa/scenarios/quick_preview/preview-source-text-copies.jsonl, tests/qa/scenarios/preview_media_layout]
@@ -99,6 +99,7 @@ The drawer beside the file views that shows the selected file's contents. It sho
 
 - The close button's tooltip and accessible name read "Close preview (Space)", or "Close preview (i)" in 10xer mode. lgse/strata#1576
 - The header has no Print button for any file, including PDFs, images, and text. lgse/strata#1950
+- Dragging the preview header or an image preview drags the previewed file. lgse/strata#292
 
 ## Design
 

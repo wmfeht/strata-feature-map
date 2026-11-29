@@ -3,12 +3,12 @@ title: Settings window and general preferences
 status: shipped
 origin: {issue: lgse/strata#845, pr: lgse/strata#849}
 branch: null
-reviewed_at: 9ad4b824d0e5ae7632f23e7a8e14cf6d95ceac0d
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/settings/general.rs, src/ui/settings/about.rs, src/ui/settings/bindings.rs, src/ui/settings/wrap.rs, src/ui/settings/search.rs, src/ui/settings/search/filter.rs, src/ui/settings/search/matching.rs, src/ui/settings/search/targets.rs, src/ui/settings/navigation.rs, src/ui/settings/page.rs, src/ui/settings/responsive.rs, src/ui/window/composition/settings.rs, data/brand/strata-logo-white.svg]
-tests: [src/ui/settings/tests.rs, src/ui/settings/tests/general.rs, src/ui/settings/search/tests.rs, src/ui/settings/tests/restart.rs, src/ui/window/composition/settings/tests.rs, crates/strata-fs/src/app/browser/tests/preferences.rs, tests/qa/scenarios/hidden_files, tests/qa/scenarios/dialogs_and_menus/settings-closes-on-an-outside-click.jsonl, tests/qa/scenarios/search_filter_sort/hidden-files-toggle.jsonl]
+tests: [src/ui/settings/tests.rs, src/ui/settings/tests/general.rs, src/ui/settings/search/tests.rs, src/ui/window/composition/settings/tests.rs, crates/strata-fs/src/app/browser/tests/preferences.rs, tests/qa/scenarios/hidden_files, tests/qa/scenarios/dialogs_and_menus/settings-closes-on-an-outside-click.jsonl, tests/qa/scenarios/search_filter_sort/hidden-files-toggle.jsonl]
 docs: [docs/preferences.md]
-related: [settings/themes, settings/diagnostics, app/dialogs, app/keyboard-shortcuts/remapping, remote/file-providers/integrations, browser/search, app/updates, integration/custom-actions, browser/tabs, browser/tabs/session-restore, integration/10xer-mode, browser/directory-monitoring, preview/preview-panel/routes]
+related: [settings/themes, settings/diagnostics, app/dialogs, app/keyboard-shortcuts/remapping, remote/file-providers/integrations, browser/search, app/updates, app/updates/install, integration/custom-actions, browser/tabs, browser/tabs/session-restore, integration/10xer-mode, browser/directory-monitoring, preview/preview-panel/routes]
 ---
 
 ## Summary
@@ -56,14 +56,10 @@ The Settings panel: opening and closing it, page navigation, responsive layout, 
 - A page with wrapped descriptions scrolls to its last row, so General's desktop integration section and its Complete setup button are reachable. lgse/strata#1719 (unverified)
 - When the panel is narrower than 900 px at the default 13 px text size, the navigation drops its heading and labels and shows icons only. lgse/strata#29, lgse/strata#849 (unverified)
 - The Items shown in sidebar chips stay below their title and description at every panel width. lgse/strata#1032
-- When the panel is narrower than 1250 px at the default text size, a row's control moves below its title and description; switches stay beside it. lgse/strata#849, lgse/strata#924 (unverified)
+- Below 1250 px at the default text size, most non-switch controls stack below their descriptions; switches stay beside them. lgse/strata#849, lgse/strata#924 (unverified)
+- Interface renderer and Global search exclusions always stack, even at 1250 px. Text size, Corner roundness, Thumbnail workers, and Video preview start stack only below 600 px. lgse/strata#849, lgse/strata#924 (unverified)
 - When a dependent row's control stacks below it, the row's dependency arrow stays beside its heading. lgse/strata#924
-- Above the default text size or desktop text scaling, the 1250 px panel stacks non-switch row controls below their descriptions, even when maximized. lgse/strata#2047 (unverified)
-
-### Restart
-
-- Pressing Restart now twice quickly relaunches Strata once; a restart requested while one is starting is ignored. lgse/strata#1729
-- When a window refuses to close for a restart, Strata keeps running and does not relaunch. lgse/strata#1519, lgse/strata#1729
+- Above the default text size or desktop text scaling, the 1250 px panel stacks those 1250 px-breakpoint rows even when maximized. The four stepper rows still stack only below 600 px logical width. lgse/strata#2047 (unverified)
 
 ### Choice menus
 
@@ -214,7 +210,7 @@ The Settings panel: opening and closing it, page navigation, responsive layout, 
 
 [docs/preferences.md](https://github.com/lgse/strata/blob/fd6327265eaa3266f8420fe8bd25e965146344b0/docs/preferences.md) lists every stored preference, its consumer, and the rules for adding one.
 
-- Settings is a layer inside the window. Building and styling it in the click handler paused the first open (lgse/strata#2050). The first tab shown in the process now pre-builds it on idle after first paint, in two idle callbacks so input and frames pass between them. Only the first tab does, because Settings is per tab and its dominant costs are paid once per process. The pre-build costs about 78 ms of idle work and 14 MiB; a later tab's first open builds in about 41 ms (lgse/strata#2054). Appearance, Actions, and Updates build on first selection, because Updates starts package-manager detection and network work. Integrations joined them (lgse/strata#1748). Diagnostics builds with the panel but runs no check until Run, following the same rule (lgse/strata#1735).
+- Settings is a layer inside the window. Building and styling it in the click handler paused the first open (lgse/strata#2050). The first tab shown in the process now pre-builds it on idle after first paint, in two idle callbacks so input and frames pass between them. Only the first tab does, because Settings is per tab and its dominant costs are paid once per process. The pre-build costs about 78 ms of idle work and 14 MiB; a later tab's first open builds in about 41 ms (lgse/strata#2054). Appearance, Actions, and Updates build on first selection, because Updates starts package-manager detection and network work. Integrations (lgse/strata#1748) and Keyboard (lgse/strata#1885) joined them. Diagnostics builds with the panel but runs no check until Run, following the same rule (lgse/strata#1735).
 - Settings shows and hides without animation. A CSS transition restyled about 830 widgets per frame (lgse/strata#2050, lgse/strata#2054). The frame-clock opacity fade that replaced it eased in, so Settings barely changed for most of its 200 ms. Cairo stretched it further, so it was removed (lgse/strata#2081).
 - Settings pages only edit preferences; consumers bind at construction. Opening Settings once had applied saved Folder peeking, which hid the missing startup binding (lgse/strata#515).
 - Settings refuses to open while another modal is visible rather than stacking under it, because its lazily added overlay stayed below later dialogs (lgse/strata#865).

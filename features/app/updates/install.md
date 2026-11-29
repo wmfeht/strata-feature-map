@@ -3,10 +3,10 @@ title: In-place update install
 status: shipped
 origin: {issue: lgse/strata#24, pr: lgse/strata#26}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [crates/strata-desktop/src/services/update_install.rs, crates/strata-desktop/src/services/update_install/**, data/update-keys.json, scripts/sign_update_manifest.py, src/ui/settings/install.rs, src/ui/settings/restart.rs, src/ui/settings/update_dialog.rs]
-tests: [crates/strata-desktop/src/services/update_install/tests.rs, crates/strata-desktop/src/services/update_install/review_tests.rs, crates/strata-desktop/src/services/update_install/archive/tests.rs, crates/strata-desktop/src/services/update_install/command/tests.rs, crates/strata-desktop/src/services/update_install/download/tests.rs, crates/strata-desktop/src/services/update_install/manifest/tests.rs, src/ui/settings/tests/update_dialog.rs, scripts/test_sign_update_manifest.py, tests/fixtures/signed-update]
+tests: [crates/strata-desktop/src/services/update_install/tests.rs, crates/strata-desktop/src/services/update_install/review_tests.rs, crates/strata-desktop/src/services/update_install/archive/tests.rs, crates/strata-desktop/src/services/update_install/command/tests.rs, crates/strata-desktop/src/services/update_install/download/tests.rs, crates/strata-desktop/src/services/update_install/manifest/tests.rs, src/ui/settings/tests/restart.rs, src/ui/settings/tests/update_dialog.rs, scripts/test_sign_update_manifest.py, tests/fixtures/signed-update]
 docs: [site/src/reference/signed-updates.md]
 related: [integration/portal-file-chooser]
 ---
@@ -82,6 +82,8 @@ The update dialog, downloading a release, authenticating it against a signed man
 - On success the status reads "Update installed — restart to apply", and Strata closes its windows and relaunches the new binary. lgse/strata#26, lgse/strata#1201
 - In a chosen-release dialog, success reads "Release installed — restart to apply" instead. lgse/strata#1781 (unverified)
 - A running file operation that guards closing blocks the restart and shows its close warning. lgse/strata#1519
+- Pressing Restart now twice quickly relaunches Strata once; a restart requested while one is starting is ignored. lgse/strata#1729
+- When a window refuses to close for a restart, Strata keeps running and does not relaunch. lgse/strata#1519, lgse/strata#1729
 - If the relaunched binary exits with an error within 20 seconds, the previous binary is restored and launched. lgse/strata#506
 - The preserved previous binary is deleted 60 seconds after Strata starts. lgse/strata#506
 

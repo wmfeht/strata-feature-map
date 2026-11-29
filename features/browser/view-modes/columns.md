@@ -3,12 +3,12 @@ title: Columns view
 status: shipped
 origin: {issue: lgse/strata#140, pr: lgse/strata#171}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/browser/columns.rs, src/ui/browser/columns/rows.rs, src/ui/browser/columns/reveal.rs, src/ui/browser/columns/append.rs, src/ui/browser/columns/append/header.rs, src/ui/browser/columns/append/models.rs, src/ui/browser/columns/append/shell.rs, src/ui/browser/columns/append/surface.rs, src/ui/browser/columns/cursor.rs, src/ui/browser/columns/double_click.rs, src/ui/browser/columns/lifecycle.rs, src/ui/browser/columns/resize.rs, src/ui/browser/columns/rows/bind.rs, src/ui/browser/columns/rows/click.rs, src/ui/browser/columns/rows/widgets.rs, src/ui/browser/columns/state.rs, src/ui/browser/columns/strip_scroll.rs, src/ui/browser/events/selection.rs]
 tests: [src/ui/browser/columns/tests.rs, tests/qa/scenarios/column_background, tests/qa/scenarios/view_switching/column-autofit-stays-inside.jsonl, tests/qa/scenarios/quick_preview/columns-keyboard-respects-disabled-previews.jsonl, tests/qa/scenarios/quick_preview/columns-keyboard-stays-without-mirror.jsonl, tests/qa/scenarios/entry_management/trashing-open-folder-opens-next.jsonl, crates/strata-fs/src/app/navigation/tests/columns.rs, tests/qa/scenarios/inline_renaming/tab-renames-past-open-folder.jsonl, tests/qa/scenarios/keyboard_navigation/back-then-file-keys-target-focused-folder.jsonl, src/ui/window/tests/keyboard_dispatch/file_commands/after_back.rs]
 docs: [docs/preview-panel-layout.md, docs/preferences.md]
-related: [preview/preview-panel, preview/preview-panel/layout, browser/selection, browser/selection/click-modes, operations/rename, settings/preferences, browser/directory-monitoring, browser/search/filter, browser/context-menu, browser/navigation, browser/view-modes/entry-tooltips, settings/preferences/date-format]
+related: [preview/preview-panel, preview/preview-panel/layout, browser/selection, browser/selection/click-modes, operations/rename, settings/preferences, browser/directory-monitoring, browser/search/filter, browser/search/filter/enter-target, operations/drag-and-drop, browser/context-menu, browser/navigation, browser/view-modes/entry-tooltips, settings/preferences/date-format]
 ---
 
 ## Summary
@@ -94,9 +94,7 @@ Miller columns, the default view: each opened folder appends a column to a horiz
 
 ### Filter field
 
-- Enter in a column's filter field with no pick since the last query edit opens the top result. lgse/strata#1822
-- Down from a column's filter field selects the outlined top result and makes it the pick. lgse/strata#1822 (unverified)
-- Right in a column's filter field with no selected result moves the caret; it does not open the top result. lgse/strata#1822 (unverified)
+- The column's Ctrl+F filter field is named "Filter this pane (Ctrl+F)". lgse/strata#1896
 - In Columns, opening a filter in one column closes and clears any other column's filter. lgse/strata#887
 - In Columns, moving focus out of the filtered column closes the filter; focus in its own results, a popover, or a dialog keeps it. lgse/strata#896
 - In the file chooser, or while 10xer mode hides the chrome, moving focus out of the filtered column leaves the filter open. lgse/strata#1004, lgse/strata#1267 (unverified)
@@ -166,10 +164,6 @@ Miller columns, the default view: each opened folder appends a column to a horiz
 - The tooltip applies over the whole row, including its icon, size badge, and chevron. lgse/strata#2533 (unverified)
 - While a row is being renamed, it shows no tooltip, so the old name never appears. lgse/strata#2533
 
-### Row drags
-
-- Pressing a row and moving less than GTK's drag threshold starts no file drag. lgse/strata#1564
-
 ## Design
 
 Columns is browse-as-you-go: a single click opens a folder, as in Finder, ranger, and lf. The X button was kept for discoverability, and Enter does not close a column because Backspace and Escape already do (lgse/strata#140).
@@ -238,4 +232,3 @@ Columns is browse-as-you-go: a single click opens a folder, as in Finder, ranger
 
 - There is no modifier to resize every visible column at once and no default-width setting. lgse/strata#1112
 - A row passing under the pointer during wheel scrolling still plays the badge's hover fade. lgse/strata#1674
-- With recursive filter results, view switches and hiding the preview with the mouse still focus GTK's last focused result, not the cursor's. lgse/strata#1611

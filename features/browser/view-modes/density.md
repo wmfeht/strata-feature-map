@@ -3,8 +3,8 @@ title: Frame and content density
 status: shipped
 origin: {issue: lgse/strata#1774, pr: lgse/strata#1776}
 branch: null
-reviewed_at: bae71c026b94e109b7507c4fe895c3ceed642f8f
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [src/ui/window/density_slider.rs, src/ui/browser_modes/density.rs]
 tests: [src/ui/window/tests/appearance_density.rs]
 docs: [docs/preferences.md]
@@ -34,6 +34,11 @@ Two spacing settings in the Appearance menu's DENSITY section. Frame is the vert
 - Left and Right step a focused slider by 1 px; Page Up and Page Down step it by 4 px. lgse/strata#1776 (unverified)
 - Each slider's accessible label is "Frame" or "Content", and its accessible value text is its value label. lgse/strata#1776 (unverified)
 - The snap button of the current preset exposes the accessible pressed state. lgse/strata#1776 (unverified)
+
+### Content spacing
+
+- A Custom Content value N sets N px vertical margins on Columns and List row children, and min(N, 4) px on Columns row content. lgse/strata#1776 (unverified)
+- A Custom Content value scales row minimum height, Icons grid padding, cell margins, and card padding linearly through the Compact and Airy values. Results clamp at 0 and round. lgse/strata#1776
 
 ### Saved settings
 

@@ -40,7 +40,7 @@ Non-blocking progress cards in the bottom-right corner of the window for copy, c
 - Cancelling a docked transfer shows "Device may still be writing. Do not unplug until the operation stops." inside the card, with no banner or Return to browser action. lgse/strata#1393
 - When a docked operation is cancelled, its card closes and an "Operation cancelled" dialog gives the completed, failed, and not-attempted counts. lgse/strata#1393 (unverified)
 - When a docked operation fails, its card closes and an "Unable to complete operation" dialog shows the error. lgse/strata#1393 (unverified)
-- Choosing Delete Permanently after a docked deletion partly fails, while another operation runs, shows "Another operation is active" and deletes nothing more. lgse/strata#1393 (unverified)
+- Choosing Delete Permanently after a docked deletion partly fails, while a foreground operation runs, shows "Another operation is active" and deletes nothing more. Another docked background job does not block retrying. lgse/strata#1393 (unverified)
 - Closing a tab with a docked operation running, or the window while any tab has one, shows "File operations are still active" and closes nothing. lgse/strata#1393, lgse/strata#1484
 
 ### Completion

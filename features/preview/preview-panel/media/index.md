@@ -3,12 +3,12 @@ title: Media playback
 status: shipped
 origin: {issue: lgse/strata#824, pr: lgse/strata#839}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [crates/strata-preview/src/media.rs, src/ui/media.rs, src/ui/media/audio.rs, src/ui/media/diagnostics.rs, crates/strata-preview/src/sandbox/media.rs, crates/strata-preview/src/sandbox_helper/media.rs, src/ui/preview/ease_in.rs, src/ui/media/history.rs, src/ui/media/playback.rs, src/ui/media/positions.rs, src/ui/preview/media_content.rs, src/ui/preview/media_controls.rs, src/ui/preview/media_render.rs, src/ui/preview/media_session.rs, crates/strata-preview/src/services/webp_animation.rs, crates/strata-preview/src/sandbox/decoders.rs, packaging/media-runtime]
 tests: [crates/strata-preview/src/media/tests.rs, src/ui/media/tests.rs, crates/strata-preview/src/sandbox/media/tests.rs, crates/strata-preview/src/sandbox/media/fixtures.rs, crates/strata-preview/src/sandbox_helper/media/**, src/ui/preview/ease_in/tests.rs, src/ui/preview/tests/media_controls.rs, crates/strata-preview/src/services/webp_animation/tests.rs, crates/strata-preview/src/sandbox/decoders/tests.rs]
 docs: [site/src/reference/preview-sandbox.md, site/src/reference/keyboard-navigation.md]
-related: [preview/preview-panel/sandbox, preview/preview-panel/layout, preview/quick-preview, settings/preferences]
+related: [preview/preview-panel/sandbox, preview/preview-panel/layout, preview/quick-preview, settings/preferences, operations/drag-and-drop]
 ---
 
 ## Summary
@@ -25,7 +25,8 @@ The player behind audio, video, animated GIF, and animated WebP previews. FFmpeg
 - An animated WebP under 30 s whose frames × width × height × 4 fit 256 MiB loops without restarting the decoder. lgse/strata#2734
 - An animated WebP over the loop budget, 30 s or longer, or with unreadable timing plays through, then restarts from 0:00 in a new sandbox run. lgse/strata#2734 (unverified)
 - Unreadable timing covers over 32,767 frames, all-zero frame durations, a RIFF size past the end of the file, and a truncated chunk or frame header. lgse/strata#2734 (unverified)
-- Pausing an animated WebP and playing it, or selecting another file and coming back, resumes at the frame shown when it stopped, not at frame 0. lgse/strata#2734
+- Pausing and playing an animated WebP within 30 s holds the paused frame until wall time catches up, because its audio-less clock base resets. After 30 s dormant, Play restarts at the paused frame. lgse/strata#2734 (unverified)
+- Reselecting an animated WebP after more than 1 s resumes at its stopped frame. Positions under 1 s are not saved, so reselecting restarts at frame 0. lgse/strata#2734 (unverified)
 - With FFmpeg 9.1, video and audio playback, waveforms, storyboards, and embedded cover art decode instead of showing "Preview unavailable: The file is truncated or damaged". lgse/strata#2696
 - Audio-only files with no video stream, such as a mono `.ogg`, play their audio instead of failing. lgse/strata#817
 - Raw H.264 and HEVC elementary streams that reach the player, such as a bare `.h264` file, play from the start and seek. lgse/strata#1346, lgse/strata#1861
@@ -37,6 +38,7 @@ The player behind audio, video, animated GIF, and animated WebP previews. FFmpeg
 - In the default key map, Ctrl+Alt+Space plays or pauses, Ctrl+Alt+Left/Right seek 5 s, Ctrl+Alt+Up/Down change volume by 10%, and Ctrl+Alt+M mutes. lgse/strata#888 (unverified)
 - On the plain media bar, as for an animated GIF, the play button's tooltip and accessible name read "Play/Pause" and its shortcut in parentheses. lgse/strata#1895 (unverified)
 - The mute button's tooltip and accessible name read "Mute/unmute" followed by its shortcut in parentheses. lgse/strata#1895 (unverified)
+- Dragging a video or animated-media preview drags the previewed file. lgse/strata#292 (unverified)
 
 ### Stepping
 
@@ -126,7 +128,7 @@ The player behind audio, video, animated GIF, and animated WebP previews. FFmpeg
 - Each FFmpeg process disables core dumps and caps single allocations at 512 MiB. Software decoders also cap files at 512 MiB and address space at 2 GiB (docs/preview-sandbox.md, "Isolation and hardware policy").
 - Hardware decoders are exempt from both because GPU drivers reserve sparse memfds and large virtual ranges. Mesa ANV's 1 GiB Vulkan state table hit `EFBIG`, and the kernel killed FFmpeg with `SIGXFSZ` (lgse/strata#2793, lgse/strata#2803).
 - lgse/strata#839 had reapplied the file limit to every backend after lgse/strata#119 exempted hardware. Decoded output goes to a pipe, which the file limit never bounded (lgse/strata#2793).
-- Hardware decoders stay bounded without it. No outer `prlimit` wraps the media helper. Landlock confines writes to the scratch mounts, and `/tmp` is a size-capped tmpfs ([comment](https://github.com/lgse/strata/pull/2803#issuecomment-7136005380)).
+- Hardware decoders stay bounded without it. No outer `prlimit` wraps the media helper. One-shot bubblewrap sandboxes mount inputs read-only (`--ro-bind`) and cap `/tmp` as a size-limited tmpfs; media helpers do not use Landlock ([comment](https://github.com/lgse/strata/pull/2803#issuecomment-7136005380)).
 - Audio-only playback, peaks, storyboards, and cover art always decode in software, so they keep both limits (lgse/strata#2803).
 - Decoders run the configured absolute limiter instead of `prlimit` by name, and background helpers lower their own priority with `setpriority`. Non-FHS runtimes such as Nix then need no util-linux or coreutils on the sandbox PATH (lgse/strata#2097, lgse/strata#2098).
 - Polaris defaults to software because explicit VA-API still hung after 16-pixel alignment; the hang is in VCE encode, not the file (lgse/strata#127).

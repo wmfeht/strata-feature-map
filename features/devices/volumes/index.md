@@ -56,7 +56,7 @@ Listing the drives, volumes, and mounts that the desktop volume monitor reports 
 - Clicking an unmounted volume mounts it, then navigates into the mount. lgse/strata#493, lgse/strata#536
 - Cancelling a mount's authentication prompt shows no error. lgse/strata#493
 - A mount failure other than cancellation, a rejected passphrase, or an in-flight mount shows "Unable to mount volume". lgse/strata#493 (unverified)
-- That dialog shows Strata's reason for a common typed GIO error, such as PermissionDenied or Busy, and the backend text otherwise. lgse/strata#2105 (unverified)
+- That dialog shows Strata's reason for a common typed GIO error, such as PermissionDenied or NotFound, and the backend text otherwise. lgse/strata#2105 (unverified)
 - An untyped mount failure containing "resource busy", "mount point busy", or "target is busy", in any case, shows "The item is in use". lgse/strata#2105
 - An untyped failure such as `Error mounting /dev/sdb1 at /run/media/me/BUSYBOX: wrong fs type` keeps its backend text. lgse/strata#2105
 - When another process is already mounting the volume, Strata shows "Connecting…" and waits up to 8 seconds without cancelling that job, then opens the mount. lgse/strata#935 (unverified)

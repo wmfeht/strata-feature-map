@@ -1,6 +1,6 @@
 ---
 title: Integration sweep
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 tools: [docs/portal-file-chooser.md, docs/10xer-mode.md, docs/custom-actions.md, scripts/chooser-dev.sh, scripts/portal-test.py, scripts/portal_test_environment.py, scripts/portal-test.html, docs/testing.md, scripts/qa.sh, .agents/skills/qa-scenarios/reference.md, tests/qa/peers.rs, tests/qa/peer_steps.rs, docs/keyboard-shortcuts.md, docs/keymap.md, tests/qa/keyboard.rs, tests/fixtures/harness.json]
 ---
 
@@ -264,7 +264,7 @@ Left to other sweeps: the installer, `.desktop` entries, and single-instance act
 - Activate a file whose default is the `%u`, `%f`, `NoDisplay`, and `OnlyShowIn=KDE` fake; by Enter, double-click, and Space, in each view; then a type with no handler.
 - Run a `.sh` without a shebang, with CRLF endings, with a space in its path, an executable symlink to a non-executable, and an AppImage with a registered type; with no terminal on `PATH`.
 - Accept Open With… with Always use unchecked from a file's menu, a folder's menu, and the background menu.
-- Install 300 fake `.desktop` files; search by desktop id, wrap Up and Down, Tab with a non-empty search, press Escape twice; select three types sharing one handler, and a broken symlink plus a file.
+- Install 300 fake `.desktop` files; search by desktop id, clamp Up and Down at list ends, and press Escape twice. Tab into the list with a non-empty search and press Up on the first row to return to search. Select three types sharing one handler, and a broken symlink plus a file.
 - Check Always use for two types at once, with `mimeapps.list` at mode 444, and cancel with it checked; compare with `xdg-mime query default`.
 - In the Flatpak build, activate a `.sh`, an AppImage, and a file on an exFAT mount; press Open With… on three files of different types and dismiss the second desktop chooser; hand a video from the preview to the player.
 - On a GVfs FUSE mount, open with a `%f` handler and a `%u` handler; skip when no mount exists and say so.

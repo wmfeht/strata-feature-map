@@ -245,7 +245,7 @@ Left to other sweeps: per-mode movement and selection keys, the context menu and
 - Rebind a 10xer chord trigger, then press the old trigger, the new one, and each step and digit after it.
 - Capture keys on `fr` (AZERTY), `de`, `ch`, `ru`, and `us,ru` with Russian active. Use top-row digits with and without Shift, AltGr symbols, and Ctrl with a non-Latin letter; read the chip and saved accelerator.
 - Capture with an input-method composition pending, and with fcitx5 or IBus switch keys.
-- Hand-edit `[keymap.default]` and `[keymap.10xer]` to give `search` Ctrl+Return; launch, read the log, then press it in a folder chooser and a Files chooser.
+- Hand-edit `[keymap.default]` and `[keymap.tenxer]` to give `search` Ctrl+Return; launch, read the log, then press it in a folder chooser and a Files chooser.
 - Start a capture, then switch the table, close Settings, switch windows, or toggle 10xer mode from another window; press a key after each.
 - Arm captures in two windows and press keys in each in turn.
 - Drop Escape from `escape` and add `<Control>bracketleft`. Cancel a dialog, a rename, a footer prompt, F1, a popover menu, and the portal chooser with each key.
@@ -253,7 +253,7 @@ Left to other sweeps: per-mode movement and selection keys, the context menu and
 - With type-to-search on, then off, bind plain letters to a window command and to a structural key; type them in the file list, the filter, and global search.
 - Bind each direct command in the other map to a Ctrl key and an F key; run it on a selection, an unselected focused row, search hits, an empty folder, and Trash.
 - Bind Custom action 1 and 2, then add, delete, reorder, disable, and rename actions in Settings → Actions; read the slot names and press each key after each change.
-- Search the page for a 10xer-only action, a slot's action name, and a key label in German; switch tables with the query kept.
+- Search **Search keybinds** for a 10xer-only action and a slot's action name; switch tables with the query kept. Use Settings-wide search for a key label in German.
 - Leave a 10xer trigger unbound with its steps bound, and leave Escape out of `escape`; read each row's notes and chips in both tables.
 - With the fixture holding unknown ids, press **Reset all** and dismiss the dialog by Escape and by the backdrop; then confirm and diff the file.
 - Edit `settings.toml` while Strata runs, then save a rebind from Settings; read the file and the keys after relaunch.

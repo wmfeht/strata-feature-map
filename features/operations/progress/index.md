@@ -44,7 +44,7 @@ The progress and cancellation UI shared by file operations: the blocking progres
 - A permanent delete of two or more items keeps the item percentage and shows no removed-entry count. lgse/strata#1935
 - After Cancel, removed-entry counts no longer change the progress status or bar. lgse/strata#1935 (unverified)
 - When the deleted item finishes, the bar stops pulsing and shows 100%. lgse/strata#1935 (unverified)
-- A permanent delete still running when its card appears, after 350 ms or at once for 16 or more items, keeps its dissolve (`operations/delete/dissolve`) and plays it when the delete succeeds. lgse/strata#1562, lgse/strata#1539 (unverified)
+- When a permanent delete's card appears, after 350 ms or at once for 16 or more items, it discards its pending dissolve (`operations/delete/dissolve`). lgse/strata#1562
 
 ### Cancellation
 

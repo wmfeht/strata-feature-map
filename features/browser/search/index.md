@@ -3,9 +3,9 @@ title: Search
 status: shipped
 origin: {issue: null, pr: lgse/strata#222}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
-code: [crates/strata-fs/src/services/search.rs, src/ui/search.rs, src/ui/window/composition/search.rs, crates/strata-fs/src/services/search/refresh.rs, crates/strata-fs/src/services/search/scoring.rs, crates/strata-fs/src/services/search/session.rs, crates/strata-fs/src/services/search/walk.rs, src/ui/browser_modes/search_options.rs, src/ui/search/panel.rs, src/ui/search/results.rs]
+code: [crates/strata-fs/src/services/search.rs, src/ui/search.rs, src/ui/window/composition/search.rs, crates/strata-fs/src/services/search/refresh.rs, crates/strata-fs/src/services/search/scoring.rs, crates/strata-fs/src/services/search/session.rs, crates/strata-fs/src/services/search/walk.rs, src/ui/search/panel.rs, src/ui/search/results.rs]
 tests: [crates/strata-fs/src/services/search/tests.rs, crates/strata-fs/src/services/search/tests/multi_root.rs, crates/strata-fs/src/services/search/tests/performance.rs, crates/strata-fs/src/services/search/tests/refresh.rs, src/ui/search/tests.rs, tests/qa/scenarios/search_filter_sort/global-search-*, crates/strata-fs/src/services/search/test_support.rs]
 docs: [docs/preferences.md]
 related: [browser/navigation/folder-jump, devices/volumes, integration/10xer-mode, settings/preferences, integration/portal-file-chooser/global-search]

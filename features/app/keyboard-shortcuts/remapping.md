@@ -3,7 +3,7 @@ title: Remappable shortcuts per map
 status: shipped
 origin: {issue: lgse/strata#1884, pr: lgse/strata#1885}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/keys/command.rs, src/ui/keys/alias.rs, src/ui/keys/capture.rs, src/ui/keys/conflicts.rs, src/ui/preferences/keymap.rs, src/ui/window/keyboard/direct.rs, src/ui/settings/keyboard.rs]
 tests: [src/ui/keys/command/tests.rs, src/ui/keys/alias/tests.rs, src/ui/keys/conflicts/tests.rs, src/ui/preferences/tests/keymap.rs, src/ui/settings/keyboard/tests.rs, src/ui/window/tests/keyboard_dispatch/keymap_overrides.rs, src/ui/window/tests/keyboard_dispatch/keymap_conflicts.rs, src/ui/window/tests/keyboard_dispatch/structural_aliases.rs, src/ui/window/tests/keyboard_dispatch/direct_commands.rs, tests/qa/scenarios/keymap]
@@ -86,7 +86,8 @@ Lets users change, add, or remove the keys of any listed command, separately for
 - The switch shows one table at a time and opens on the active mode. lgse/strata#1885
 - Typing `rename` in **Search keybinds** lists only the Rename row; text matching no action shows "No matching shortcuts". lgse/strata#1885
 - The search also matches a slot row by the name of the custom action it runs. lgse/strata#1885
-- A page or Settings-wide search that matches rows only in the other table switches to it: `Sort chord` shows the 10xer table. lgse/strata#1885 (unverified)
+- A Settings-wide search that matches rows only in the other table switches to it: `Sort chord` shows the 10xer table. lgse/strata#1885 (unverified)
+- **Search keybinds** filters only the shown table; a query matching only the other table shows "No matching shortcuts" without switching tables. lgse/strata#1885 (unverified)
 - Rows follow the F1 reference's sections, and each table lists only actions its mode can run. lgse/strata#1885
 - The default table leaves out 10xer chord triggers, and the 10xer table lists no custom action slots. lgse/strata#1885
 - A 10xer chord step's row shows its trigger's key in front of its own. lgse/strata#1885
@@ -102,7 +103,7 @@ Lets users change, add, or remove the keys of any listed command, separately for
 - With Russian active, Ctrl and the key that types у record Ctrl+E, as labels show it. lgse/strata#1885
 - A key with a warning is saved with a short note under the row; a key that never fires there is struck through. lgse/strata#1885
 - An `escape` entry without Escape shows the note "Escape always works here as well." lgse/strata#1885 (unverified)
-- A 10xer step whose trigger has no key shows "“Go” has no key, so this action cannot run.", with its chips struck through. lgse/strata#1885 (unverified)
+- A 10xer step whose trigger has no key shows "“Go chord” has no key, so this action cannot run.", with its chips struck through. lgse/strata#1885 (unverified)
 - A non-canonical key on `activate`, `focus_next`, or `focus_previous` shows a note that it does not start a new line or insert a tab. lgse/strata#1885
 - A row's **Reset** appears once its entry differs from the shipped one, and restores the shipped keys. lgse/strata#1885
 - **Reset all** opens a "Reset all keybinds?" dialog with the shown mode as subtitle; Reset restores that table, Cancel keeps every change. lgse/strata#1885
