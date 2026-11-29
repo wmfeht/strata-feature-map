@@ -3,8 +3,8 @@ title: Administrator access
 status: shipped
 origin: {issue: lgse/strata#1836, pr: lgse/strata#1837}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [data/icons/scalable/actions/strata-folder-lock.svg]
 tests: [crates/strata-fs/src/app/browser/tests/administrator.rs]
 docs: [docs/administrator-access.md]
@@ -44,7 +44,8 @@ Opening local folders the user can't read or enter through GVfs's `admin://` bac
 
 ### Browsing as administrator
 
-- In an `admin://` folder, the breadcrumbs start at an "Administrator" crumb with a lock icon instead of `admin:`. lgse/strata#1836, lgse/strata#1837
+- In an `admin://` subfolder, the breadcrumbs start at an "Administrator" ancestor crumb with a lock icon instead of `admin:`. lgse/strata#1836, lgse/strata#1837
+- When `admin:///` itself is the current folder, its breadcrumb shows a plain "Administrator" label without a lock icon. lgse/strata#1837 (unverified)
 
 ## Design
 

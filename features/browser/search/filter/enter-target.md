@@ -3,8 +3,8 @@ title: Filter Enter target
 status: shipped
 origin: {issue: lgse/strata#1643, pr: lgse/strata#1822}
 branch: null
-reviewed_at: 86df474dc0e8352e0e2098637a017cc4c77a8c44
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [src/ui/enter_target.rs]
 tests: [src/ui/enter_target/tests.rs, tests/qa/scenarios/filter_results/filter-enter-opens-top-match.jsonl]
 related: [browser/view-modes, browser/view-modes/columns, integration/10xer-mode]
@@ -19,7 +19,7 @@ While the Ctrl+F filter field has focus, the result Enter would open is outlined
 - With the field focused and a query with results, the top result has a 1 px accent outline. This holds in Columns, Icons, and List. lgse/strata#1822
 - In search results the outline comes with no selection; the in-place filter keeps the listing's selection. lgse/strata#1822
 - Moving focus from the field to a result or elsewhere removes the outline. lgse/strata#1822
-- In Icons and List, Enter in the field with no pick opens the outlined top result. This holds for search results and for a filter that narrows rows in place. lgse/strata#1822
+- In Columns, Icons, and List, Enter in the field with no pick opens the outlined top result. This holds for search results and for a filter that narrows rows in place. lgse/strata#1822
 - A pick, such as Ctrl+click on `old-reports` then a click back in the field, removes the outline; Enter then opens the pick. lgse/strata#1822
 - A pick is an arrow key, Down from the field, a click, a Ctrl+click, focus moving into the results, or another user selection change. lgse/strata#1822
 - Deselecting every result after a pick returns the outline and Enter to the top result. lgse/strata#1822 (unverified)

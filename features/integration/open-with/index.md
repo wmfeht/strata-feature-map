@@ -3,8 +3,8 @@ title: Opening files and Open With
 status: shipped
 origin: {issue: lgse/strata#174, pr: lgse/strata#421}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [src/ui/open_with.rs, src/ui/open_with/apps.rs, src/ui/open_with/dialog.rs, src/ui/open_with/launch.rs, src/ui/open_with/navigation.rs, src/ui/browser/desktop.rs]
 tests: [src/ui/open_with/tests.rs, src/ui/browser/desktop/tests.rs, tests/qa/scenarios/open_with/**, tests/qa/scenarios/dialogs_and_menus/executable-menu-confirmed-run.jsonl, tests/qa/scenarios/dialogs_and_menus/executable-requires-confirmation.jsonl]
 docs: []
@@ -87,6 +87,7 @@ Opening files in their default application, choosing another application from th
 - Enter opens the selected application with the items and closes the chooser. lgse/strata#421
 - Escape clears a non-empty search first, then closes the chooser. lgse/strata#821
 - Tab moves from the search field to the selected row, then the Always use toggle, then Cancel; the list is one Tab stop. lgse/strata#578, lgse/strata#1298
+- With focus in the application list and the search field visible, printable keys and Backspace refocus and edit the search field. Up on the first focusable row returns focus to it. lgse/strata#821 (unverified)
 - Each row's accessible name is the application name, and an icon the theme cannot resolve shows Strata's fallback icon. lgse/strata#578
 - A failed launch closes the chooser and shows "Unable to open file" with the error. lgse/strata#421 (unverified)
 - Launching an application without URI support on an item with no local path fails with "This application cannot open files at this location". lgse/strata#578

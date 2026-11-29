@@ -3,8 +3,8 @@ title: Themed icons
 status: shipped
 origin: {issue: lgse/strata#169, pr: lgse/strata#170}
 branch: null
-reviewed_at: bae71c026b94e109b7507c4fe895c3ceed642f8f
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [src/assets.rs, src/assets/vector.rs, data/icons/scalable/actions/strata-video.svg, data/icons/scalable/actions/strata-file-archive.svg, data/icons/scalable/actions/strata-chevron-down-symbolic.svg, data/icons/scalable/actions/strata-minus-symbolic.svg, data/icons/scalable/actions/strata-plus-symbolic.svg]
 tests: [src/assets/tests.rs, src/assets/vector/tests.rs]
 related: [browser/view-modes/icons, browser/folder-customization, settings/themes/icons/catppuccin]
@@ -33,7 +33,7 @@ Strata's bundled interface and file-type icons, rasterized at the size and densi
 ### GTK control icons
 
 - Under any icon theme, every dropdown and menu-button arrow draws one Lucide chevron. Examples are Settings → General → Language and the drive format dialog's dropdown. lgse/strata#1777, lgse/strata#1778
-- Under any icon theme, the Text size, Corner roundness, and Thumbnail workers spin buttons draw Lucide − and + steps. lgse/strata#1778
+- Under any icon theme, the Text size, Corner roundness, Thumbnail workers, and Video preview start spin buttons draw Lucide − and + steps. lgse/strata#1778, lgse/strata#2086 (unverified)
 - Those steps follow the control's CSS color, including hover and disabled states. lgse/strata#1778
 - The spin buttons in the Customize… custom color editor draw the bundled − and + steps. lgse/strata#1778
 

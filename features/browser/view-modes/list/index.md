@@ -3,11 +3,11 @@ title: List view
 status: shipped
 origin: {issue: lgse/strata#188, pr: lgse/strata#191}
 branch: null
-reviewed_at: 9ad4b824d0e5ae7632f23e7a8e14cf6d95ceac0d
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/browser_modes/list_factory.rs, src/ui/browser_modes/grouped_model.rs, src/ui/browser_modes/list_headings.rs, src/ui/browser_modes/list_pane.rs, crates/strata-fs/src/app/navigation/type_groups.rs, src/ui/browser_modes/type_groups.rs]
 tests: [tests/qa/scenarios/view_switching/list-column-resize-tracks-pointer.jsonl, src/ui/browser_modes/grouped_model/tests.rs, tests/qa/scenarios/search_filter_sort/grouped-list-keeps-file-targets.jsonl, tests/qa/scenarios/search_filter_sort/grouped-list-first-visit-starts-at-first-row.jsonl]
-related: [browser/navigation, browser/view-modes/entry-tooltips]
+related: [browser/navigation, browser/view-modes/entry-tooltips, browser/search/filter, app/accessibility]
 ---
 
 ## Summary
@@ -45,6 +45,8 @@ A single-pane table of the current folder with sortable headings and optional fi
 - Sorted by Extension or Unsorted, no heading shows an arrow, since no column matches. lgse/strata#2029
 - Outside 10xer mode, the List header always has the sort menu button, first among its actions and before Refresh, with a 12 px gap after it. lgse/strata#2029
 - In Recent, the List header adds the direction button after Refresh, before the Columns menu. lgse/strata#1083, lgse/strata#2029 (unverified)
+- The List header's Columns menu button is named "Columns". lgse/strata#1895
+- The List Ctrl+F filter field is named "Filter list (Ctrl+F)". lgse/strata#1896 (unverified)
 - Dragging a heading's right edge resizes that column and follows the pointer without an initial jump. lgse/strata#931
 - Double-clicking a heading's right edge fits the column to its widest content. lgse/strata#1116
 - Resized widths are saved as `[browser_list_columns]`, or `[chooser_list_columns]` in the file chooser, and new List panes open with them; Name is saved only after it is resized itself. lgse/strata#1339

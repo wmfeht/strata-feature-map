@@ -3,7 +3,7 @@ title: Make the focused column first
 status: shipped
 origin: {issue: lgse/strata#1922, pr: lgse/strata#1925}
 branch: null
-reviewed_at: 9fb7a36ad4352337f3ada0d43710dc6d4ae838b9
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: []
 tests: [src/ui/window/tests/keyboard_dispatch/first_column.rs]
@@ -13,7 +13,7 @@ related: [browser/view-modes/columns, browser/selection/keyboard-navigation, bro
 
 ## Summary
 
-Alt+Down in Columns makes the focused column the first one, re-anchoring a deep strip without Ctrl+L, breadcrumbs, or pins. It is a history step that Back undoes. Its code lives in the parent's `src/app/browser/columns.rs` and `src/app/navigation/history.rs`.
+Alt+Down in Columns makes the focused column the first one, re-anchoring a deep strip without Ctrl+L, breadcrumbs, or pins. It is a history step that Back undoes. Its code lives in the parent's `crates/strata-fs/src/app/browser/columns.rs` and `crates/strata-fs/src/app/navigation/history.rs`.
 
 ## Behavior
 

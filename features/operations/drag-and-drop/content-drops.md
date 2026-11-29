@@ -3,8 +3,8 @@ title: Content drops from other applications
 status: shipped
 origin: {issue: lgse/strata#1545, pr: lgse/strata#1547}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [src/ui/browser/content_drop.rs, crates/strata-fs/src/services/dropped_content.rs]
 tests: [src/ui/browser/content_drop/tests.rs, crates/strata-fs/src/services/dropped_content/tests.rs, tests/qa/scenarios/content_drops]
 docs: [docs/content-drops.md]
@@ -46,7 +46,7 @@ Saving an image, selected text, or a web address dragged from another applicatio
 ### Where it saves
 
 - Folder rows in Columns, List, and Icons, pane backgrounds, parent breadcrumbs, sidebar folders, and tabs accept content drops. lgse/strata#1547
-- An image, text, or web-link drag highlights rows, spring-loads folders, and auto-scrolls the view as a file drag does. lgse/strata#1547
+- An image, text, or web-link drag highlights folder rows and spring-loads folders. Columns edge auto-scrolling triggers only for `gdk::FileList` or `text/uri-list` drags. lgse/strata#1547 (unverified)
 - Remote folders, Trash, and Recent accept no content drops. lgse/strata#1547
 - A repeated drop gets a numbered name, such as `dropped text (1).txt`. lgse/strata#1547
 - No existing entry is replaced, including a dangling symlink. lgse/strata#1547

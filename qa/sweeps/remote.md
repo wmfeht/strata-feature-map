@@ -1,6 +1,6 @@
 ---
 title: Remote sweep
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 tools: [docs/file-providers.md, docs/remote-sftp.md, scripts/sftp-fixture.sh, integrations/README.md, integrations/kdeconnect/tests/mock_service.py, tests/fixtures/harness.json]
 ---
 
@@ -61,7 +61,7 @@ Left to other sweeps: sidebar rows, the Connect to server dialog, and location-f
 - Register nine providers, one with a symlinked `provider.json`, one world-writable, one owned by another user, and one 300×300 icon; the log must name the rejected ids and nothing else about them.
 - Register a provider from a `0775` folder whose group is the user's private group, with a umask of 002.
 - Reply `"feedback":"notice"` with `accepted` 1/2 and a `job`. Then reply with `"Notice"` and with `null` as the value; read which dialog or notice each produces.
-- Run a `notice` action from the item menu, the background menu, a second window, and a file chooser; then close the window or tab before the reply arrives.
+- Run a `notice` action from the item menu, the background menu, and a second window; then close the window or tab before the reply arrives.
 - Run a `notice` action from a provider whose `name` is the full 64 bytes, beside a short message.
 - Set `icon` to a 256×256 PNG, and on only one of two providers; compare heading and action alignment, then switch to an RTL language.
 - With a heading icon set, make the provider's `actions` reply go empty and then return while the item menu stays open.
@@ -75,7 +75,7 @@ Left to other sweeps: sidebar rows, the Connect to server dialog, and location-f
 - Return two `send-to` root actions and one unplaced action; then add a `send-to-entry` action beside them; then nest a `send-to-entry` child under a `send-to` parent.
 - Flip one provider between a lone `send-to-entry` and a `send-to` destination on every `invalidate` while Send to… is open. Mount and unmount a removable drive at the same time.
 - Give two providers placed destinations, one with `category` `cloud` and artwork, one with `category` `"Cloud"`, and name one `My_Phone`; read the submenu icons, labels, and their order beside a drive.
-- Return a `send-to` action for a file-chooser item menu and for an item menu with an empty selection.
+- Return a `send-to` action for an item menu with an empty selection.
 
 ### remote/file-providers/integrations
 
@@ -86,7 +86,7 @@ Left to other sweeps: sidebar rows, the Connect to server dialog, and location-f
 - Expand a card's requirements, then press Refresh, switch Settings pages, and come back; then install the missing package from Run in terminal without pressing Refresh.
 - Use the fixture catalog's category chips with the window at one-, two-, and three-column widths, with a card expanded in each.
 - Expand a card with a long requirement list in 1200 px, 1430 px, and 420 px windows. Repeat in Hungarian, and compare it with the other cards in its row.
-- Open the page in Settings opened from the file chooser, and with `XDG_CONFIG_HOME` pointing at a missing directory.
+- Open the page with `XDG_CONFIG_HOME` pointing at a missing directory.
 - Repeat the page in an RTL language and in the compact Settings layout.
 
 ### remote/file-providers/kde-connect

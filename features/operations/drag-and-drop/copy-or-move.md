@@ -3,7 +3,7 @@ title: Drop copy-or-move policy
 status: shipped
 origin: {issue: lgse/strata#248, pr: lgse/strata#502}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [crates/strata-fs/src/services/transfer_action.rs, crates/strata-fs/src/adapters/volume.rs]
 tests: [crates/strata-fs/src/services/transfer_action/tests.rs, crates/strata-fs/src/adapters/volume/tests.rs, crates/strata-fs/src/adapters/volume/tests/lookup_regressions.rs, tests/qa/scenarios/cross_volume_drop/cross-volume-plain-copy.jsonl]
@@ -47,7 +47,7 @@ Moving across devices silently removes the only copy from a USB stick or network
 
 - A volume is a GIO `id::filesystem` plus the URI scheme. Native paths, including network mounts and their symlink aliases, share the `file` namespace; other URI backends stay distinct (lgse/strata#734, lgse/strata#761).
 - The destination is compared with each source's parent folder, or with the source itself when it is a mount point. Any unresolved identity makes the relation unknown, which follows the cross-device strategy but is never described as a confirmed device difference (lgse/strata#502).
-- Blocking risk is kept separate from identity. Ordinary local paths resolve on the GTK thread; remote, symlinked, and autofs paths are queried asynchronously with a 2-second timeout (lgse/strata#732, lgse/strata#846).
+- Every drop volume lookup runs asynchronously through `PendingVolumeLookup` with a 2-second timeout, keeping all filesystem queries off the GTK thread (lgse/strata#732, lgse/strata#846, lgse/strata#1729).
 - The timeout exists because cancelling cannot unblock a stat already stuck on a dead mount. Autofs scheduling alone never declares two filesystems different (lgse/strata#846).
 - The timeout task is aborted once the lookup finishes, or when it is cancelled with nothing waiting. A lookup a committed drop waits on keeps its timeout, since only that ends it on a dead mount (lgse/strata#2069, lgse/strata#2087).
 - One classification per hovered destination drives both the cursor and the committed transfer, so the dialog matches the feedback shown (lgse/strata#502).

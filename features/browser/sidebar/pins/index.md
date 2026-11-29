@@ -3,11 +3,11 @@ title: Pinned folders
 status: shipped
 origin: {issue: null, pr: lgse/strata#67}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [crates/strata-fs/src/adapters/bookmarks.rs, src/ui/window/bookmarks.rs, src/ui/window/sidebar_pins.rs]
 tests: [crates/strata-fs/src/adapters/bookmarks/tests.rs, src/ui/window/bookmarks/tests.rs]
-related: [operations/trash, operations/delete, browser/properties, integration/10xer-mode, operations/drag-and-drop, integration/portal-file-chooser, browser/sidebar/connect-to-server]
+related: [operations/trash, operations/delete, browser/context-menu, browser/properties, integration/10xer-mode, operations/drag-and-drop, integration/portal-file-chooser, browser/sidebar/connect-to-server]
 ---
 
 ## Summary
@@ -18,9 +18,6 @@ The PINNED section of the sidebar: folders the user pins. They are stored in GTK
 
 ### Pinning and unpinning
 
-- With one folder outside Trash selected, the item context menu shows Pin to sidebar. It is insensitive for pinned folders, Home, and standard folders. lgse/strata#67, lgse/strata#457 (unverified)
-- Properties for a folder shows Pin, or Unpin once it is pinned. Either action updates the sidebar and closes the dialog. lgse/strata#457
-- Properties shows no pin control for files, Trash, or Home and the standard folders. lgse/strata#457
 - Right-clicking a pinned row offers Unpin and Properties, plus Customize… for a local folder. lgse/strata#457, lgse/strata#1370
 - In the default key map, with the file list focused and Type to search off, `p` pins the focused folder; Shift+p does not. Caps Lock+p acts as `p`. Files, Trash, and pinned or standard folders are ignored. lgse/strata#230, lgse/strata#1576 (unverified)
 - In Columns, in the default key map with Type to search off, `p` after clicking a folder pins nothing. lgse/strata#1885 (unverified)

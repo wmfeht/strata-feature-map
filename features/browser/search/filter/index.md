@@ -3,9 +3,9 @@ title: Pane filter
 status: shipped
 origin: {issue: lgse/strata#277, pr: lgse/strata#275}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
-code: [src/ui/inline_search.rs, src/ui/inline_search/**, src/ui/browser/collection.rs, src/ui/search_session.rs, src/ui/browser/columns/search.rs, crates/strata-fs/src/services/search/directory.rs, crates/strata-fs/src/services/search/pattern.rs, src/ui/browser/columns/append/keys.rs, src/ui/browser/columns/append/query.rs, src/ui/browser/view_filter.rs, src/ui/browser_modes/filter.rs, src/ui/browser_modes/filter_session.rs]
+code: [src/ui/inline_search.rs, src/ui/inline_search/**, src/ui/browser/collection.rs, src/ui/search_session.rs, src/ui/browser/columns/search.rs, crates/strata-fs/src/services/search/directory.rs, crates/strata-fs/src/services/search/pattern.rs, src/ui/browser/columns/append/keys.rs, src/ui/browser/columns/append/query.rs, src/ui/browser/view_filter.rs, src/ui/browser_modes/filter.rs, src/ui/browser_modes/filter_session.rs, src/ui/browser_modes/search_options.rs]
 tests: [src/ui/search_session/tests.rs, src/ui/browser/collection/tests.rs, crates/strata-fs/src/services/search/directory/tests.rs, crates/strata-fs/src/services/search/pattern/tests.rs, crates/strata-fs/src/services/search/tests/scope.rs, src/ui/window/tests/keyboard_dispatch/filter_focus.rs, tests/qa/scenarios/filter_results/delete-trashes-filtered-result.jsonl, tests/qa/scenarios/filter_results/filtered-control-selection-group.jsonl, tests/qa/scenarios/filter_results/filtered-file-click-previews.jsonl, tests/qa/scenarios/filter_results/filtered-results-group-selection.jsonl, tests/qa/scenarios/filter_results/filter-results-follow-external-changes.jsonl, tests/qa/scenarios/filter_results/filter-updates-retain-state.jsonl, tests/qa/scenarios/filter_results/space-completes-composition.jsonl, tests/qa/scenarios/search_filter_sort/dismissing-filter-keeps-hidden.jsonl, tests/qa/scenarios/search_filter_sort/local-filtered-result-opens-once.jsonl, tests/qa/scenarios/search_filter_sort/recursive-filtered-result-opens-once.jsonl, tests/qa/scenarios/search_filter_sort/recursive-file-double-click-launches-once.jsonl, tests/qa/scenarios/search_filter_sort/type-to-search-finds-nested.jsonl, tests/qa/scenarios/search_filter_sort/wildcard-filter-patterns.jsonl, tests/qa/mutations/filter-results.patch, src/ui/window/tests/keyboard_dispatch/filter_focus/enter_target.rs, src/ui/window/tests/keyboard_dispatch/filter_focus/escape.rs, src/ui/window/tests/keyboard_dispatch/filter_focus/live_changes.rs, src/ui/window/tests/keyboard_dispatch/filter_focus/returning_focus.rs, src/ui/window/tests/keyboard_dispatch/filter_focus/view_switch.rs, tests/qa/mutations/filter-result-dialog-focus.patch, tests/qa/scenarios/filter_results/dismissed-delete-confirmation-keeps-result-focus.jsonl, tests/qa/scenarios/filter_results/renamed-filter-result-keeps-focus.jsonl]
 docs: [site/src/reference/keyboard-navigation.md, docs/preferences.md]
 related: [integration/10xer-mode, browser/context-menu, browser/view-modes, preview/quick-preview, browser/thumbnails, browser/view-modes/columns, integration/10xer-mode/search, integration/10xer-mode/search/filter-descent]
@@ -29,7 +29,7 @@ The Ctrl+F filter narrows the focused pane by filename, in the current folder an
 - Escape in the filter field, or clearing the query, restores the normal listing; hidden files stay hidden. lgse/strata#307, lgse/strata#310
 - With a pinyin input method composing in the filter field, Escape cancels only the composition and the filter stays open. lgse/strata#1583
 - Escape on a focused result closes the filter and shows the full listing at once. Focus goes to the directory's cursor row, with the directory's own selection. lgse/strata#1440, lgse/strata#1533
-- Escape on a focused row also closes a filter that narrows rows in place. That covers Trash, Recent, network locations, and Columns with Include subfolders off. lgse/strata#1440, lgse/strata#1533
+- Escape on a focused row also closes in-place filters (Trash, Recent, network locations) and Columns with Include subfolders off. On local folders, the latter runs folder-scoped search rather than in-place narrowing. lgse/strata#1440, lgse/strata#1533 (unverified)
 - With a result focused and its quick preview open, the first Escape closes only the filter. A second Escape closes the preview. lgse/strata#1440, lgse/strata#1533
 - Switching between Columns, Icons, and List keeps the query, the open filter field, and the narrowed listing. lgse/strata#925
 - Ctrl+1, Ctrl+2, or Ctrl+3 with the filter field focused keeps focus in the field with the caret after the query; Down then reaches a result. lgse/strata#1441, lgse/strata#1533
@@ -87,7 +87,8 @@ The Ctrl+F filter narrows the focused pane by filename, in the current folder an
 
 ### Results
 
-- Down from the field focuses a result; in Icons and List, the outlined top result or the result picked since the last query change. Up from the first result returns to the field with the query kept. lgse/strata#995, lgse/strata#1018, lgse/strata#1822
+- Down from the field focuses a result; in Columns, Icons, and List, the outlined top result or the result picked since the last query change. Up from the first result returns to the field with the query kept. lgse/strata#995, lgse/strata#1018, lgse/strata#1822
+- Right in a Columns filter field with no selected result moves the caret instead of opening the top result. lgse/strata#1822 (unverified)
 - In List and Icons, Tab from a focused result leaves the results in one press. Shift+Tab then returns to the result that held the cursor. lgse/strata#1550, lgse/strata#1575
 - Enter on a focused result opens it, file or folder, whatever the click-count and preview preferences. lgse/strata#697
 - In the filter field or its results, Space toggles quick preview for the selected file result and keeps the query; Shift+Space types a space. lgse/strata#585, lgse/strata#1714
@@ -113,7 +114,7 @@ The Ctrl+F filter narrows the focused pane by filename, in the current folder an
 - If no selected result remains, focus goes to the result now in the deleted one's slot, or to the last result. Escape then closes the filter. lgse/strata#1632
 - Deleting the last remaining result that way moves focus to the filter field; Escape then closes the filter. lgse/strata#1632
 - Icons shows results as an icon grid and List as rows. lgse/strata#1155
-- In Columns with a pane filter, results list their names in the reverse of the chosen sort order. lgse/strata#1885 (unverified)
+- In Columns, local pane-filter results rank by match score descending, then name and path ascending; non-native in-place filters keep the column's sort order. lgse/strata#2030 (unverified)
 - In Columns with a pane filter, choosing a sort drops a multi-selection. lgse/strata#1885 (unverified)
 
 ## Design

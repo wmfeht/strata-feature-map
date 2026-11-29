@@ -3,7 +3,7 @@ title: Accessibility
 status: shipped
 origin: {issue: lgse/strata#341, pr: lgse/strata#415}
 branch: null
-reviewed_at: 7cc1543e9c4bc00e68f1525b0b3d47f4624bc375
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/accessibility.rs]
 tests: [src/ui/accessibility/tests.rs, tests/qa/scenarios/accessibility, tests/qa/scenarios/dialogs_and_menus/entry-menu-named-actions.jsonl]
@@ -32,7 +32,8 @@ App-wide accessible semantics for screen readers and AT-SPI automation. It cover
 
 ### Chrome, menus, and dialogs
 
-- With default preferences, the window exposes buttons named "Search (Ctrl+K)", "Appearance", "Settings", "Close window", and "Toggle sidebar (Ctrl+B)". lgse/strata#415
+- With default preferences, the window exposes buttons named "Toggle sidebar (Ctrl+B)", "New tab", "Search (Ctrl+K)", "Appearance", and "Settings". lgse/strata#415 (unverified)
+- Outside Hyprland, Sway, i3, and niri, defaults also expose "Minimize window", "Maximize window", and "Close window". On those desktops, all three default to off. lgse/strata#415 (unverified)
 - Pressing Tab repeatedly from the window's first control reaches the file listing. lgse/strata#415
 - Items in the file, folder, and sidebar right-click menus have the menu item role and are named after the action. lgse/strata#415
 - A right-click menu item with a keyboard shortcut carries the shortcut in its accessible description, not its name. lgse/strata#415

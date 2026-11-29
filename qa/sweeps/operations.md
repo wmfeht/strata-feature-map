@@ -217,7 +217,7 @@ Left to other sweeps: pointer gestures and selection before a drag starts, the s
 
 ### operations/trash
 
-- Trash from a Ctrl+F result, from a multi-column selection, from a second window viewing the same folder, and look for it in the file chooser, where it must not be offered.
+- Trash from a Ctrl+F result, a multi-column selection, a second window viewing the same folder, and the file chooser (both menu and Delete). Try reaching `trash:///` in the chooser.
 - Drop a `/dev/shm` selection on the sidebar Trash row.
 - Delete a recursive Ctrl+F result selection mixing `/dev/shm` and home items.
 - Delete in a read-only tmpfs mount.
@@ -343,7 +343,7 @@ Left to other sweeps: pointer gestures and selection before a drag starts, the s
 
 ### operations/archives/rar
 
-- Extract a RAR with a symlink member, then repeat with `rar` removed from PATH and read the error.
+- Extract a RAR with a symlink member and a corrupt RAR, then repeat with `bwrap` removed from `PATH` and read each error.
 
 ### operations/archives/preview
 
@@ -358,7 +358,7 @@ Left to other sweeps: pointer gestures and selection before a drag starts, the s
 ### operations/progress
 
 - Copy the large tree and cancel at once, cancel near the end, and let one run finish; compare partial output with what the dialog claimed.
-- Press Escape on the progress dialog mid-operation; the operation must keep running and stay reachable from the dock.
+- During a blocking move or extraction, press Escape on the progress dialog mid-operation; repeat and click outside the dialog instead.
 - Move the focused large tree to another folder, then press Down once the progress dialog closes.
 - Repeat with a move that ends in an error dialog.
 - Cancel a 300-file cross-disk move, a Trash delete, and a restore partway; compare the not-attempted count with what is on disk.

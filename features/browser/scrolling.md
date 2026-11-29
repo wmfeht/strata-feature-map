@@ -3,8 +3,8 @@ title: Scrolling
 status: shipped
 origin: {issue: lgse/strata#293, pr: lgse/strata#311}
 branch: null
-reviewed_at: 86df474dc0e8352e0e2098637a017cc4c77a8c44
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [src/ui/scrolling.rs, src/ui/scrolling/popover.rs]
 tests: [src/ui/scrolling/tests.rs, src/ui/scrolling/popover/tests.rs, tests/qa/scenarios/popover_scrolling, tests/qa/mutations/popover-scrolling.patch]
 related: [browser/tabs, browser/view-modes, browser/view-modes/columns, browser/view-modes/text-size, browser/selection, operations/drag-and-drop/column-autoscroll]
@@ -56,7 +56,7 @@ Fast ways through long listings in Columns, Icons, and List: middle-click autosc
 
 - A two-finger horizontal touchpad swipe over Columns scrolls the column strip. lgse/strata#1140
 - Vertical touchpad scrolling in listings moves smoothly instead of in wheel-sized steps. lgse/strata#1140
-- A wheel tick outside an open Sort by, Appearance, or Icons Thumbnail size panel closes it. lgse/strata#328, lgse/strata#590
+- A wheel tick outside an open Sort by, Appearance, Icons Thumbnail size, List Columns, or Back history panel closes it. lgse/strata#328, lgse/strata#590 (unverified)
 - Wheel scrolling inside an open panel keeps it open. lgse/strata#590
 - The tick that closes a panel also scrolls the listing under the pointer, and no other; over the sidebar or chrome it only closes the panel. lgse/strata#328, lgse/strata#590
 - That forwarded tick moves the listing by the step a wheel notch normally moves it. lgse/strata#590 (unverified)

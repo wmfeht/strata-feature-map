@@ -3,7 +3,7 @@ title: Keyboard shortcut reference and footer
 status: shipped
 origin: {issue: lgse/strata#291, pr: lgse/strata#358}
 branch: null
-reviewed_at: ed544cf3bbb3968299ed8223148a65823739d48f
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/shortcut_reference.rs, src/ui/shortcut_footer.rs, src/ui/shortcut_footer/build.rs, src/ui/shortcut_footer/catalog.rs, src/ui/shortcut_footer/reference.rs, src/ui/shortcut_footer/reference_keys.rs, src/ui/shortcut_footer/status.rs]
 tests: [src/ui/shortcut_footer/tests.rs, src/ui/shortcut_footer/tests/**, src/ui/shortcut_reference/tests.rs, tests/qa/scenarios/dialogs_and_menus/shortcut-reference-search-keeps-editing-chords.jsonl]
@@ -131,7 +131,7 @@ The F1 "Keyboard shortcuts" reference, Strata's only in-app keybinding list, and
 - Escape clearing the filter restores the directory count or selection summary. lgse/strata#1554 (unverified)
 - A 10xer footer prompt's entry is named after the prompt label it shows, and the name changes with each prompt. lgse/strata#1896 (unverified)
 - While a typed query's search has not reported back, the count keeps describing the directory instead of reading "0 items". lgse/strata#1554
-- In the default map, the footer shows no `filter:` or `search:` mark and no hit path; those appear only in 10xer mode. lgse/strata#1554, lgse/strata#1442
+- In the default map, a pane filter shows no `filter:` mark or hit path; those appear in 10xer mode. A subfolder search started by a direct key (`search_subfolders`) still shows `search: <query>` and the current hit path. lgse/strata#1554, lgse/strata#1442, lgse/strata#1885 (unverified)
 - Copying or cutting files shows a "Files on clipboard" badge left of the count, whose description reads "Press Ctrl+V to paste into a supported directory." lgse/strata#358, lgse/strata#499
 - The badge also appears for files copied in other applications, and disappears when the clipboard is cleared, holds text, or holds an empty file list. lgse/strata#358
 - A clipboard offering only `x-special/gnome-copied-files`, with no file list or `text/uri-list`, shows no badge, though Ctrl+V pastes it. lgse/strata#2040 (unverified)
@@ -158,7 +158,7 @@ The F1 "Keyboard shortcuts" reference, Strata's only in-app keybinding list, and
 - lgse/strata#2462 asked for a selected item's full name, which truncated views cut off; F2 or Properties were the only way to read it. The footer now shows it in every view (lgse/strata#2533).
 - The footer adds the modified date only in Icons and Columns, which have no Modified column (lgse/strata#2533).
 - Selection sizes use only selected files' known metadata; folders are not scanned (lgse/strata#1034). Above 64 selected items no per-entry details are read (lgse/strata#1266) (unverified).
-- The default map shows the result total alone. 10xer adds the `filter:` or `search:` mark because it hides the pane's filter field (lgse/strata#1442, lgse/strata#1554).
+- For a pane filter, the default map shows the total alone; 10xer adds `filter:` because it hides the pane's filter field (lgse/strata#1442, lgse/strata#1554). A direct-key subfolder search (`search_subfolders`) has no pane field, so both maps show `search: <query>` and the hit path (lgse/strata#1885, unverified).
 - The clipboard badge reads the file list asynchronously, and a newer clipboard change discards an older pending read (unverified).
 
 ## History

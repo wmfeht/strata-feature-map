@@ -3,9 +3,9 @@ title: Chooser window size and placement
 status: shipped
 origin: {issue: lgse/strata#535, pr: lgse/strata#538}
 branch: null
-reviewed_at: 86df474dc0e8352e0e2098637a017cc4c77a8c44
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: reviewed
-code: [src/portal/window_geometry.rs]
+code: [src/portal/window_geometry.rs, src/ui/chooser/geometry.rs]
 tests: [src/portal/window_geometry/tests.rs, src/portal/window_geometry/tests/centering.rs]
 related: []
 ---

@@ -3,12 +3,12 @@ title: Drag and drop
 status: shipped
 origin: {issue: lgse/strata#285, pr: lgse/strata#350}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/browser/columns/rows/drag.rs, src/ui/browser_modes/drag_drop.rs]
-tests: [tests/qa/scenarios/drag_and_drop/drag-cancels-folder-peek.jsonl, tests/qa/scenarios/drag_and_drop/drag-file-onto-folder.jsonl, tests/qa/scenarios/drag_and_drop/drag-from-clipped-column-narrow-window.jsonl, tests/qa/scenarios/drag_and_drop/drag-onto-pane-background.jsonl, tests/qa/scenarios/drag_and_drop/drop-folder-into-itself.jsonl, tests/qa/scenarios/drag_and_drop/empty-name-space-drag-starts-marquee.jsonl, tests/qa/scenarios/drag_and_drop/filtered-result-to-sidebar-folder.jsonl, tests/qa/scenarios/drag_and_drop/folder-into-another-folder.jsonl, tests/qa/scenarios/drag_and_drop/multi-selection-drag-moves-every-entry.jsonl, tests/qa/scenarios/drag_and_drop/release-outside-cancels-drag.jsonl, tests/qa/scenarios/drag_and_drop/row-padding-drag-view-policy.jsonl, tests/qa/scenarios/drag_and_drop/selected-blank-space-follows-view-policy.jsonl, tests/qa/scenarios/sidebar_file_drops, tests/qa/mutations/drag-and-drop.patch]
+tests: [tests/qa/scenarios/drag_and_drop/drag-cancels-folder-peek.jsonl, tests/qa/scenarios/drag_and_drop/drag-file-onto-folder.jsonl, tests/qa/scenarios/drag_and_drop/drag-from-clipped-column-narrow-window.jsonl, tests/qa/scenarios/drag_and_drop/drag-onto-pane-background.jsonl, tests/qa/scenarios/drag_and_drop/drop-folder-into-itself.jsonl, tests/qa/scenarios/drag_and_drop/empty-name-space-drag-starts-marquee.jsonl, tests/qa/scenarios/drag_and_drop/filtered-result-to-sidebar-folder.jsonl, tests/qa/scenarios/drag_and_drop/folder-into-another-folder.jsonl, tests/qa/scenarios/drag_and_drop/multi-selection-drag-moves-every-entry.jsonl, tests/qa/scenarios/drag_and_drop/release-outside-cancels-drag.jsonl, tests/qa/scenarios/drag_and_drop/row-padding-drag-view-policy.jsonl, tests/qa/scenarios/drag_and_drop/selected-blank-space-follows-view-policy.jsonl, tests/qa/mutations/drag-and-drop.patch]
 docs: [docs/preferences.md]
-related: [operations/trash, operations/clipboard, operations/clipboard/conflicts, browser/selection, browser/tabs, browser/navigation/location-bar]
+related: [operations/trash, operations/clipboard, operations/clipboard/conflicts, browser/selection, browser/tabs, browser/navigation/location-bar, browser/sidebar, browser/view-modes/columns, preview/preview-panel]
 ---
 
 ## Summary
@@ -29,8 +29,7 @@ Moving and copying files by dragging them onto folders, pane backgrounds, and si
 - In Columns, dragging a file from a column clipped by a narrow window starts a drag and drops normally. lgse/strata#1049
 - Ctrl+F filter results, with Include subfolders on or off, can be dragged singly or as a selected group. lgse/strata#1018
 - In Columns, a press-and-move on a filter result starts a drag instead of opening the file. lgse/strata#753
-- Dragging the preview header or an image preview drags the previewed file. lgse/strata#292
-- Dragging a video or animated-media preview also drags the previewed file. lgse/strata#292 (unverified)
+- In Columns, pressing a row and moving less than GTK's drag threshold starts no file drag. lgse/strata#1564
 
 ### Drag feedback
 
@@ -45,7 +44,6 @@ Moving and copying files by dragging them onto folders, pane backgrounds, and si
 
 - Dropping onto a folder row in Columns, List, or Icons transfers the dragged items into that folder. lgse/strata#587
 - Dropping onto the background of a pane or column showing another folder transfers into that folder. lgse/strata#587 (unverified)
-- Sidebar Home, standard places, pinned folders, and mounted native devices accept file drops from every view; Network and other URI locations except Trash do not. lgse/strata#350, lgse/strata#626
 - Folder rows and panes for Trash and Recent accept no file drops. lgse/strata#350 (unverified)
 - Dropping a folder onto itself or its descendants, or items onto their own folder, transfers nothing and opens no progress dialog. lgse/strata#587
 - When a dropped selection mixes items already in the destination with others, the others still transfer. lgse/strata#502

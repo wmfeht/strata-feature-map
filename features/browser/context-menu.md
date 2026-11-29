@@ -3,12 +3,12 @@ title: Context menus
 status: shipped
 origin: {issue: lgse/strata#303, pr: lgse/strata#306}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/browser/context_menu.rs, src/ui/browser/context_menu/actions.rs, src/ui/browser/context_menu/commands.rs, src/ui/browser/context_menu/keyboard.rs, src/ui/browser/context_menu/presentation.rs, src/ui/browser/context_menu/actions/presentation.rs, src/ui/browser/context_menu/focus.rs, src/ui/browser/context_menu/folder_menu.rs, src/ui/browser/context_menu/item_menu.rs, src/ui/browser/context_menu/item_options.rs, src/ui/browser/context_menu/open_with.rs, src/ui/browser/context_menu/options.rs, src/ui/browser/context_menu/popover.rs, src/ui/browser_modes/context_menu.rs]
 tests: [src/ui/browser/context_menu/tests/menus.rs, src/ui/window/tests/keyboard_dispatch/context_menus.rs, src/ui/browser/context_menu/tests.rs, src/ui/browser/context_menu/tests/open_with.rs, tests/qa/scenarios/dialogs_and_menus/pane-menu-directory-actions.jsonl, tests/qa/scenarios/dialogs_and_menus/secondary-click-retargets-menu.jsonl, tests/qa/scenarios/dialogs_and_menus/submenu-arrows-return-to-parent.jsonl, tests/qa/scenarios/entry_management/new-items-from-entry-menu.jsonl]
 docs: [site/src/reference/keyboard-navigation.md]
-related: [browser/selection, browser/search/filter, browser/tabs, integration/custom-actions, operations/clipboard/send-to, integration/portal-file-chooser, app/accessibility, browser/navigation/recent, integration/open-with, integration/open-with/terminal, operations/trash, operations/trash/restore, operations/delete, browser/navigation/first-column]
+related: [browser/selection, browser/search/filter, browser/tabs, integration/custom-actions, operations/clipboard/send-to, integration/portal-file-chooser, app/accessibility, browser/navigation/recent, integration/open-with, integration/open-with/terminal, operations/trash, operations/trash/restore, operations/delete, browser/navigation/first-column, browser/sidebar/pins]
 ---
 
 ## Summary
@@ -73,6 +73,7 @@ The item and background context menus in Columns, Icons, and List. This node cov
 - Below the creation rows, a regular file's menu groups Open, Open With…, Quick preview; then Cut, Copy, Duplicate, Rename; then Move to…, Copy to…. lgse/strata#1210, lgse/strata#1950, lgse/strata#1973
 - After those come Compress… alone; then Customize…, Copy path, Copy name, Properties; then Move to Trash and Permanently delete. lgse/strata#1210
 - A folder's menu adds Open in Terminal, then Open in…, to the opening group, and Pin to sidebar before Customize…. lgse/strata#1210, lgse/strata#1543
+- With one folder outside Trash selected, the item menu shows Pin to sidebar; it is insensitive for pinned folders, Home, and standard folders. lgse/strata#67, lgse/strata#457 (unverified)
 - Open in… is a submenu of New Tab, shown with Ctrl+Enter, and New Window, shown with Shift+Enter. A file's menu has no Open in…. lgse/strata#1543, lgse/strata#1576
 - An archive's menu lists Extract here and Extract to… after the common opening actions. lgse/strata#1210
 - A single file result's menu during a filter or search offers **Open file location**, which opens its folder with the file selected. lgse/strata#1041
@@ -109,7 +110,8 @@ The item and background context menus in Columns, Icons, and List. This node cov
 - In an `admin://` folder, the item menu shows Permanently delete, not Move to Trash or Delete without Trash. lgse/strata#1837
 - Trash menus omit Rename, Compress, New Folder, New File, and paste destinations. lgse/strata#499
 - Top-level Trash items keep Restore, Cut, Move to…, Copy, and permanent deletion in their menus. lgse/strata#499
-- Restore appears in the item menu only when every selected item is a top-level Trash item. lgse/strata#499
+- Restore appears in the single-item menu for a top-level Trash item or a single interrupted-operation leftover outside Trash. lgse/strata#499 (unverified)
+- In Trash, a multi-selection of top-level items shows "Restore items" instead of "Restore". lgse/strata#499 (unverified)
 - Outside Trash, the item and multi-selection menus show "Delete without Trash" in place of Permanently delete when every selected item is remote, as `operations/trash` defines it. lgse/strata#1614
 - Delete without Trash has the CircleX icon, a red label, and the Shift+Del hint. A mixed local and remote selection keeps Permanently delete. lgse/strata#1614
 - An action with a shortcut shows it at the row's right, such as Ctrl+C beside Copy. lgse/strata#666

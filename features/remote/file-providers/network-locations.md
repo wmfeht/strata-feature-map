@@ -3,17 +3,17 @@ title: Network locations (SMB, SFTP)
 status: shipped
 origin: {issue: lgse/strata#20, pr: lgse/strata#31}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
-review: reviewed
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
+review: draft
 code: [crates/strata-fs/src/adapters/gio_location.rs, crates/strata-fs/src/app/browser/remote.rs, src/ui/browser/location/dialogs.rs, src/ui/browser/location/mount_errors.rs, src/ui/browser/location/mounting.rs]
 tests: [crates/strata-fs/src/adapters/gio_location/tests.rs, crates/strata-fs/src/app/browser/remote/tests.rs, scripts/sftp-fixture.sh]
 docs: [site/src/reference/remote-sftp.md, docs/remote-sftp.md]
-related: [browser/navigation/location-bar, devices/volumes, devices/volumes/release, browser/sidebar/pins, browser/sidebar/connect-to-server, browser/tabs, integration/open-with, browser/properties, preview/preview-panel]
+related: [browser/navigation/location-bar, devices/volumes, devices/volumes/release, browser/sidebar, browser/sidebar/pins, browser/sidebar/connect-to-server, browser/tabs, integration/open-with, browser/properties, preview/preview-panel]
 ---
 
 ## Summary
 
-Browsing `smb://`, `sftp://`, and other GIO/GVfs network locations as URI-native folders. Covers mounting on demand, the sign-in and SSH host-key dialogs, and connection failure messages. It also covers the sidebar's Network place, SMB share lists, and progressive remote loading. Typed-address parsing belongs to `browser/navigation/location-bar`; network share rows under DEVICES and their Disconnect belong to `devices/volumes`.
+Browsing `smb://`, `sftp://`, and other GIO/GVfs network locations as URI-native folders. Covers mounting on demand, the sign-in and SSH host-key dialogs, and connection failure messages. It also covers `network:///` naming, SMB share lists, and progressive remote loading. Typed-address parsing belongs to `browser/navigation/location-bar`, the sidebar's Network place to `browser/sidebar`, and DEVICES share rows to `devices/volumes`.
 
 ## Behavior
 
@@ -56,11 +56,6 @@ Browsing `smb://`, `sftp://`, and other GIO/GVfs network locations as URI-native
 - For URI locations, the unclassified backend text goes only to the DEBUG log, sanitized. lgse/strata#1909
 - At the default log level, a mount logs only the backend name and outcome. The location appears only at DEBUG, without user info, query, or fragment. lgse/strata#233
 
-### Sidebar
-
-- The sidebar's Network place opens `network:///`, which lists the hosts and shares GVfs discovers. lgse/strata#31, lgse/strata#62
-- At `network:///`, the column heading and breadcrumbs read "Network", localized. lgse/strata#1726
-
 ### Browsing
 
 - Entries of a mounted GVfs location keep their `smb://`-style URI and never show the `/run/user/$UID/gvfs/…` FUSE path. lgse/strata#31
@@ -68,6 +63,7 @@ Browsing `smb://`, `sftp://`, and other GIO/GVfs network locations as URI-native
 - Column headings, peek headings, and breadcrumbs show percent-decoded remote names, such as "My Share" for `My%20Share`, also at a share root such as `smb://host/My%20Share/`. lgse/strata#740, lgse/strata#2027
 - At a server root such as `smb://host/`, the heading and breadcrumb read the host. `smb://user@h%C3%B6st:445/` reads "höst", not punycode. lgse/strata#2027
 - A remote root's heading and breadcrumb never show its query or fragment: a root URI carrying `?tok=…#frag` is named by its last segment or host. lgse/strata#2027, lgse/strata#2030
+- At `network:///`, the column heading and breadcrumbs read "Network", localized. lgse/strata#1726
 - A remote entry whose name is not valid UTF-8, such as `\xff name` over SFTP, is listed. lgse/strata#1533
 - A large remote folder fills progressively without lost or duplicated rows, and loading finishes only after every queued row is shown. lgse/strata#661
 - Leaving a remote folder before it finishes loading keeps its queued rows out of the new location and of removed columns. lgse/strata#661
@@ -93,7 +89,7 @@ Browsing `smb://`, `sftp://`, and other GIO/GVfs network locations as URI-native
 - Backend wording is diagnostic detail, not an application-owned message, and URI sanitizing is not localization. Typed reasons, transport and missing-backend guidance, and native-volume errors keep their own text (lgse/strata#1862, lgse/strata#1909).
 - `gvfsd-smb-browse` lists shares as shortcut entries whose destination is `standard::target-uri`. The first directory batch requests that attribute, and shortcut and mountable entries open as folders (lgse/strata#960, lgse/strata#990).
 - GVfs reports "/" as a mount root's leaf name, even an SMB share's. Such a root is named from its URI: the decoded last segment, or the host. Only the shown name is decoded; I/O keeps the URI (lgse/strata#2009, lgse/strata#2027).
-- Remote loads publish their first batch at once. Later batches queue per column and flush every 50 ms or at 2,048 entries, at most 512 rows per drain; finish and failure wait for the queue (lgse/strata#274, lgse/strata#661).
+- Remote loads publish their first batch at once. Later batches queue per column and flush every 50 ms or at 2,048 entries, at most 512 rows per drain; finish and failure wait for the queue (lgse/strata#274, lgse/strata#661). Camera `gphoto2://` photo roots cap the first batch and later drains at 32 rows (`CAMERA_FLUSH_CAP`) without flushing immediately at 2,048 (lgse/strata#834).
 - A remote load publishes the fallback cursor after its last batch drains. It is marked as a background load, so a view takes focus only when nothing else in the window holds it (lgse/strata#1544).
 - GVfs SMB sets only the fast content type for uncertain names. Lookups fall back to it in the order of GLib's `g_file_query_default_handler`, which is why `gio open` already worked (lgse/strata#1944, lgse/strata#1955).
 - Lookups read the attributes through the generic `attribute_string`, because the typed `FileInfo` getters log a GLib critical when an attribute is missing (lgse/strata#1955).

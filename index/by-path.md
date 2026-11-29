@@ -870,7 +870,7 @@ Each upstream path or glob with the node that owns it and that node's ancestors,
 | `src/ui/browser_modes/rebuild.rs` | code | [View modes](../features/browser/view-modes/index.md) | — |
 | `src/ui/browser_modes/rename.rs` | code | [Inline rename](../features/operations/rename/index.md) | — |
 | `src/ui/browser_modes/scroll_settle.rs` | code | [View modes](../features/browser/view-modes/index.md) | — |
-| `src/ui/browser_modes/search_options.rs` | code | [Search](../features/browser/search/index.md) | — |
+| `src/ui/browser_modes/search_options.rs` | code | [Pane filter](../features/browser/search/filter/index.md) | [Search](../features/browser/search/index.md) |
 | `src/ui/browser_modes/selection.rs` | code | [Selection](../features/browser/selection/index.md) | — |
 | `src/ui/browser_modes/source_index.rs` | code | [View modes](../features/browser/view-modes/index.md) | — |
 | `src/ui/browser_modes/tests.rs` | tests | [View modes](../features/browser/view-modes/index.md) | — |
@@ -881,7 +881,7 @@ Each upstream path or glob with the node that owns it and that node's ancestors,
 | `src/ui/chooser.rs` | code | [System file chooser](../features/integration/portal-file-chooser/index.md) | — |
 | `src/ui/chooser/destination.rs` | code | [System file chooser](../features/integration/portal-file-chooser/index.md) | — |
 | `src/ui/chooser/download.rs` | code | [Name field filenames and URL downloads](../features/integration/portal-file-chooser/url-download.md) | [System file chooser](../features/integration/portal-file-chooser/index.md) |
-| `src/ui/chooser/geometry.rs` | code | [System file chooser](../features/integration/portal-file-chooser/index.md) | — |
+| `src/ui/chooser/geometry.rs` | code | [Chooser window size and placement](../features/integration/portal-file-chooser/window-placement.md) | [System file chooser](../features/integration/portal-file-chooser/index.md) |
 | `src/ui/chooser/image_conversion.rs` | code | [Chooser PNG conversion](../features/integration/portal-file-chooser/image-conversion.md) | [System file chooser](../features/integration/portal-file-chooser/index.md) |
 | `src/ui/chooser/layout.rs` | code | [System file chooser](../features/integration/portal-file-chooser/index.md) | — |
 | `src/ui/chooser/options.rs` | code | [System file chooser](../features/integration/portal-file-chooser/index.md) | — |
@@ -1143,7 +1143,7 @@ Each upstream path or glob with the node that owns it and that node's ancestors,
 | `src/ui/settings/tests/dismissal.rs` | tests | [Themes and appearance](../features/settings/themes/index.md) | — |
 | `src/ui/settings/tests/general.rs` | tests | [Settings window and general preferences](../features/settings/preferences/index.md) | — |
 | `src/ui/settings/tests/release_picker.rs` | tests | [Install a specific release](../features/app/updates/release-picker.md) | [Updates](../features/app/updates/index.md) |
-| `src/ui/settings/tests/restart.rs` | tests | [Settings window and general preferences](../features/settings/preferences/index.md) | — |
+| `src/ui/settings/tests/restart.rs` | tests | [In-place update install](../features/app/updates/install.md) | [Updates](../features/app/updates/index.md) |
 | `src/ui/settings/tests/update_dialog.rs` | tests | [In-place update install](../features/app/updates/install.md) | [Updates](../features/app/updates/index.md) |
 | `src/ui/settings/tests/updates.rs` | tests | [Updates](../features/app/updates/index.md) | — |
 | `src/ui/settings/theme.rs` | code | [Themes and appearance](../features/settings/themes/index.md) | — |
@@ -1644,7 +1644,7 @@ Each upstream path or glob with the node that owns it and that node's ancestors,
 | `tests/qa/scenarios/search_filter_sort/type-to-search-finds-nested.jsonl` | tests | [Pane filter](../features/browser/search/filter/index.md) | [Search](../features/browser/search/index.md) |
 | `tests/qa/scenarios/search_filter_sort/wildcard-filter-patterns.jsonl` | tests | [Pane filter](../features/browser/search/filter/index.md) | [Search](../features/browser/search/index.md) |
 | `tests/qa/scenarios/selection` | tests | [Selection](../features/browser/selection/index.md) | — |
-| `tests/qa/scenarios/sidebar_file_drops` | tests | [Drag and drop](../features/operations/drag-and-drop/index.md) | — |
+| `tests/qa/scenarios/sidebar_file_drops` | tests | [Sidebar](../features/browser/sidebar/index.md) | — |
 | `tests/qa/scenarios/sidebar_pinning/empty-pinned-section-stays-hidden.jsonl` | tests | [Sidebar](../features/browser/sidebar/index.md) | — |
 | `tests/qa/scenarios/sidebar_pinning/folder-pins-order-and-bookmarks.jsonl` | tests | [Drag folders to pin](../features/browser/sidebar/pins/drag-to-pin.md) | [Pinned folders](../features/browser/sidebar/pins/index.md), [Sidebar](../features/browser/sidebar/index.md) |
 | `tests/qa/scenarios/sidebar_pinning/foreign-folder-drags-validate.jsonl` | tests | [Drag folders to pin](../features/browser/sidebar/pins/drag-to-pin.md) | [Pinned folders](../features/browser/sidebar/pins/index.md), [Sidebar](../features/browser/sidebar/index.md) |

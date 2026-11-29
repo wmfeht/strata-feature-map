@@ -3,11 +3,11 @@ title: Icons view
 status: shipped
 origin: {issue: lgse/strata#322, pr: lgse/strata#328}
 branch: null
-reviewed_at: 7cc1543e9c4bc00e68f1525b0b3d47f4624bc375
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/icons_cell.rs, src/ui/icons_cell/**, crates/strata-fs/src/adapters/local_files/icon_cache.rs, src/ui/browser_modes/icons_card.rs, src/ui/browser_modes/icons_controls.rs, src/ui/browser_modes/icons_pane.rs, src/ui/browser_modes/icons_view.rs]
 tests: [src/ui/icons_cell/tests.rs, crates/strata-fs/src/adapters/local_files/tests/icon_details.rs]
-related: [browser/thumbnails, operations/rename, browser/view-modes/folder-views, browser/view-modes/entry-tooltips, settings/preferences/date-format]
+related: [browser/thumbnails, operations/rename, browser/view-modes/folder-views, browser/view-modes/density, browser/view-modes/entry-tooltips, browser/search/filter, app/accessibility, settings/preferences/date-format]
 ---
 
 ## Summary
@@ -20,6 +20,8 @@ A single-pane grid of thumbnail tiles for the current folder, with a per-tile de
 
 - Icons shows one grid with no file-type groups. lgse/strata#510
 - The number of tile columns follows the viewport width and reflows when the window, sidebar, or preview panel changes width. lgse/strata#510
+- Icons shows at most 20 columns at Content Compact and at most 16 at Airy. lgse/strata#1776
+- A Custom Content value below 8 px caps Icons at 20 columns; 8 px or more caps it at 16. lgse/strata#1776 (unverified)
 - Each tile has a fixed-size thumbnail slot, a two-line filename, and one details line. lgse/strata#328, lgse/strata#1148
 - Filenames start directly below the thumbnail, top-aligned in their two-line area. lgse/strata#747
 - Hover feedback appears only over a tile's thumbnail and caption, not the gutters between tiles. lgse/strata#998
@@ -34,6 +36,7 @@ A single-pane grid of thumbnail tiles for the current folder, with a per-tile de
 ### Thumbnail size
 
 - The pane header's Thumbnail size popover holds a slider from 32 to 256 px, default 64, labelled with the current value, such as "64 px". lgse/strata#328, lgse/strata#805, lgse/strata#1133
+- The Thumbnail size slider is named "Thumbnail size", and the Icons Ctrl+F filter field is named "Filter icons (Ctrl+F)". lgse/strata#1896
 - A wheel notch over the slider moves it 1 px; a wheel tick over the listing closes the popover and scrolls the grid, and over the sidebar or other chrome it only closes. lgse/strata#328
 - Moving the slider scales existing thumbnails in place without flashing generic icons. lgse/strata#328
 - The default size is saved as `icons_thumbnail_size` and used from the first frame after restart. lgse/strata#1133, lgse/strata#1565

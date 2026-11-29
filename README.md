@@ -6,7 +6,7 @@ One Markdown file per Strata feature, tying shipped behavior and design to the u
 
 Look features up [by area](index/by-area.md), [by path](index/by-path.md), [by PR](index/by-pr.md), or [by QA sweep](index/qa.md). *PRs since* counts upstream PRs that touched a feature, or one of its children, after that node's own review; `?` means a review commit is not in `data/prs.jsonl` yet. [qa/README.md](qa/README.md) says how to QA a PR or sweep an area.
 
-Upstream [lgse/strata](https://github.com/lgse/strata) · watermark `53fbf40` · 159 features, 67 reviewed
+Upstream [lgse/strata](https://github.com/lgse/strata) · watermark `53fbf40` · 159 features, 56 reviewed
 
 ## app
 
@@ -14,18 +14,18 @@ QA sweep: [`qa/sweeps/app.md`](qa/sweeps/app.md)
 
 | Feature | Id | Status | Review | Reviewed at | PRs since |
 | --- | --- | --- | --- | --- | --- |
-| [Accessibility](features/app/accessibility.md) | `app/accessibility` | shipped | draft | `7cc1543` | 0 |
+| [Accessibility](features/app/accessibility.md) | `app/accessibility` | shipped | draft | `53fbf40` | 0 |
 | [Modal dialogs](features/app/dialogs.md) | `app/dialogs` | shipped | draft | `53fbf40` | 0 |
 | [Shared location model and listing adapter](features/app/infrastructure.md) | `app/infrastructure` | shipped | draft | `53fbf40` | 0 |
 | [Shortcuts on any keyboard layout](features/app/keyboard-shortcuts/index.md) | `app/keyboard-shortcuts` | shipped | draft | `9fb7a36` | ? |
-| ↳ [Remappable shortcuts per map](features/app/keyboard-shortcuts/remapping.md) | `app/keyboard-shortcuts/remapping` | shipped | draft | `ed544cf` | ? |
+| ↳ [Remappable shortcuts per map](features/app/keyboard-shortcuts/remapping.md) | `app/keyboard-shortcuts/remapping` | shipped | draft | `53fbf40` | 0 |
 | [Packaging and installation](features/app/packaging/index.md) | `app/packaging` | shipped | draft | `7cc1543` | ? |
 | ↳ [AUR packages](features/app/packaging/aur.md) | `app/packaging/aur` | shipped | reviewed | `86df474` | 0 |
 | ↳ [Fedora COPR package](features/app/packaging/fedora.md) | `app/packaging/fedora` | shipped | draft | `ed544cf` | ? |
 | ↳ [Release installer](features/app/packaging/installer.md) | `app/packaging/installer` | shipped | draft | `7cc1543` | 0 |
-| [Keyboard shortcut reference and footer](features/app/shortcut-reference.md) | `app/shortcut-reference` | shipped | draft | `ed544cf` | ? |
+| [Keyboard shortcut reference and footer](features/app/shortcut-reference.md) | `app/shortcut-reference` | shipped | draft | `53fbf40` | 0 |
 | [Updates](features/app/updates/index.md) | `app/updates` | shipped | draft | `5f17c9f` | 0 |
-| ↳ [In-place update install](features/app/updates/install.md) | `app/updates/install` | shipped | reviewed | `5f17c9f` | 0 |
+| ↳ [In-place update install](features/app/updates/install.md) | `app/updates/install` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Package-managed installs](features/app/updates/package-managed.md) | `app/updates/package-managed` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Release channels](features/app/updates/release-channels.md) | `app/updates/release-channels` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Install a specific release](features/app/updates/release-picker.md) | `app/updates/release-picker` | shipped | reviewed | `bae71c0` | 0 |
@@ -38,14 +38,14 @@ QA sweep: [`qa/sweeps/browser.md`](qa/sweeps/browser.md)
 
 | Feature | Id | Status | Review | Reviewed at | PRs since |
 | --- | --- | --- | --- | --- | --- |
-| [Context menus](features/browser/context-menu.md) | `browser/context-menu` | shipped | draft | `5f17c9f` | 0 |
+| [Context menus](features/browser/context-menu.md) | `browser/context-menu` | shipped | draft | `53fbf40` | 0 |
 | [Directory loading and monitoring](features/browser/directory-monitoring/index.md) | `browser/directory-monitoring` | shipped | draft | `53fbf40` | ? |
 | ↳ [Network folder change checks](features/browser/directory-monitoring/network-checks.md) | `browser/directory-monitoring/network-checks` | shipped | draft | `ed544cf` | ? |
 | [Folder and file customization](features/browser/folder-customization.md) | `browser/folder-customization` | shipped | draft | `5738aad` | 0 |
 | [Navigation](features/browser/navigation/index.md) | `browser/navigation` | shipped | draft | `ed544cf` | ? |
-| ↳ [Administrator access](features/browser/navigation/administrator-access.md) | `browser/navigation/administrator-access` | shipped | reviewed | `5f17c9f` | 0 |
+| ↳ [Administrator access](features/browser/navigation/administrator-access.md) | `browser/navigation/administrator-access` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Back history menu](features/browser/navigation/back-history.md) | `browser/navigation/back-history` | shipped | reviewed | `1d2e244` | 0 |
-| ↳ [Make the focused column first](features/browser/navigation/first-column.md) | `browser/navigation/first-column` | shipped | draft | `9fb7a36` | ? |
+| ↳ [Make the focused column first](features/browser/navigation/first-column.md) | `browser/navigation/first-column` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Folder jump](features/browser/navigation/folder-jump.md) | `browser/navigation/folder-jump` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Location bar and breadcrumbs](features/browser/navigation/location-bar/index.md) | `browser/navigation/location-bar` | shipped | draft | `ed544cf` | ? |
 | &emsp;↳ [Location path completion](features/browser/navigation/location-bar/completion.md) | `browser/navigation/location-bar/completion` | shipped | reviewed | `35ee677` | 0 |
@@ -55,33 +55,33 @@ QA sweep: [`qa/sweeps/browser.md`](qa/sweeps/browser.md)
 | ↳ [Media details in Properties](features/browser/properties/media.md) | `browser/properties/media` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [RAW photo details](features/browser/properties/raw-metadata.md) | `browser/properties/raw-metadata` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Folder and selection size](features/browser/properties/size.md) | `browser/properties/size` | shipped | reviewed | `5f17c9f` | 0 |
-| [Scrolling](features/browser/scrolling.md) | `browser/scrolling` | shipped | reviewed | `86df474` | 0 |
-| [Search](features/browser/search/index.md) | `browser/search` | shipped | draft | `ed544cf` | ? |
+| [Scrolling](features/browser/scrolling.md) | `browser/scrolling` | shipped | draft | `53fbf40` | 0 |
+| [Search](features/browser/search/index.md) | `browser/search` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Global search exclusions](features/browser/search/exclusions.md) | `browser/search/exclusions` | shipped | reviewed | `5f17c9f` | 0 |
-| ↳ [Pane filter](features/browser/search/filter/index.md) | `browser/search/filter` | shipped | draft | `ed544cf` | ? |
-| &emsp;↳ [Filter Enter target](features/browser/search/filter/enter-target.md) | `browser/search/filter/enter-target` | shipped | reviewed | `86df474` | 0 |
+| ↳ [Pane filter](features/browser/search/filter/index.md) | `browser/search/filter` | shipped | draft | `53fbf40` | 0 |
+| &emsp;↳ [Filter Enter target](features/browser/search/filter/enter-target.md) | `browser/search/filter/enter-target` | shipped | draft | `53fbf40` | 0 |
 | [Selection](features/browser/selection/index.md) | `browser/selection` | shipped | draft | `5f17c9f` | ? |
 | ↳ [Click modes](features/browser/selection/click-modes.md) | `browser/selection/click-modes` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Keyboard navigation in views](features/browser/selection/keyboard-navigation.md) | `browser/selection/keyboard-navigation` | shipped | draft | `ed544cf` | ? |
 | ↳ [Marquee selection](features/browser/selection/marquee.md) | `browser/selection/marquee` | shipped | draft | `5f17c9f` | 0 |
 | ↳ [Pointer intent](features/browser/selection/pointer-intent.md) | `browser/selection/pointer-intent` | shipped | draft | `5f17c9f` | 0 |
-| [Sidebar](features/browser/sidebar/index.md) | `browser/sidebar` | shipped | draft | `7cc1543` | 0 |
+| [Sidebar](features/browser/sidebar/index.md) | `browser/sidebar` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Connect to server dialog](features/browser/sidebar/connect-to-server.md) | `browser/sidebar/connect-to-server` | shipped | reviewed | `86df474` | 0 |
-| ↳ [Pinned folders](features/browser/sidebar/pins/index.md) | `browser/sidebar/pins` | shipped | reviewed | `5f17c9f` | 0 |
+| ↳ [Pinned folders](features/browser/sidebar/pins/index.md) | `browser/sidebar/pins` | shipped | draft | `53fbf40` | 0 |
 | &emsp;↳ [Drag folders to pin](features/browser/sidebar/pins/drag-to-pin.md) | `browser/sidebar/pins/drag-to-pin` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Sidebar collapse and icon rail](features/browser/sidebar/rail.md) | `browser/sidebar/rail` | shipped | draft | `fb7eb0c` | 0 |
 | [Browser tabs](features/browser/tabs/index.md) | `browser/tabs` | shipped | draft | `5f17c9f` | 0 |
 | ↳ [Tab session restore](features/browser/tabs/session-restore.md) | `browser/tabs/session-restore` | shipped | reviewed | `44bfeab` | 0 |
-| [Thumbnails](features/browser/thumbnails/index.md) | `browser/thumbnails` | shipped | draft | `5f17c9f` | 0 |
+| [Thumbnails](features/browser/thumbnails/index.md) | `browser/thumbnails` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Thumbnail disk cache](features/browser/thumbnails/cache.md) | `browser/thumbnails/cache` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Thumbnail workers](features/browser/thumbnails/workers.md) | `browser/thumbnails/workers` | shipped | reviewed | `5f17c9f` | 0 |
-| [View modes](features/browser/view-modes/index.md) | `browser/view-modes` | shipped | draft | `9ad4b82` | ? |
-| ↳ [Columns view](features/browser/view-modes/columns.md) | `browser/view-modes/columns` | shipped | draft | `ed544cf` | ? |
-| ↳ [Frame and content density](features/browser/view-modes/density.md) | `browser/view-modes/density` | shipped | reviewed | `bae71c0` | 0 |
+| [View modes](features/browser/view-modes/index.md) | `browser/view-modes` | shipped | draft | `53fbf40` | 0 |
+| ↳ [Columns view](features/browser/view-modes/columns.md) | `browser/view-modes/columns` | shipped | draft | `53fbf40` | 0 |
+| ↳ [Frame and content density](features/browser/view-modes/density.md) | `browser/view-modes/density` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Entry hover tooltips](features/browser/view-modes/entry-tooltips.md) | `browser/view-modes/entry-tooltips` | shipped | draft | `7cc1543` | 0 |
 | ↳ [Per-folder sort and thumbnail size](features/browser/view-modes/folder-views.md) | `browser/view-modes/folder-views` | shipped | draft | `9ad4b82` | 0 |
-| ↳ [Icons view](features/browser/view-modes/icons.md) | `browser/view-modes/icons` | shipped | draft | `7cc1543` | 0 |
-| ↳ [List view](features/browser/view-modes/list/index.md) | `browser/view-modes/list` | shipped | draft | `9ad4b82` | 0 |
+| ↳ [Icons view](features/browser/view-modes/icons.md) | `browser/view-modes/icons` | shipped | draft | `53fbf40` | 0 |
+| ↳ [List view](features/browser/view-modes/list/index.md) | `browser/view-modes/list` | shipped | draft | `53fbf40` | 0 |
 | &emsp;↳ [List column order and visibility](features/browser/view-modes/list/column-layout.md) | `browser/view-modes/list/column-layout` | shipped | draft | `9ad4b82` | 0 |
 | ↳ [Position restore on return and refresh](features/browser/view-modes/position-restore.md) | `browser/view-modes/position-restore` | shipped | draft | `35ee677` | 0 |
 | ↳ [Sorting](features/browser/view-modes/sorting.md) | `browser/view-modes/sorting` | shipped | draft | `9ad4b82` | 0 |
@@ -119,15 +119,15 @@ QA sweep: [`qa/sweeps/integration.md`](qa/sweeps/integration.md)
 | [Custom actions](features/integration/custom-actions.md) | `integration/custom-actions` | shipped | draft | `5f17c9f` | 0 |
 | [FileManager1 D-Bus interface](features/integration/file-manager-interface/index.md) | `integration/file-manager-interface` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Launched-program GDK_DEBUG restore](features/integration/file-manager-interface/service-activation.md) | `integration/file-manager-interface/service-activation` | shipped | reviewed | `5f17c9f` | 0 |
-| [Opening files and Open With](features/integration/open-with/index.md) | `integration/open-with` | shipped | reviewed | `ed544cf` | ? |
+| [Opening files and Open With](features/integration/open-with/index.md) | `integration/open-with` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Recently used applications](features/integration/open-with/recent-apps.md) | `integration/open-with/recent-apps` | shipped | reviewed | `86df474` | 0 |
 | ↳ [Open in Terminal](features/integration/open-with/terminal.md) | `integration/open-with/terminal` | shipped | reviewed | `86df474` | 0 |
-| [System file chooser](features/integration/portal-file-chooser/index.md) | `integration/portal-file-chooser` | shipped | draft | `ed544cf` | ? |
+| [System file chooser](features/integration/portal-file-chooser/index.md) | `integration/portal-file-chooser` | shipped | draft | `53fbf40` | ? |
 | ↳ [Global search in the file chooser](features/integration/portal-file-chooser/global-search.md) | `integration/portal-file-chooser/global-search` | shipped | draft | `ed544cf` | ? |
 | ↳ [Chooser PNG conversion](features/integration/portal-file-chooser/image-conversion.md) | `integration/portal-file-chooser/image-conversion` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [File chooser and file manager setup](features/integration/portal-file-chooser/setup.md) | `integration/portal-file-chooser/setup` | shipped | reviewed | `ed544cf` | ? |
 | ↳ [Name field filenames and URL downloads](features/integration/portal-file-chooser/url-download.md) | `integration/portal-file-chooser/url-download` | shipped | reviewed | `5f17c9f` | 0 |
-| ↳ [Chooser window size and placement](features/integration/portal-file-chooser/window-placement.md) | `integration/portal-file-chooser/window-placement` | shipped | reviewed | `86df474` | 0 |
+| ↳ [Chooser window size and placement](features/integration/portal-file-chooser/window-placement.md) | `integration/portal-file-chooser/window-placement` | shipped | reviewed | `53fbf40` | 0 |
 
 ## operations
 
@@ -146,10 +146,10 @@ QA sweep: [`qa/sweeps/operations.md`](qa/sweeps/operations.md)
 | [New Folder and New File](features/operations/create.md) | `operations/create` | shipped | draft | `5f17c9f` | 0 |
 | [Permanent deletion](features/operations/delete/index.md) | `operations/delete` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Permanent-delete dissolve animation](features/operations/delete/dissolve.md) | `operations/delete/dissolve` | shipped | reviewed | `0f9bb00` | 0 |
-| [Drag and drop](features/operations/drag-and-drop/index.md) | `operations/drag-and-drop` | shipped | draft | `5f17c9f` | ? |
+| [Drag and drop](features/operations/drag-and-drop/index.md) | `operations/drag-and-drop` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Columns drag autoscroll](features/operations/drag-and-drop/column-autoscroll.md) | `operations/drag-and-drop/column-autoscroll` | shipped | reviewed | `bae71c0` | 0 |
-| ↳ [Content drops from other applications](features/operations/drag-and-drop/content-drops.md) | `operations/drag-and-drop/content-drops` | shipped | reviewed | `5f17c9f` | 0 |
-| ↳ [Drop copy-or-move policy](features/operations/drag-and-drop/copy-or-move.md) | `operations/drag-and-drop/copy-or-move` | shipped | draft | `ed544cf` | ? |
+| ↳ [Content drops from other applications](features/operations/drag-and-drop/content-drops.md) | `operations/drag-and-drop/content-drops` | shipped | draft | `53fbf40` | 0 |
+| ↳ [Drop copy-or-move policy](features/operations/drag-and-drop/copy-or-move.md) | `operations/drag-and-drop/copy-or-move` | shipped | draft | `53fbf40` | 0 |
 | [Filesystem-safe placement and copying](features/operations/filesystem-compatibility/index.md) | `operations/filesystem-compatibility` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Leftovers after a crash or unplug](features/operations/filesystem-compatibility/leftovers.md) | `operations/filesystem-compatibility/leftovers` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [Releasing open files before a change](features/operations/filesystem-compatibility/open-files.md) | `operations/filesystem-compatibility/open-files` | shipped | reviewed | `5f17c9f` | 0 |
@@ -161,7 +161,7 @@ QA sweep: [`qa/sweeps/operations.md`](qa/sweeps/operations.md)
 | [Trash](features/operations/trash/index.md) | `operations/trash` | shipped | draft | `53fbf40` | ? |
 | ↳ [Trash flight animation](features/operations/trash/animation.md) | `operations/trash/animation` | shipped | reviewed | `44bfeab` | 0 |
 | ↳ [Delete error blockers and Show in Folder](features/operations/trash/delete-errors.md) | `operations/trash/delete-errors` | shipped | draft | `53fbf40` | 0 |
-| ↳ [Empty Trash](features/operations/trash/empty.md) | `operations/trash/empty` | shipped | draft | `5f17c9f` | 0 |
+| ↳ [Empty Trash](features/operations/trash/empty.md) | `operations/trash/empty` | shipped | draft | `53fbf40` | 0 |
 | ↳ [FUSE mounts that refuse Trash](features/operations/trash/fuse-refusals.md) | `operations/trash/fuse-refusals` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Restore from Trash](features/operations/trash/restore.md) | `operations/trash/restore` | shipped | draft | `ed544cf` | ? |
 | [Undo and redo](features/operations/undo/index.md) | `operations/undo` | shipped | draft | `53fbf40` | 0 |
@@ -173,14 +173,14 @@ QA sweep: [`qa/sweeps/preview.md`](qa/sweeps/preview.md)
 
 | Feature | Id | Status | Review | Reviewed at | PRs since |
 | --- | --- | --- | --- | --- | --- |
-| [Preview panel](features/preview/preview-panel/index.md) | `preview/preview-panel` | shipped | draft | `ed544cf` | ? |
+| [Preview panel](features/preview/preview-panel/index.md) | `preview/preview-panel` | shipped | draft | `53fbf40` | ? |
 | ↳ [Rendered document previews](features/preview/preview-panel/documents/index.md) | `preview/preview-panel/documents` | shipped | draft | `ed544cf` | ? |
-| &emsp;↳ [ODT and OTT document previews](features/preview/preview-panel/documents/odt.md) | `preview/preview-panel/documents/odt` | shipped | draft | `5f17c9f` | 0 |
+| &emsp;↳ [ODT and OTT document previews](features/preview/preview-panel/documents/odt.md) | `preview/preview-panel/documents/odt` | shipped | draft | `53fbf40` | 0 |
 | &emsp;↳ [Document preview scrollbar](features/preview/preview-panel/documents/scrollbar.md) | `preview/preview-panel/documents/scrollbar` | shipped | reviewed | `86df474` | 0 |
 | ↳ [Find in preview](features/preview/preview-panel/find.md) | `preview/preview-panel/find` | shipped | reviewed | `1d2e244` | 0 |
-| ↳ [G-code thumbnail previews](features/preview/preview-panel/gcode.md) | `preview/preview-panel/gcode` | shipped | reviewed | `5f17c9f` | 0 |
+| ↳ [G-code thumbnail previews](features/preview/preview-panel/gcode.md) | `preview/preview-panel/gcode` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Preview panel layout](features/preview/preview-panel/layout.md) | `preview/preview-panel/layout` | shipped | reviewed | `ad6d14f` | 0 |
-| ↳ [Media playback](features/preview/preview-panel/media/index.md) | `preview/preview-panel/media` | shipped | draft | `ed544cf` | ? |
+| ↳ [Media playback](features/preview/preview-panel/media/index.md) | `preview/preview-panel/media` | shipped | draft | `53fbf40` | ? |
 | &emsp;↳ [Audio previews](features/preview/preview-panel/media/audio.md) | `preview/preview-panel/media/audio` | shipped | reviewed | `5f17c9f` | 0 |
 | &emsp;↳ [Video previews](features/preview/preview-panel/media/video.md) | `preview/preview-panel/media/video` | shipped | reviewed | `ed544cf` | ? |
 | ↳ [3D model previews](features/preview/preview-panel/model-views.md) | `preview/preview-panel/model-views` | shipped | reviewed | `5f17c9f` | 0 |
@@ -201,7 +201,7 @@ QA sweep: [`qa/sweeps/remote.md`](qa/sweeps/remote.md)
 | ↳ [Integrations catalog](features/remote/file-providers/integrations.md) | `remote/file-providers/integrations` | shipped | reviewed | `5f17c9f` | 0 |
 | ↳ [KDE Connect integration](features/remote/file-providers/kde-connect.md) | `remote/file-providers/kde-connect` | shipped | reviewed | `bae71c0` | 0 |
 | ↳ [LocalSend integration](features/remote/file-providers/localsend.md) | `remote/file-providers/localsend` | shipped | reviewed | `5f17c9f` | 0 |
-| ↳ [Network locations (SMB, SFTP)](features/remote/file-providers/network-locations.md) | `remote/file-providers/network-locations` | shipped | reviewed | `5f17c9f` | 0 |
+| ↳ [Network locations (SMB, SFTP)](features/remote/file-providers/network-locations.md) | `remote/file-providers/network-locations` | shipped | draft | `53fbf40` | 0 |
 
 ## settings
 
@@ -210,14 +210,14 @@ QA sweep: [`qa/sweeps/settings.md`](qa/sweeps/settings.md)
 | Feature | Id | Status | Review | Reviewed at | PRs since |
 | --- | --- | --- | --- | --- | --- |
 | [Diagnostics](features/settings/diagnostics.md) | `settings/diagnostics` | shipped | draft | `7cc1543` | 0 |
-| [Settings window and general preferences](features/settings/preferences/index.md) | `settings/preferences` | shipped | draft | `9ad4b82` | 0 |
+| [Settings window and general preferences](features/settings/preferences/index.md) | `settings/preferences` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Modified date format](features/settings/preferences/date-format.md) | `settings/preferences/date-format` | shipped | draft | `9ad4b82` | 0 |
 | ↳ [Interface language](features/settings/preferences/language.md) | `settings/preferences/language` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Preference storage and synchronization](features/settings/preferences/storage.md) | `settings/preferences/storage` | shipped | draft | `9ad4b82` | 0 |
-| [Themes and appearance](features/settings/themes/index.md) | `settings/themes` | shipped | draft | `6eb4bf6` | 0 |
+| [Themes and appearance](features/settings/themes/index.md) | `settings/themes` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Corner roundness](features/settings/themes/corner-roundness.md) | `settings/themes/corner-roundness` | shipped | reviewed | `73b3258` | 0 |
 | ↳ [Follow system light/dark mode](features/settings/themes/follow-system.md) | `settings/themes/follow-system` | shipped | draft | `5f17c9f` | 0 |
-| ↳ [Themed icons](features/settings/themes/icons/index.md) | `settings/themes/icons` | shipped | reviewed | `bae71c0` | 0 |
+| ↳ [Themed icons](features/settings/themes/icons/index.md) | `settings/themes/icons` | shipped | draft | `53fbf40` | 0 |
 | &emsp;↳ [Catppuccin file-type icons](features/settings/themes/icons/catppuccin.md) | `settings/themes/icons/catppuccin` | shipped | draft | `53fbf40` | 0 |
 | ↳ [Interface font](features/settings/themes/interface-font.md) | `settings/themes/interface-font` | shipped | reviewed | `86df474` | 0 |
 | ↳ [Omarchy theme following](features/settings/themes/omarchy.md) | `settings/themes/omarchy` | shipped | draft | `fb7eb0c` | 0 |

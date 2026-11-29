@@ -3,7 +3,7 @@ title: Thumbnails
 status: shipped
 origin: {issue: lgse/strata#41, pr: lgse/strata#43}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/thumbnail.rs, src/ui/thumbnail/viewport.rs, src/ui/thumbnail/slot.rs, crates/strata-preview/src/sandbox_helper/appimage.rs, src/ui/thumbnail/cache.rs, src/ui/thumbnail/icons.rs, src/ui/thumbnail/jobs.rs, src/ui/thumbnail/kind.rs]
 tests: [src/ui/thumbnail/tests.rs, tests/qa/mutations/stl-thumbnails-live-preference.patch, src/ui/thumbnail/viewport/tests.rs, src/ui/thumbnail/viewport/tests/folder_counts.rs, src/ui/thumbnail/slot/tests.rs, crates/strata-preview/src/sandbox_helper/appimage/tests.rs]
@@ -52,7 +52,7 @@ Image previews in place of file icons in Columns, List, Icons, folder peeks, and
 - PDF files and MP4, MKV, WebM, MOV, AVI, M4V, MPEG, MPG, and OGV videos get thumbnails. lgse/strata#57, lgse/strata#274 (unverified)
 - MP3, FLAC, M4A, M4B, MKA, AIFF, AIF, and WMA files with embedded cover art show the art at its aspect ratio; files without art keep the audio icon. lgse/strata#1162
 - Ogg, Opus, and WAV files never get album-art thumbnails. lgse/strata#1162
-- An `.AppImage` shows its embedded `.DirIcon`, else the root `.desktop` entry's `Icon=` image; without `unsquashfs` or an icon it keeps the generic icon. lgse/strata#1077
+- `.AppImage` thumbnail requests currently fail inside `sandbox::browser::thumbnail` with "Not a browser thumbnail operation", so `.AppImage` files fall back to the generic icon. lgse/strata#1077 (unverified)
 - 3MF and FreeCAD files with exactly one usable embedded PNG show it; models with none or several keep their icon. lgse/strata#1276, lgse/strata#1789
 - With Show thumbnails on, `.gcode`, `.gco`, and `.bgcode` files show their embedded PNG, JPEG, or QOI slicer thumbnail as the file icon. lgse/strata#1864
 - G-code thumbnails appear whenever Show thumbnails is on, whether STL model thumbnails is on or off. lgse/strata#1864

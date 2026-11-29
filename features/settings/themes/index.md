@@ -3,7 +3,7 @@ title: Themes and appearance
 status: shipped
 origin: {issue: lgse/strata#82, pr: lgse/strata#96}
 branch: null
-reviewed_at: 6eb4bf60104d416171b72cefc8db7a8116b58d43
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/theme.rs, src/ui/theme/color.rs, src/ui/theme/document_style.rs, src/ui/theme/generated_css.rs, src/ui/theme/gtk_settings.rs, src/ui/theme/library.rs, src/ui/theme/listeners.rs, src/ui/theme/source_style.rs, src/ui/theme/watch.rs, src/ui/theme/weak_registry.rs, src/ui/settings/theme.rs, src/ui/settings/theme/editor.rs, data/themes/catalog.toml, data/theme-empty.css, src/util/gresource.rs]
 tests: [src/ui/theme/tests.rs, src/ui/theme/tests/catalog.rs, src/ui/theme/tests/custom.rs, src/ui/theme/tests/live.rs, src/ui/theme/tests/syntax.rs, src/ui/theme/tests/density.rs, src/ui/settings/theme/tests.rs, src/ui/settings/theme/editor/tests.rs, src/ui/settings/tests/dismissal.rs, src/util/gresource/tests.rs, src/ui/preferences/tests/preferences/themes.rs]
@@ -38,7 +38,7 @@ The Settings → Appearance page and the color system behind it. It covers 95 bu
 
 - Valid `.toml` files in `~/.config/strata/themes` load at startup, are re-read when one changes, and appear after the bundled themes, keyed by file stem. lgse/strata#96, lgse/strata#1620 (unverified)
 - A custom file whose stem matches a bundled theme id replaces that bundled theme. lgse/strata#96
-- A custom file with an invalid color is skipped at startup and on each re-read, unless it is the selected theme. lgse/strata#762, lgse/strata#1620 (unverified)
+- An invalid custom `.toml` file is always skipped at startup, falling back to Azure Glow if selected. On live re-read it is skipped too, keeping the previous in-memory palette only when that id is absent from the merged list. lgse/strata#762, lgse/strata#1620 (unverified)
 - A custom file with a GTK-only color form, such as 9-digit hex, loads with colors as `#rrggbb`, or `#rrggbbaa` when translucent; the file is not rewritten. lgse/strata#1554, lgse/strata#1429
 - With a custom theme selected, rewriting its `.toml` file, such as changing `accent`, re-applies the new colors in every open window without a restart. lgse/strata#1620
 - A selected custom theme's `.toml` file may be a symlink, such as into `~/dotfiles`. Rewriting the link's target re-applies its colors in every open window without a restart. lgse/strata#1887

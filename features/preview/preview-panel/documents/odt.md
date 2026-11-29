@@ -3,7 +3,7 @@ title: ODT and OTT document previews
 status: shipped
 origin: {issue: lgse/strata#1813, pr: lgse/strata#1834}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [crates/strata-preview/src/services/odt.rs]
 tests: [crates/strata-preview/src/services/odt/tests.rs, tests/fixtures/documents/report.odt]
@@ -48,7 +48,7 @@ Rendered previews of local OpenDocument text files (`.odt`) and templates (`.ott
 
 - ODT has its own streaming `quick-xml` reader, which reads only `content.xml` and `styles.xml` in the sandbox under the 20 MiB limit DOCX uses (`ODT_BYTE_LIMIT`) (lgse/strata#1813, lgse/strata#1834).
 - That reader emits the DOCX HTML subset, so the HTML parser, layout, and size notice are shared with DOCX (lgse/strata#1834).
-- The reader returns the DOCX `RichTextData` from `src/services/docx.rs`, so the size-budget notice text comes from the parent's code (lgse/strata#1834).
+- The reader returns the DOCX `RichTextData` from `crates/strata-preview/src/services/docx.rs`, so the size-budget notice text comes from the parent's code (lgse/strata#1834).
 - LibreOffice headless conversion was rejected as too slow and a heavy dependency; the embedded thumbnail alone shows only the first page (lgse/strata#1813).
 
 ## History

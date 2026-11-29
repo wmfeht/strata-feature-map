@@ -3,7 +3,7 @@ title: Empty Trash
 status: shipped
 origin: {issue: null, pr: lgse/strata#53}
 branch: null
-reviewed_at: 5f17c9fdc8967e1b4ba8aaf8de113b46d824b0dd
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [crates/strata-fs/src/adapters/trash.rs, src/ui/browser/trash/empty.rs]
 tests: [crates/strata-fs/src/adapters/trash/tests.rs]
@@ -19,7 +19,7 @@ Permanently deleting everything in Trash from the Trash pane header or the sideb
 ### Entry points
 
 - Choosing Empty Trash while the open Trash pane lists 0 items opens no dialog. lgse/strata#138
-- The sidebar Trash menu shows "Empty Trash…" and its separator only after a probe finds an item; an empty Trash or failed probe leaves only Unpin and Properties. lgse/strata#396, lgse/strata#1025
+- The sidebar Trash menu shows "Empty Trash…" and its separator only after a probe finds an item. When Trash is empty or the probe fails, normal browser windows show "Open in New Tab", a separator, Unpin, and Properties. lgse/strata#396, lgse/strata#1025, lgse/strata#1831 (unverified)
 - The sidebar menu state refreshes after trash, restore, delete, transfer, and cancelled operations, when another application changes `trash:///`, and each time the menu opens. lgse/strata#396
 
 ### Measuring and deleting

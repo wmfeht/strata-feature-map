@@ -3,12 +3,12 @@ title: Sidebar
 status: shipped
 origin: {issue: lgse/strata#104, pr: lgse/strata#106}
 branch: null
-reviewed_at: 7cc1543e9c4bc00e68f1525b0b3d47f4624bc375
+reviewed_at: 53fbf4034631a59da34fa904a63e5d319ac5734d
 review: draft
 code: [src/ui/window/sidebar.rs, data/icons/scalable/actions/strata-chevron-down.svg, src/ui/window/sidebar_drop_feedback.rs, src/ui/window/keyboard/sidebar.rs, src/ui/preferences/sidebar_settings.rs, src/ui/window/places.rs, src/ui/window/sidebar_context_menu.rs, src/ui/window/sidebar_file_drop.rs, src/ui/window/sidebar_places.rs, src/ui/window/sidebar_popover.rs, src/ui/window/sidebar_reorder.rs, src/ui/window/sidebar_rows.rs, src/ui/window/sidebar_sections.rs, src/ui/window/sidebar_view.rs]
-tests: [src/ui/window/tests/bookmarks.rs, src/ui/window/tests/sidebar.rs, src/ui/window/sidebar_drop_feedback/tests.rs, src/ui/window/tests/keyboard_dispatch/sidebar_sections.rs, tests/qa/scenarios/sidebar_reordering/builtin-places-reorder-survive-restart.jsonl, tests/qa/scenarios/locations/sidebar-place-navigates.jsonl, tests/qa/scenarios/sidebar_pinning/empty-pinned-section-stays-hidden.jsonl]
+tests: [src/ui/window/tests/bookmarks.rs, src/ui/window/tests/sidebar.rs, src/ui/window/sidebar_drop_feedback/tests.rs, src/ui/window/tests/keyboard_dispatch/sidebar_sections.rs, tests/qa/scenarios/sidebar_reordering/builtin-places-reorder-survive-restart.jsonl, tests/qa/scenarios/locations/sidebar-place-navigates.jsonl, tests/qa/scenarios/sidebar_pinning/empty-pinned-section-stays-hidden.jsonl, tests/qa/scenarios/sidebar_file_drops]
 docs: [docs/preferences.md, site/src/reference/keyboard-navigation.md]
-related: [operations/trash, devices/volumes, devices/volumes/drive-order, operations/drag-and-drop, preview/preview-panel, preview/preview-panel/layout, integration/10xer-mode, integration/portal-file-chooser, settings/preferences, app/updates, app/window, browser/tabs]
+related: [operations/trash, operations/trash/empty, devices/volumes, devices/volumes/drive-order, devices/volumes/drive-dialogs, operations/drag-and-drop, remote/file-providers/network-locations, preview/preview-panel, preview/preview-panel/layout, integration/10xer-mode, integration/portal-file-chooser, settings/preferences, app/updates, app/window, browser/tabs]
 ---
 
 ## Summary
@@ -21,6 +21,7 @@ The left panel of every browser window and the file chooser: built-in places, th
 
 - By default the sidebar lists Home, Trash, Network, Recent, Desktop, Documents, Downloads, Music, Pictures, and Videos in one block, followed by PINNED and DEVICES. lgse/strata#1161, lgse/strata#1342
 - Desktop, Documents, Downloads, Music, Pictures, and Videos open the folders set in `user-dirs.dirs`; Music follows `XDG_MUSIC_DIR`. lgse/strata#1342
+- Network opens `network:///`, which lists the hosts and shares GVfs discovers. lgse/strata#31, lgse/strata#62
 - The row for the current location shows an 18% accent tint and an accent-coloured icon. lgse/strata#106
 - Hovering a place row that is not the current location shows a neutral 6% text-colour fill, not an accent tint. lgse/strata#1909
 - After Alt+Up, Back, or location-bar navigation with the pointer left on the old row, only the new current row keeps the accent tint. lgse/strata#1909
@@ -41,7 +42,6 @@ The left panel of every browser window and the file chooser: built-in places, th
 - Settings → General → Sidebar has one chip per built-in place; turning a chip off hides that place in every open window and survives a restart. lgse/strata#1025, lgse/strata#1342
 - Hiding a built-in place leaves pins and devices unchanged. lgse/strata#1025
 - Right-clicking Home, Network, or a standard folder offers Unpin and Properties; Unpin hides the place and turns its chip off. lgse/strata#1025
-- The Trash row's menu offers Unpin and Properties, plus Empty Trash… only while Trash holds items. lgse/strata#1025
 - Right-clicking Recent offers Open in New Tab, Unpin, and Properties; Unpin hides Recent and turns its chip off. lgse/strata#1831 (unverified)
 - With nothing pinned, the sidebar shows no PINNED heading, separator, or gap, in a browser window and in the file chooser. lgse/strata#1726
 - With nothing pinned, the PINNED section stays hidden after every rail sync: first paint, and switching between full, rail, and hidden. lgse/strata#2026
@@ -75,11 +75,10 @@ The left panel of every browser window and the file chooser: built-in places, th
 - The row-body highlight does not scale the row. lgse/strata#1713 (unverified)
 - While a pin insertion line shows, other rows and devices show no hover background; the focus outline is hidden during any drag over the sidebar. lgse/strata#1713
 - Only one sidebar drop site shows an indicator at a time, and moving from a folder row onto a gap cancels that row's spring-load. lgse/strata#1713
-- Dragging files over the Trash row highlights it only when the selection can be trashed. lgse/strata#1713 (unverified)
+- Sidebar Home, standard places, pinned folders, and mounted native devices accept file drops from every view; Network and other URI locations except Trash do not. lgse/strata#350, lgse/strata#626
 
 ### Devices
 
-- A Strata label saved with Set label… replaces the system name on the device row in every open window; clearing it restores the system name. lgse/strata#1393
 - A divider between DEVICES groups is a 1 px line in the theme's border colour at 24% opacity, with 4 px above and below. lgse/strata#2075 (unverified)
 - The divider is inset 10 px from each side in the full sidebar and 2 px in the icon rail. lgse/strata#2075 (unverified)
 

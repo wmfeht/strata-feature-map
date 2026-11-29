@@ -64,7 +64,7 @@ Left to other sweeps: the Send to… submenu rows, Choose folder…, and copying
 - Eject while a copy into the stick runs, while a shell sits inside the mount, and while `sleep` holds a file open there. Read each error.
 - Write 500 MB to the stick, press Eject, and detach the disk over QMP while the overlay is still up.
 - Eject from one window while a second window browses two levels inside the device; watch where the second pane lands.
-- Hide the overlay, switch the theme accent, open Properties on the pending row, and press Eject on it again before GIO resolves.
+- Hide the overlay and switch the theme accent before GIO resolves; check that the pending row stays insensitive with a spinner.
 - Attach an ISO as a CD-ROM and a non-removable virtio ext4 disk; release each and compare the closing overlay.
 - Eject while the preview plays audio from the stick, while a PDF preview's sandbox holds a file there, and while Icons thumbnails load; then select a stick file before GIO resolves.
 - Dump the sidebar with a removable drive, expanded and as the rail.
@@ -80,7 +80,7 @@ Left to other sweeps: the Send to… submenu rows, Choose folder…, and copying
 
 ### devices/volumes/encrypted
 
-- Enter a wrong passphrase three times, then the right one with "Remember forever"; verify the entry with `secret-tool search` under both attribute names.
+- Enter a wrong passphrase three times, then the right one with "Forever"; verify the entry with `secret-tool search` under both attribute names.
 - Unlock the second of two same-passphrase LUKS partitions on one disk; check which mount point the pane opens.
 - Hide the "Unlocking volume" overlay and navigate to Home before unlock completes; then repeat with the pane already inside the mount.
 - Lock the login keyring with `secret-tool lock`, then Lock a volume with a saved passphrase; confirm the mount and the secret both survive.
@@ -114,7 +114,7 @@ Left to other sweeps: the Send to… submenu rows, Choose folder…, and copying
 - Open the row menu on the three-partition disk's unmounted and unformatted partitions, on the CD-ROM with no disc, and on the virtio disk. Note which offer Mount, then mount one from a shell and reopen its menu.
 - Open Properties on each attached device: unmounted and mounted sticks, locked and unlocked LUKS, the CD-ROM, the loop mount, and the virtio disk. Compare Capacity, Used, and Free with `df -B1`.
 - Open Properties from the row menu by keyboard on each of those devices, then press Enter at once; repeat with Space and with Tab then Enter.
-- Compare the Properties release button with the row's eject tooltip on a stick, the SFTP share, the virtio disk, and the CD-ROM.
+- Compare the Properties release button with the row's eject tooltip on a stick, the virtio disk, and the CD-ROM.
 - Set a label while Properties is open in a second window, then clear it; watch both subtitles.
 - Add fstab `noauto` entries for the stick as `vfat`, `auto`, `exfat`, and `fuse.sshfs`, and with the type column blank; open Properties unmounted after each.
 - Set label to 255 characters, emoji, RTL text, whitespace only, a pasted tab, and the same text on both same-label sticks. Then relabel one with `fatlabel` from a shell and replug.
