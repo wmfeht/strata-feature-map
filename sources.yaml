@@ -4,7 +4,7 @@ upstream:
 fork:
   repo: wmfeht/strata
 # Last upstream commit the sync has processed. Set at backfill hand-off.
-watermark: 53fbf4034631a59da34fa904a63e5d319ac5734d
+watermark: 802485449a2b33e63fc8e8868a3a8d3e52806b4a
 # The documentation site under site/: the stable release it describes and where it is published.
 site:
   release: v1.2.2
